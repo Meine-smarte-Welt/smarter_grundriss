@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smarter Grundriss",
+        "description": "Smarter Grundriss zeigt deine Etagen und Bereiche aus Home Assistant als Grundriss-Karte. Es gibt nichts einzustellen: Lege danach im Dashboard die Karte „Smarter Grundriss“ an.\n\nGefällt dir die Integration? [YouTube abonnieren]({youtube_url}) · [Unterstützen]({support_url})"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Smarter Grundriss ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "description": "Version **{version}**{update_info}\n\nRückmeldung geben oder Wunsch vorschlagen: {feedback_url}\n\nGefällt dir die Integration? [YouTube abonnieren]({youtube_url}) · [Unterstützen]({support_url})",
+        "data": {
+          "check_updates": "Alle 12 Stunden auf neue Version prüfen (GitHub)"
+        }
+      }
+    }
+  }
+}

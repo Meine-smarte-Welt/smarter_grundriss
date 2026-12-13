@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Floor Plan",
+        "description": "Smart Floor Plan shows your floors and areas from Home Assistant as a floor plan card. There is nothing to set up: afterwards add the card “Smarter Grundriss” to a dashboard.\n\nLike the integration? [Subscribe on YouTube]({youtube_url}) · [Support]({support_url})"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Smart Floor Plan is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "description": "Version **{version}**{update_info}\n\nGive feedback or request a feature: {feedback_url}\n\nLike the integration? [Subscribe on YouTube]({youtube_url}) · [Support]({support_url})",
+        "data": {
+          "check_updates": "Check for a new version every 12 hours (GitHub)"
+        }
+      }
+    }
+  }
+}

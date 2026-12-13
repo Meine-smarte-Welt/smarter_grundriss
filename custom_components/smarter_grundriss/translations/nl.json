@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Slimme plattegrond",
+        "description": "Slimme plattegrond toont je verdiepingen en ruimtes uit Home Assistant als plattegrondkaart. Er is niets in te stellen: voeg daarna de kaart „Smarter Grundriss” toe aan een dashboard.\n\nVind je de integratie leuk? [Abonneer op YouTube]({youtube_url}) · [Steunen]({support_url})"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Slimme plattegrond is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Instellingen",
+        "description": "Versie **{version}**{update_info}\n\nFeedback geven of een wens voorstellen: {feedback_url}\n\nVind je de integratie leuk? [Abonneer op YouTube]({youtube_url}) · [Steunen]({support_url})",
+        "data": {
+          "check_updates": "Elke 12 uur op een nieuwe versie controleren (GitHub)"
+        }
+      }
+    }
+  }
+}

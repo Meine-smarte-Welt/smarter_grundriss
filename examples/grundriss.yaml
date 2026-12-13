@@ -1,0 +1,21 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 81e218724d12fccb1d70b2dcb2e40d54226341ed761c5b962675f66f42773afb
+# Beispiele für die Karte „Smarter Grundriss“ (Dashboard → Karte hinzufügen → Manuell)
+
+# 1. Alles automatisch: Übersicht, jede Etage als Reiter, Einstellungen
+type: custom:smarter-grundriss-card
+
+# 2. Nur das Erdgeschoss, ohne Übersicht, startet dort, größere Kacheln
+# type: custom:smarter-grundriss-card
+# title: Erdgeschoss
+# show_overview: false
+# show_floor_obergeschoss: false
+# show_floor_keller: false
+# show_unassigned: false
+# default_tab: erdgeschoss
+# tile_width: 340
+
+# 3. Wandtablet: nur ansehen, eigenes Wetter, dunkler Raumhintergrund
+# type: custom:smarter-grundriss-card
+# read_only: true
+# weather_entity: weather.forecast_home
+# color_stage: "#141a22"
