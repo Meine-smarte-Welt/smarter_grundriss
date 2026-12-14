@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 9f38f54964664b3cedc70fab30f4de98e23b2380e84f1a0ca78302927a93c577
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 58e6ab6c12566c3dfd2435bcd442dd3204feb1f1133e7acb2f2e26629a02ec6d
 """WebSocket-Befehle fuer die Karte."""
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 
 from .const import DOMAIN
-from .layout import AREA_RE, LayoutError
+from .layout import AREA_RE, FLOOR_RE, LayoutError
 
 
 def _manager(hass: HomeAssistant):
@@ -22,6 +22,7 @@ def _manager(hass: HomeAssistant):
 def async_register(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_subscribe)
     websocket_api.async_register_command(hass, ws_set_room)
+    websocket_api.async_register_command(hass, ws_set_plan)
     websocket_api.async_register_command(hass, ws_check_update)
 
 
@@ -53,13 +54,36 @@ def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection
 @websocket_api.require_admin
 @callback
 def ws_set_room(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """Speichert Bild, Positionen und Schalter eines Raums (nur Administratoren)."""
+    """Speichert die Schalter eines Raums (nur Administratoren)."""
     manager = _manager(hass)
     if manager is None:
         connection.send_error(msg["id"], "not_loaded", "Smarter Grundriss ist nicht eingerichtet")
         return
     try:
         manager.async_set_room(msg["area"], msg.get("room"))
+    except LayoutError as err:
+        connection.send_error(msg["id"], "invalid_format", f"Ungueltige Angabe: {err}")
+        return
+    connection.send_result(msg["id"], {"ok": True})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/set_plan",
+        vol.Required("floor"): vol.All(str, vol.Match(FLOOR_RE)),
+        vol.Optional("plan"): vol.Any(None, dict),
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_set_plan(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Speichert den Grundriss einer Etage (nur Administratoren)."""
+    manager = _manager(hass)
+    if manager is None:
+        connection.send_error(msg["id"], "not_loaded", "Smarter Grundriss ist nicht eingerichtet")
+        return
+    try:
+        manager.async_set_plan(msg["floor"], msg.get("plan"))
     except LayoutError as err:
         connection.send_error(msg["id"], "invalid_format", f"Ungueltige Angabe: {err}")
         return

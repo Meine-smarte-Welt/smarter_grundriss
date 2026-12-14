@@ -14,33 +14,34 @@
 
 📖 **Blogbeitrag und Video:** folgen auf [meinesmartewelt.de](https://meinesmartewelt.de).
 
-Smarter Grundriss zeigt dein Zuhause als lebendigen Grundriss auf dem Dashboard. Jede Etage aus Home Assistant wird ein eigener Reiter, jeder Bereich eine Raumkachel mit isometrischem Raumbild. Lichter leuchten in ihrer Farbe, Räume ohne Licht werden dunkel, offene Fenster färben sich orange, Rauch- und Wassermelder lassen den Raum rot pulsieren und über Terrasse und Balkon zieht das aktuelle Wetter.
+Smarter Grundriss zeigt dein Zuhause als lebendigen Grundriss auf dem Dashboard. Jede Etage aus Home Assistant wird ein eigener Reiter, und die Karte zeichnet sie selbst als isometrische Ansicht: weiße Wände, Holzboden, Möbel, Türen und Fenster, vorne angeschnittene Wände. Lichter leuchten in ihrer Farbe, Räume ohne Licht werden dunkel, offene Fenster färben sich orange, Rauch- und Wassermelder lassen den Raum rot pulsieren und über Terrasse und Balkon zieht das aktuelle Wetter.
 
-Du musst nichts zeichnen: Etagen, Bereiche und Geräte kommen direkt aus Home Assistant. Etagen und Räume legst du direkt in der Karte an (Einstellungen → „Etagen und Räume“ oder im Karten-Editor), dort wählst du auch das Raumbild oder lädst ein eigenes hoch.
+Du musst nichts zeichnen: Etagen, Bereiche und Geräte kommen direkt aus Home Assistant, und die Karte ordnet die Räume zuerst automatisch an und richtet sie passend zum Namen ein. Mit dem Grundriss-Editor schiebst du Räume an ihren Platz, änderst ihre Größe, setzt Türen, Fenster und Möbel und legst fest, wo die Geräte stehen.
 
 <p>
   <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Meine-smarte-Welt&amp;repository=smarter_grundriss&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Repository in Home Assistant öffnen" height="32"></a>
 </p>
 
-![Version](https://img.shields.io/badge/Version-0.2.0-blue)
+![Version](https://img.shields.io/badge/Version-0.3.0-blue)
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange)
 ![Status](https://img.shields.io/badge/Status-experimentell-ed8c2a)
 
-> **Alles experimentell.** 0.2.0 wurde mit Testdaten im Browser und mit der Testumgebung von Home Assistant geprüft, noch nicht in einer echten Installation. Rückmeldungen helfen sehr: In der Karte auf „Experimentell“ fahren oder tippen, dann ✓ oder ✕.
+> **Alles experimentell.** 0.3.0 wurde mit Testdaten im Browser und mit der Testumgebung von Home Assistant geprüft, noch nicht in einer echten Installation. Rückmeldungen helfen sehr: In der Karte auf „Experimentell“ fahren oder tippen, dann ✓ oder ✕.
 
 ---
 
 ## Inhalt
 
 - [Funktionsumfang](#funktionsumfang)
-- [Neu in 0.2.0](#neu-in-020)
+- [Neu in 0.3.0](#neu-in-030)
+- [Grundriss-Editor](#grundriss-editor)
 - [Etagen und Räume anlegen](#etagen-und-räume-anlegen)
 - [Bilder](#bilder)
 - [Voraussetzungen](#voraussetzungen)
 - [Installation](#installation)
 - [Einrichtung](#einrichtung)
 - [Die Karte](#die-karte)
-- [Raumbilder](#raumbilder)
+- [So zeichnet die Karte](#so-zeichnet-die-karte)
 - [Farben](#farben)
 - [Versionsanzeige und Update-Hinweis](#versionsanzeige-und-update-hinweis)
 - [Einstellungen](#einstellungen)
@@ -57,11 +58,11 @@ Du musst nichts zeichnen: Etagen, Bereiche und Geräte kommen direkt aus Home As
 |---|---|
 | 🏠 **Etagen als Reiter** | Jede Etage aus Home Assistant (Einstellungen → Bereiche, Etiketten & Zonen) wird ein Reiter, sortiert nach Ebene. Bereiche ohne Etage stehen unter „Weitere Räume“. Jeder Reiter lässt sich im Karten-Editor ausblenden. |
 | 🏗️ **Etagen und Räume anlegen** | Etagen (mit Ebene) und Räume direkt in der Karte anlegen, umbenennen, einer Etage zuordnen und löschen. Gilt überall in Home Assistant. |
-| 🗺️ **Übersicht** | Alle Etagen übereinander, die oberste oben, mit Raumbildern, eingeschalteten Lichtern, offenen Fenstern, Durchschnittstemperatur und Warnungen. Ein Tipp öffnet die Etage. |
-| 🖼️ **Raumbilder** | Sechs isometrische Raumbilder (Wohnzimmer, Schlafzimmer, Küche, Büro, Technikraum, Dachterrasse) und ein leerer Raum. Das Bild wird nach dem Raumnamen gewählt; ein Bild am Bereich in Home Assistant oder ein eigenes Bild geht vor. |
-| 💡 **Licht live** | Lichter leuchten in ihrer Farbe und Helligkeit auf dem Raumbild. Sind alle Lichter eines Raums aus, wird der Raum dunkel. |
-| 👆 **Symbole im Raum** | Lichter, Schalter, Rollläden, Thermostate, Medien, Kameras, Schlösser, Saugroboter, Fenster/Türen, Bewegungs- und Rauchmelder als Symbole auf dem Bild. Tippen schaltet Licht und Schalter, Halten öffnet den Home-Assistant-Dialog. |
-| ✋ **Positionen per Ziehen** | Administratoren ziehen die Symbole an ihren Platz. Gespeichert wird in Home Assistant, alle Geräte sehen dasselbe. |
+| 🗺️ **Übersicht** | Alle Etagen übereinander, die oberste oben, als kleine isometrische Zeichnung mit eingeschalteten Lichtern, offenen Fenstern, Durchschnittstemperatur und Warnungen. Ein Tipp öffnet die Etage. |
+| 🧊 **Isometrische Etagen** | Die Karte zeichnet jede Etage selbst: Räume nebeneinander im Maßstab, hinten hohe Wände mit Fenstern, vorne niedrige angeschnittene Wände, Türen als Durchgänge, Böden aus Holz, Fliesen, Beton, Terrassendielen oder Teppich und 28 Möbelstücke vom Sofa bis zur Wärmepumpe. Außenbereiche bekommen ein Glasgeländer. Keine Fotos, keine Bilddateien. |
+| ✏️ **Grundriss-Editor** | Räume ziehen (rasten an Nachbarräumen ein), Größe ändern, Boden wählen, Türen und Fenster setzen und mit Sensoren verbinden, Möbel hinzufügen, drehen und kopieren, Geräte platzieren. Daneben die isometrische Vorschau. Gespeichert wird in Home Assistant, alle Geräte sehen dasselbe. |
+| 💡 **Licht live** | Lichter werfen einen Schein in ihrer Farbe und Helligkeit auf den Boden, LED-Streifen leuchten an der Wand. Sind alle Lichter eines Raums aus, wird der Raum dunkel. Offene Fenster färben sich orange. |
+| 👆 **Symbole im Raum** | Lichter, Schalter, Rollläden, Thermostate, Medien, Kameras, Schlösser, Saugroboter, Fenster/Türen, Bewegungs- und Rauchmelder als Symbole an ihrem Platz. Tippen schaltet Licht und Schalter, Halten öffnet den Home-Assistant-Dialog. |
 | 🪟 **Raum-Fenster** | Tipp auf einen Raum: alle Geräte des Bereichs nach Gruppen, Schalter, Rollladen ▲ ■ ▼, Thermostat − / +, Szenen, „Alle aus“. |
 | 🌦️ **Wetter** | Über Außenbereichen (Terrasse, Balkon, Garten, Dach …) ziehen Wolken, Regen, Schnee, Nebel, Gewitter oder Sonne, passend zur Wetter-Entität. |
 | 🚨 **Warnungen** | Rauch, Wasser, Gas, Kohlenmonoxid: rotes Banner, der Raum pulsiert, Zahl am Etagen-Reiter, „Zeigen“ springt hin. Fenster offen bei Regen oder Schnee: orangefarbenes Banner. |
@@ -71,13 +72,28 @@ Du musst nichts zeichnen: Etagen, Bereiche und Geräte kommen direkt aus Home As
 
 Alles ist kostenlos und läuft lokal. Es gibt keine Bezahlfunktionen, kein Konto und keine Cloud.
 
-## Neu in 0.2.0
+## Neu in 0.3.0
 
-- **Etagen und Räume anlegen** in der Karte (Reiter Einstellungen) und im visuellen Karten-Editor: Etagen mit Ebene anlegen, umbenennen und löschen, Räume anlegen, umbenennen, einer Etage zuordnen und löschen.
-- **Raumbild per Galerie:** Vorschaubild antippen, eines der eingebauten Bilder wählen oder ein eigenes Bild hochladen.
-- Hinweise ohne Etagen oder Räume führen direkt dorthin.
+- **Die Karte zeichnet die Etagen selbst** in isometrischer Ansicht. Die eingebauten Raumfotos, die Bildergalerie und das Hochladen von Raumbildern sind entfallen.
+- **Grundriss-Editor** zum Anordnen der Räume, für Türen, Fenster, Möbel und die Plätze der Geräte.
+- **Automatische Anordnung:** Ohne gespeicherten Grundriss stellt die Karte die Räume in Reihen nebeneinander, Außenbereiche nach vorne, und richtet sie passend zum Namen ein (Wohnzimmer, Küche, Schlafzimmer, Büro, Bad, Flur, Technikraum, Terrasse).
+- Fenster mit Sensor färben sich offen orange, LED-Streifen leuchten an der Wand.
 
 Alle Funktionen sind experimentell, siehe [EXPERIMENTELL.md](EXPERIMENTELL.md).
+
+## Grundriss-Editor
+
+Am Etagen-Reiter auf „Bearbeiten“, unter Einstellungen → „Grundriss bearbeiten“ oder im Karten-Editor. Nur für Administratoren.
+
+- **Links:** die Räume der Etage, „Neuer Raum“ (legt den Bereich direkt in Home Assistant an), die Möbel und „Tür“ / „Fenster“ für den gewählten Raum.
+- **Mitte:** der Grundriss von oben im Meterraster. Raum ziehen verschiebt ihn mitsamt Möbeln und Geräten und lässt ihn an den Kanten der Nachbarräume einrasten. Die Ecke unten rechts ändert die Größe. Türen und Fenster ziehst du an der Wand entlang, Möbel und Geräte frei. Sich überschneidende Räume werden rot markiert.
+- **Rechts:** die Eigenschaften der Auswahl (Boden, Außenbereich, Maße, Wand, Sensor, Drehen, Kopieren, Löschen) und die isometrische Vorschau.
+- **Tasten:** Entf löscht, R dreht, Pfeile verschieben, Escape hebt die Auswahl auf.
+- **Oben:** Etage wählen, „Automatisch anordnen“, „Verwerfen“, „Speichern“. Erst „Speichern“ übernimmt die Änderungen.
+
+Die Himmelsrichtungen im Editor: oben ist hinten rechts in der Zeichnung (Nord), links ist hinten links (West). Hohe Wände stehen hinten, vorne sind sie angeschnitten, damit du in die Räume schauen kannst.
+
+![Grundriss-Editor mit Raster, Möbeln und Vorschau](docs/images/editor.webp)
 
 ## Etagen und Räume anlegen
 
@@ -86,22 +102,22 @@ Einstellungen (Zahnrad) → „Etagen und Räume“, oder im Karten-Editor oben.
 - **Neue Etage:** Name und Ebene eintragen (0 = Erdgeschoss, 1 = 1. OG, −1 = Keller) → „Etage anlegen“. Die Etage erscheint sofort als Reiter.
 - **Neuer Raum:** In der Etage den Namen eintragen → „Raum anlegen“.
 - **Umbenennen:** Stift. **Andere Etage:** Auswahlfeld neben dem Raum. **Löschen:** Papierkorb zweimal antippen. Löschst du eine Etage, bleiben ihre Räume erhalten und stehen unter „Ohne Etage“.
-- **Raumbild:** Vorschaubild antippen. „Automatisch“ wählt nach dem Namen, darunter die eingebauten Bilder und „Bild hochladen“. Ein hochgeladenes Bild wird als Bild am Bereich in Home Assistant gespeichert. Dort auch „Außenbereich“ und „Raum ausblenden“.
+- **Optionen** (Regler-Symbol): „Außenbereich“ und „Raum ausblenden“.
 - **Geräte** ordnest du wie gewohnt in Home Assistant dem Bereich zu (Gerät öffnen → Bereich). Sie erscheinen dann automatisch im Raum.
 
 Alles hier sind die normalen Etagen und Bereiche von Home Assistant. Was du anlegst oder löschst, gilt überall in Home Assistant, auch für Automationen und Sprachassistenten.
 
-![Etagen und Räume mit Galerie für das Raumbild](docs/images/etagen-raeume.webp)
+![Etagen und Räume in den Einstellungen](docs/images/etagen-raeume.webp)
 
 ## Bilder
 
-Die Bilder zeigen 0.2.0 mit erfundenen Testdaten.
+Die Bilder zeigen 0.3.0 mit erfundenen Testdaten.
 
 | Übersicht | Erdgeschoss mit Warnung |
 |---|---|
-| ![Übersicht aller Etagen mit Raumbildern und Zahlen](docs/images/uebersicht.webp) | ![Erdgeschoss: Küche pulsiert rot wegen Rauchmelder, Wohnzimmer mit violettem LED-Licht](docs/images/erdgeschoss-warnung.webp) |
+| ![Übersicht aller Etagen als kleine isometrische Zeichnungen mit Zahlen](docs/images/uebersicht.webp) | ![Erdgeschoss: Küche pulsiert rot wegen Rauchmelder, Wohnzimmer mit violettem LED-Licht](docs/images/erdgeschoss-warnung.webp) |
 | **Raum-Fenster** | **Einstellungen** |
-| ![Raum-Fenster des Wohnzimmers mit Licht, Rollladen und Heizung](docs/images/raum-fenster.webp) | ![Einstellungen mit App-Version, Status und experimentellen Funktionen](docs/images/einstellungen.webp) |
+| ![Raum-Fenster des Wohnzimmers mit Zeichnung, Licht, Rollladen und Heizung](docs/images/raum-fenster.webp) | ![Einstellungen mit App-Version, Status und experimentellen Funktionen](docs/images/einstellungen.webp) |
 | **Dachterrasse bei Regen** | **Handy, dunkles Design** |
 | ![Dachterrasse mit Regen und Wolken](docs/images/dachterrasse-regen.webp) | ![Obergeschoss auf dem Handy im dunklen Design](docs/images/handy-obergeschoss.webp) |
 
@@ -153,7 +169,7 @@ Aufbau von oben nach unten: Kopf mit Logo, Titel, Version und Update-Hinweis · 
 | `show_glow` | `true` | Lichtschein in Lampenfarbe |
 | `show_weather` | `true` | Wetter über Außenbereichen |
 | `weather_entity` | erste gefundene | Wetter-Entität |
-| `tile_width` | `260` | Mindestbreite einer Raumkachel in px |
+| `tile_width` | `260` | Mindestbreite einer Raumkachel in der Filteransicht in px |
 | `zoom` | `100` | Zoom der ganzen Karte in % |
 | `read_only` | `false` | Nur ansehen: keine Schalter, kein Bearbeiten, Tippen öffnet nur Details |
 | `language` | wie Home Assistant | `de`, `en` oder `nl` |
@@ -163,22 +179,17 @@ Weitere Beispiele: [examples/grundriss.yaml](examples/grundriss.yaml).
 
 **Welche Geräte erscheinen?** Alle sichtbaren Entitäten, die direkt oder über ihr Gerät einem Bereich zugeordnet sind: Lichter, Schalter, Ventilatoren, Rollläden, Thermostate, Medienplayer, Kameras, Schlösser, Saug- und Mähroboter, Fenster-/Tür-, Bewegungs-, Rauch-, Gas- und Wassermelder, Temperatur- und Feuchtesensoren, Szenen. Ausgeblendete Entitäten und Diagnose-/Konfigurations-Entitäten bleiben weg.
 
-**Bedienung:** Tippen auf ein Licht- oder Schaltersymbol schaltet um. Halten (0,5 s) oder Rechtsklick öffnet den Home-Assistant-Dialog. Tippen auf den Raum öffnet das Raum-Fenster.
+**Bedienung:** Tippen auf ein Licht- oder Schaltersymbol schaltet um. Halten (0,5 s) oder Rechtsklick öffnet den Home-Assistant-Dialog. Tippen auf den Boden eines Raums oder auf sein Namensschild öffnet das Raum-Fenster.
 
-**Positionen:** Neue Symbole verteilen sich automatisch auf dem Boden des Raums. Einstellungen → „Positionen bearbeiten“, dann die Symbole in den Etagen ziehen. Nur Administratoren.
+**Positionen:** Neue Symbole verteilen sich automatisch im Raum. Im Grundriss-Editor ziehst du sie an ihren Platz.
 
-## Raumbilder
+## So zeichnet die Karte
 
-Das Bild eines Raums wird so gewählt:
-
-1. In der Galerie unter „Etagen und Räume“ oder im Raum-Fenster unter „Darstellung“ gewähltes Bild (nur Administratoren)
-2. Ein Bild, das du am Bereich in Home Assistant hinterlegt hast
-3. Nach dem Namen: *Wohn, Ess, Living* → Wohnzimmer · *Schlaf, Gäste, Kinder, Bed* → Schlafzimmer · *Küche, Kitchen* → Küche · *Büro, Arbeit, Office* → Büro · *Technik, Heiz, Keller, Hauswirtschaft, Wasch, Garage* → Technikraum · *Dach, Terrasse, Balkon, Garten* → Dachterrasse
-4. Sonst ein leerer Raum
-
-Eigene Bilder: in der Galerie „Bild hochladen“ (wird als Bild am Bereich gespeichert) oder die Datei nach `/config/www/` legen und im Raum-Fenster als `/local/datei.jpg` eintragen. Erlaubt sind Adressen unter `/local/`, `/media/local/`, `/api/image/serve/` und `https://`. Am besten passen isometrische Bilder im Format 4:3.
-
-Räume mit *Dach, Terrasse, Balkon, Garten, Hof, Carport …* im Namen gelten als Außenbereich und zeigen das Wetter. Das lässt sich je Raum umschalten.
+- **Ohne gespeicherten Grundriss** stellt die Karte die Räume einer Etage in Reihen nebeneinander, etwa 12 m breit, Außenbereiche als vordere Reihe. Die Größe kommt aus dem Namen: *Wohn, Ess, Living* 6 × 4,5 m · *Küche* 4 × 3,5 m · *Schlaf, Gäste, Kinder* 4,5 × 4 m · *Büro, Arbeit* 3,5 × 3,5 m · *Bad, WC, Dusche* 3 × 2,5 m · *Flur, Diele* 2 × 4 m · *Technik, Heiz, Keller, Wasch, Garage* 3,5 × 3 m · *Terrasse, Balkon, Garten, Dach* 5 × 3,5 m · sonst 4 × 3,5 m. Passende Möbel kommen hinein, Fenster auf freie hintere Wände, Türen zwischen Nachbarräume. Fenstersensoren des Raums werden den Fenstern zugeordnet.
+- **Mit gespeichertem Grundriss** gilt, was du im Editor festgelegt hast. Neue Räume einer Etage hängt die Karte automatisch unten an, bis du sie verschiebst.
+- **LED-Streifen:** Lichter mit *LED, Strip, Streifen* oder *Band* im Namen leuchten als Linie an den hinteren Wänden statt als Schein auf dem Boden.
+- **Außenbereiche:** Räume mit *Dach, Terrasse, Balkon, Garten, Hof, Carport …* im Namen bekommen Terrassendielen, ein Glasgeländer und das Wetter. Das lässt sich je Raum umschalten.
+- Gezeichnet wird als SVG im Browser, es werden keine Bilder geladen.
 
 ## Farben
 
@@ -192,9 +203,9 @@ Alle Farben sind je Karte einstellbar (Editor → „Farben“ oder `color_*`). 
 | `color_error` | `--error-color` | Alarm |
 | `color_info` | `--info-color` | Bewegung |
 | `color_glow` | `#ffd39a` | Lichtschein ohne Lampenfarbe |
-| `color_stage` | `#19202a` | Hintergrund der Raumbilder |
+| `color_stage` | `#19202a` | Hintergrund hinter der Zeichnung |
 | `color_marker` | dunkel, halbtransparent | Symbolhintergrund |
-| `color_live_banner` | `--state-icon-active-color` | Banner beim Bearbeiten |
+| `color_live_banner` | `--state-icon-active-color` | Hervorhebung (derzeit ungenutzt) |
 | `color_icon_overview`, `color_icon_floor`, `color_icon_settings` | Textfarbe | Symbole der Reiter |
 
 ## Versionsanzeige und Update-Hinweis
@@ -206,9 +217,9 @@ Die Version steht an drei Stellen: in der Karte unter Einstellungen → „App-V
 Der letzte Reiter der Karte (Zahnrad):
 
 1. **App-Version** mit „Jetzt prüfen“ und „Release ansehen“
-2. **Status**: Verbindung zur Integration, Zahl der Etagen, Bereiche und Symbole
+2. **Status**: Verbindung zur Integration, Zahl der Etagen, Bereiche, Symbole und gespeicherten Grundrisse
 3. **Etagen und Räume** (nur Administratoren, siehe oben)
-4. **Positionen bearbeiten** (nur Administratoren)
+4. **Grundriss bearbeiten** öffnet den Grundriss-Editor (nur Administratoren)
 5. **Darstellung und Kategorien**: was sichtbar ist
 6. **Meine smarte Welt**: „Rückmeldung geben“, „Wunsch vorschlagen“, Liste aller experimentellen Funktionen, Links zu YouTube, Facebook, Instagram, TikTok, GitHub, Blog, Ticketsystem und „Unterstützen“
 
@@ -216,7 +227,8 @@ Alle Funktionen bleiben ohne Abo, Folgen oder Spende nutzbar.
 
 ## Sicherheit und Datenschutz
 
-- Positionen und Raumbilder ändern nur Administratoren (WebSocket-Befehl mit Administratorprüfung). Alle Eingaben werden im Backend geprüft: Bereichs- und Entitäts-IDs, Positionen 0–100 %, Bildadressen nur aus Home Assistant oder per https.
+- Grundrisse und Raumoptionen ändern nur Administratoren (WebSocket-Befehle mit Administratorprüfung). Alle Eingaben werden im Backend geprüft: Etagen-, Bereichs- und Entitäts-IDs, Maße und Positionen 0–60 m, nur bekannte Möbel- und Bodenarten, Drehung in 90°-Schritten, Obergrenzen für Räume, Möbel, Türen, Fenster und Geräte.
+- Die Zeichnung entsteht nur aus Zahlen, Farben und geprüften IDs. Namen stehen als Text in HTML-Elementen, nie im SVG-Code.
 - Alle Texte in der Karte werden als Text eingefügt, nicht als HTML. Farben laufen durch eine Allowlist.
 - Gespeichert wird in `.storage/smarter_grundriss.layout` in deinem Home Assistant. Nichts verlässt dein Zuhause, außer der Versionsabfrage bei `api.github.com` (abschaltbar).
 - **Rückmeldung:** Das Fenster lädt die Seite `https://feedback.meinesmartewelt.de/` erst nach einem Klick auf ✕, „Rückmeldung geben“ oder „Wunsch vorschlagen“. Gesendet wird erst mit „Absenden“. Der grüne Haken zeigt vorher, was gesendet wird (Projekt, Version, Funktion, Home-Assistant-Version). Namen, Entitäts-IDs und Adressen werden nie mitgeschickt. Individuelle Hilfe: [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
@@ -224,13 +236,13 @@ Alle Funktionen bleiben ohne Abo, Folgen oder Spende nutzbar.
 
 ## Bekannte Einschränkungen
 
-- **Ungeprüft an echter Installation:** 0.2.0 lief nur gegen Testdaten (Browser) und die Home-Assistant-Testumgebung. Darstellung, Bedienung und Leistung auf echten Dashboards und älteren Wandtablets sind noch nicht bestätigt.
-- Kein 3D und kein Grundriss-Zeichner: Räume sind Bilder in Kacheln, nicht maßstäblich nebeneinander.
-- Nur sechs eingebaute Raumbilder plus leerer Raum. Bäder, Flure und Kinderzimmer bekommen ein ähnliches Bild oder den leeren Raum, bis du ein eigenes hinterlegst.
-- Das Hochladen nutzt die Bild-Ablage von Home Assistant (`/api/image/upload`, höchstens 10 MB). Die Bilder werden dort auf 512 px verkleinert ausgeliefert.
+- **Ungeprüft an echter Installation:** 0.3.0 lief nur gegen Testdaten (Browser) und die Home-Assistant-Testumgebung. Darstellung, Bedienung und Leistung auf echten Dashboards und älteren Wandtablets sind noch nicht bestätigt.
+- Räume sind Rechtecke. L-förmige Räume setzt du aus zwei Bereichen zusammen oder lässt eine Ecke leer. Keine Dachschrägen, keine Treppenlöcher, eine feste Blickrichtung (kein Drehen der Ansicht).
+- Überschneiden sich Räume, sehen die Wände dort unsauber aus; der Editor markiert das rot.
+- Große Etagen mit vielen Möbeln brauchen mehr Rechenzeit beim Zeichnen. Auf älteren Wandtablets noch nicht gemessen.
 - Geräte lassen sich in der Karte noch nicht einem Raum zuordnen; das geht in Home Assistant am Gerät.
-- Symbolpositionen gelten je Raum, nicht je Bild. Wechselst du das Bild, passen die Positionen eventuell nicht mehr („Positionen zurücksetzen“).
-- Ohne eingerichtete Integration läuft die Karte trotzdem, speichert Positionen dann aber nur im Browser.
+- Der Grundriss aus 0.2.0 und älter (Prozent-Positionen auf den Fotos) wird nicht übernommen; die Symbole ordnen sich neu an.
+- Ohne eingerichtete Integration läuft die Karte trotzdem, speichert den Grundriss dann aber nur im Browser.
 - Niederländisch ist nicht von Muttersprachlern geprüft. Der Karten-Editor ist auf Deutsch (Home Assistant übersetzt Karten-Editoren nicht).
 
 ## Fehlerbehebung
@@ -244,6 +256,7 @@ Alle Funktionen bleiben ohne Abo, Folgen oder Spende nutzbar.
 
 | Version | Änderungen |
 |---|---|
+| **0.3.0** | Die Karte zeichnet die Etagen selbst isometrisch (Wände, Böden, Möbel, Türen, Fenster, Glasgeländer); Grundriss-Editor; automatische Anordnung und Einrichtung; offene Fenster orange, LED-Streifen an der Wand. Raumfotos, Galerie und Bild-Upload entfernt. Experimentell. |
 | **0.2.0** | Etagen und Räume in der Karte und im Karten-Editor anlegen, umbenennen, verschieben und löschen; Raumbild per Galerie oder Hochladen. Experimentell. |
 | **0.1.0** | Erste Version (nicht veröffentlicht): Etagen als Reiter, Übersicht, Raumbilder, Licht live, Symbole mit Tippen/Halten, Positionen per Ziehen, Raum-Fenster, Wetter, Warnungen, Status-Filter, Deutsch/Englisch/Niederländisch. Alles experimentell. |
 
@@ -253,7 +266,7 @@ Jede `.py`-, `.js`- und `.yaml`-Datei trägt in Zeile 1 die SHA256-Prüfsumme ih
 
 | Datei | SHA256 |
 |---|---|
-| `custom_components/smarter_grundriss/manifest.json` | `4964e6734705405f945e52522cb48a1c10d9b206be2da626df0179d34b89ad33` |
+| `custom_components/smarter_grundriss/manifest.json` | `d440ecc1b61935c5cb29d41233b56a39f12b3a179d08293eee2f6ec0355462b7` |
 | `custom_components/smarter_grundriss/strings.json` | `8bb3369f84d713b9445d737c7f4af9909c0051aa278b6770a4dc0e802a39255a` |
 | `custom_components/smarter_grundriss/translations/de.json` | `8bb3369f84d713b9445d737c7f4af9909c0051aa278b6770a4dc0e802a39255a` |
 | `custom_components/smarter_grundriss/translations/en.json` | `b47f8efdaa96e7af3d4d6b6c8213b7113d280f4a99165e1d1f6d9e7974c82d2d` |
@@ -261,4 +274,4 @@ Jede `.py`-, `.js`- und `.yaml`-Datei trägt in Zeile 1 die SHA256-Prüfsumme ih
 
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE). Die Raumbilder stammen von „Meine smarte Welt“.
+MIT, siehe [LICENSE](LICENSE).

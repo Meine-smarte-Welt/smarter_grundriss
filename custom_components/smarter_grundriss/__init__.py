@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): e088208d888c2397914a1c3269cfab22698d1a1b56258e1241a2795d7815be86
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 7efc9242ef1d62851a94090f33fe4c4a4d01df2b85e85830e85344e0c0a4c7ce
 """Smarter Grundriss: Geschosse und Raeume als lebendige Grundriss-Karte."""
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
 
 
 async def _async_register_card(hass: HomeAssistant) -> None:
-    """Stellt Karte, Raumbilder und Logo bereit und traegt die Karte als Ressource ein."""
+    """Stellt Karte und Logo bereit und traegt die Karte als Ressource ein."""
     base = os.path.dirname(__file__)
     registered = hass.data.setdefault(f"{DOMAIN}_static_paths", set())
     paths = []

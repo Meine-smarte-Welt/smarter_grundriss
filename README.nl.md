@@ -16,19 +16,21 @@
 
 > Dit is een verkorte versie. De volledige documentatie is de [Duitse README](README.md).
 
-Smarter Grundriss toont je huis als levende plattegrond op het dashboard. Elke verdieping uit Home Assistant wordt een tabblad, elke ruimte een tegel met een isometrische ruimtefoto. Lampen schijnen in hun kleur, ruimtes zonder licht worden donker, open ramen kleuren oranje, rook- en watermelders laten de ruimte rood pulseren en boven terras en balkon trekt het actuele weer. Niets te tekenen: verdiepingen, ruimtes en apparaten komen rechtstreeks uit Home Assistant.
+Smarter Grundriss toont je huis als levende plattegrond op het dashboard. Elke verdieping uit Home Assistant wordt een tabblad, en de kaart tekent die zelf in isometrische weergave: witte wanden, houten vloeren, meubels, deuren en ramen, aangesneden voorwanden. Lampen schijnen in hun kleur, ruimtes zonder licht worden donker, open ramen kleuren oranje, rook- en watermelders laten de ruimte rood pulseren en boven terras en balkon trekt het actuele weer. Niets te tekenen: de kaart rangschikt en richt de ruimtes automatisch in, met de plattegrond-editor rangschik je ze zelf.
 
-> **Alles experimenteel.** 0.2.0 is getest met verzonnen testgegevens in de browser en in de testomgeving van Home Assistant, nog niet in een echte installatie. Feedback helpt: ga met de muis over „Experimenteel” of tik erop, dan ✓ of ✕.
+> **Alles experimenteel.** 0.3.0 is getest met verzonnen testgegevens in de browser en in de testomgeving van Home Assistant, nog niet in een echte installatie. Feedback helpt: ga met de muis over „Experimenteel” of tik erop, dan ✓ of ✕.
 
 ## Functies
 
-- **Verdiepingen en ruimtes aanmaken in de kaart** (Instellingen → „Verdiepingen en ruimtes”, ook in de kaarteditor): aanmaken, hernoemen, verplaatsen en verwijderen, ruimtefoto uit de galerij of zelf uploaden.
+- **Isometrische verdiepingen**, door de kaart zelf getekend: ruimtes op schaal naast elkaar, hoge achterwanden met ramen, lage voorwanden, deuren, vloeren van hout, tegels, beton, vlonder of tapijt en 28 meubelstukken. Geen foto's, geen afbeeldingsbestanden.
+- **Plattegrond-editor** („Bewerken” bij een verdieping, Instellingen → „Plattegrond bewerken” of de kaarteditor): ruimtes slepen (klikken vast aan buren), grootte wijzigen, vloer kiezen, deuren en ramen plaatsen en aan sensoren koppelen, meubels toevoegen, draaien en kopiëren, apparaten plaatsen, met isometrisch voorbeeld.
+- **Automatische indeling** zolang er geen plattegrond is opgeslagen.
+- **Verdiepingen en ruimtes aanmaken in de kaart** (Instellingen → „Verdiepingen en ruimtes”, ook in de kaarteditor).
 - **Verdiepingen als tabbladen**, ruimtes zonder verdieping onder „Overige ruimtes”; elk tabblad is in de kaarteditor te verbergen.
-- **Overzicht** van alle verdiepingen met ruimtefoto's, lampen aan, open ramen, gemiddelde temperatuur en waarschuwingen.
-- **Ruimtefoto's** op naam (woonkamer, slaapkamer, keuken, kantoor, technische ruimte, dakterras, lege ruimte); een foto bij de ruimte of een eigen afbeelding (`/local/…`) gaat voor.
-- **Licht live** in lampkleur en helderheid, donkere ruimtes bij licht uit.
-- **Symbolen**: tikken schakelt, vasthouden opent het Home Assistant-venster; beheerders slepen symbolen naar hun plek.
-- **Ruimtevenster** met alle apparaten, **weer** boven buitenruimtes, **waarschuwingen** voor rook, water, gas en raam open bij regen, **statuschips** als filter.
+- **Overzicht** van alle verdiepingen als kleine isometrische tekeningen met lampen aan, open ramen, gemiddelde temperatuur en waarschuwingen.
+- **Licht live** in lampkleur en helderheid op de vloer, ledstrips aan de wand, donkere ruimtes bij licht uit, open ramen oranje.
+- **Symbolen**: tikken schakelt, vasthouden opent het Home Assistant-venster.
+- **Ruimtevenster** met tekening en alle apparaten, **weer** boven buitenruimtes, **waarschuwingen** voor rook, water, gas en raam open bij regen, **statuschips** als filter.
 - Duits, Engels, Nederlands. Gratis, lokaal, geen account, geen cloud, geen betaalde functies.
 
 ## Installatie
@@ -47,12 +49,13 @@ Alles blijft in je Home Assistant, behalve de versiecontrole bij `api.github.com
 
 ## Bekende beperkingen
 
-Nog niet getest in een echte installatie. Geen 3D en geen tekentool. Zes ingebouwde ruimtefoto's plus een lege ruimte. Nederlandse teksten zijn niet door moedertaalsprekers gecontroleerd.
+Nog niet getest in een echte installatie. Ruimtes zijn rechthoeken, één vaste kijkrichting. Posities uit 0.2.0 worden niet overgenomen. Nederlandse teksten zijn niet door moedertaalsprekers gecontroleerd.
 
 ## Versiegeschiedenis
 
 | Versie | Wijzigingen |
 |---|---|
+| **0.3.0** | De kaart tekent de verdiepingen zelf isometrisch; plattegrond-editor; automatische indeling en inrichting; open ramen oranje, ledstrips aan de wand. Ruimtefoto's, galerij en upload verwijderd. Experimenteel. |
 | **0.2.0** | Verdiepingen en ruimtes aanmaken, hernoemen, verplaatsen en verwijderen in de kaart en de kaarteditor; ruimtefoto uit galerij of uploaden. Experimenteel. |
 | **0.1.0** | Eerste versie (niet uitgebracht). |
 

@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 318f09ff5443169b1a82b5aeedf454a6fc5f7910964d1aca46b01ef3968f8145
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): e0f6356013f575f71f25496cdf1232ef971a82f6420700d94ceec96163d95f64
 """Datenhaltung: Raumanordnung, Versionspruefung und Benachrichtigung der Karten."""
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from .const import (
     UPDATE_INTERVAL_HOURS,
     VERSION,
 )
-from .layout import clean_layout, clean_room
+from .layout import clean_layout, clean_plan, clean_room
 from .updates import build_version_info, parse_release, parse_release_list
 
 _LOGGER = logging.getLogger(__name__)
@@ -36,7 +36,7 @@ class GrundrissManager:
     def __init__(self, hass: HomeAssistant, check_updates: bool) -> None:
         self.hass = hass
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
-        self.layout: dict[str, Any] = {"rooms": {}}
+        self.layout: dict[str, Any] = {"rooms": {}, "plans": {}}
         self._check_updates = check_updates
         self._release: dict[str, str] | None = None
         self._checked: str | None = None
@@ -110,7 +110,19 @@ class GrundrissManager:
             rooms[area_id] = cleaned
         else:
             rooms.pop(area_id, None)
-        self.layout = clean_layout({"rooms": rooms})
+        self.layout = clean_layout({"rooms": rooms, "plans": self.layout.get("plans", {})})
+        self._store.async_delay_save(lambda: self.layout, SAVE_DELAY)
+        self._notify()
+
+    @callback
+    def async_set_plan(self, floor_id: str, plan: dict[str, Any] | None) -> None:
+        """Speichert den Grundriss einer Etage (``None`` = automatisch anordnen)."""
+        plans = dict(self.layout.get("plans", {}))
+        if plan is None:
+            plans.pop(floor_id, None)
+        else:
+            plans[floor_id] = clean_plan(plan)
+        self.layout = clean_layout({"rooms": self.layout.get("rooms", {}), "plans": plans})
         self._store.async_delay_save(lambda: self.layout, SAVE_DELAY)
         self._notify()
 

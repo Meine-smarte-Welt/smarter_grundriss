@@ -1,9 +1,9 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 2753424efba8572ba5e668fb44a1c9ab7f7fd3de41827abd70e2900530f34d1a
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): b54639d3b3ce8902eee249980c42c3e2c2d43e352ec9e7c24f71d540c8b61332
 /* Smarter Grundriss – Grundriss-Karte für Home Assistant von „Meine smarte Welt“.
    Geschosse als Reiter, Räume als isometrische Bilder, live mit Licht, Fenstern, Wetter und Warnungen.
    Etagen, Bereiche und Entitäten kommen aus Home Assistant; Positionen und Raumbilder speichert die Integration. */
 
-const CARD_VERSION = "0.2.0";
+const CARD_VERSION = "0.3.0";
 const DOMAIN = "smarter_grundriss";
 const PROJEKT = "smarter_grundriss";
 const BASE = "/smarter_grundriss_files";
@@ -30,16 +30,7 @@ const I18N = {
     g_light: "Licht", g_switch: "Schalter", g_cover: "Rollläden und Markisen", g_climate: "Klima",
     g_opening: "Fenster und Türen", g_security: "Sicherheit", g_media: "Medien", g_sensor: "Sensoren", g_scene: "Szenen",
     g_look: "Darstellung", nothing: "In diesem Bereich gibt es keine passenden Geräte.",
-    image: "Raumbild", image_auto: "Automatisch (nach Raumname)", image_own: "Eigenes Bild (Adresse)",
-    image_hint: "Eigenes Bild: Datei nach /config/www legen und als /local/datei.jpg eintragen. Ein Bild am Bereich in Home Assistant wird automatisch genommen.",
-    img_wohnzimmer: "Wohnzimmer", img_schlafzimmer: "Schlafzimmer", img_kueche: "Küche", img_buero: "Büro",
-    img_technik: "Technikraum", img_dachterrasse: "Dachterrasse", img_leer: "Leerer Raum",
-    outdoor: "Außenbereich (Wetter anzeigen)", hidden_room: "Raum ausblenden", reset_pos: "Positionen zurücksetzen",
-    save: "Speichern", saved: "Gespeichert", save_failed: "Speichern fehlgeschlagen: {e}", invalid_url: "Diese Adresse ist nicht erlaubt.",
-    edit: "Positionen bearbeiten", edit_on: "Bearbeiten: Ziehe die Symbole an ihren Platz. Gespeichert wird beim Loslassen.",
-    done: "Fertig", edit_hint: "Nur für Administratoren. Ziehe in den Etagen die Symbole an ihren Platz.",
-    edit_local: "Die Integration ist nicht eingerichtet. Positionen werden nur in diesem Browser gespeichert.",
-    app_version: "App-Version", card: "Karte", integration: "Integration", latest: "Neueste Version", checked: "Zuletzt geprüft",
+    outdoor: "Außenbereich (Geländer, Wetter)", hidden_room: "Raum ausblenden", save: "Speichern", saved: "Gespeichert", save_failed: "Speichern fehlgeschlagen: {e}", done: "Fertig", app_version: "App-Version", card: "Karte", integration: "Integration", latest: "Neueste Version", checked: "Zuletzt geprüft",
     check_now: "Jetzt prüfen", release: "Release ansehen", not_installed: "nicht eingerichtet",
     update_avail: "Neue Version {v} verfügbar. Aktualisiere über HACS und starte Home Assistant neu. Danach Browser neu laden (Strg+F5).",
     mismatch: "Karte und Integration haben unterschiedliche Versionen. Browser neu laden (Strg+F5).",
@@ -47,7 +38,7 @@ const I18N = {
     status: "Status", connected: "Integration", yes: "verbunden", no: "nicht verbunden", floors: "Etagen", areas: "Bereiche", devices_placed: "Symbole",
     look: "Darstellung und Kategorien", look_hint: "Ändern über den Stift der Karte (Karten-Editor).", shown: "sichtbar", hidden: "ausgeblendet",
     action_failed: "Aktion fehlgeschlagen: {e}", exp_given: "Rückmeldung gegeben", exp_where: "Zu finden: {w}",
-    w_overview: "Reiter Übersicht", w_floor: "Etagen-Reiter", w_tiles: "Raumkacheln", w_popup: "Raum-Fenster", w_settings: "Reiter Einstellungen", w_status: "Statuszeile",
+    w_overview: "Reiter Übersicht", w_floor: "Etagen-Reiter", w_tiles: "Etagenansicht", w_popup: "Raum-Fenster", w_settings: "Reiter Einstellungen", w_status: "Statuszeile",
     weather: "Wetter", feel: "{t}",
     cond_rainy: "Regen", cond_pouring: "Starkregen", cond_snowy: "Schnee", cond_snowy_rainy: "Schneeregen", cond_lightning_rainy: "Gewitter", cond_hail: "Hagel",
   },
@@ -66,16 +57,7 @@ const I18N = {
     g_light: "Lights", g_switch: "Switches", g_cover: "Blinds and awnings", g_climate: "Climate",
     g_opening: "Windows and doors", g_security: "Security", g_media: "Media", g_sensor: "Sensors", g_scene: "Scenes",
     g_look: "Appearance", nothing: "There are no matching devices in this area.",
-    image: "Room picture", image_auto: "Automatic (by room name)", image_own: "Own picture (address)",
-    image_hint: "Own picture: put the file into /config/www and enter /local/file.jpg. A picture set on the area in Home Assistant is used automatically.",
-    img_wohnzimmer: "Living room", img_schlafzimmer: "Bedroom", img_kueche: "Kitchen", img_buero: "Office",
-    img_technik: "Utility room", img_dachterrasse: "Roof terrace", img_leer: "Empty room",
-    outdoor: "Outdoor area (show weather)", hidden_room: "Hide room", reset_pos: "Reset positions",
-    save: "Save", saved: "Saved", save_failed: "Saving failed: {e}", invalid_url: "This address is not allowed.",
-    edit: "Edit positions", edit_on: "Editing: drag the icons into place. They are saved when you let go.",
-    done: "Done", edit_hint: "Administrators only. Drag the icons on the floors into place.",
-    edit_local: "The integration is not set up. Positions are only stored in this browser.",
-    app_version: "App version", card: "Card", integration: "Integration", latest: "Latest version", checked: "Last checked",
+    outdoor: "Outdoor area (railing, weather)", hidden_room: "Hide room", save: "Save", saved: "Saved", save_failed: "Saving failed: {e}", done: "Done", app_version: "App version", card: "Card", integration: "Integration", latest: "Latest version", checked: "Last checked",
     check_now: "Check now", release: "View release", not_installed: "not set up",
     update_avail: "New version {v} available. Update through HACS and restart Home Assistant. Then reload the browser (Ctrl+F5).",
     mismatch: "Card and integration have different versions. Reload the browser (Ctrl+F5).",
@@ -83,7 +65,7 @@ const I18N = {
     status: "Status", connected: "Integration", yes: "connected", no: "not connected", floors: "Floors", areas: "Areas", devices_placed: "Icons",
     look: "Appearance and categories", look_hint: "Change through the card's pencil (card editor).", shown: "shown", hidden: "hidden",
     action_failed: "Action failed: {e}", exp_given: "Feedback given", exp_where: "Found in: {w}",
-    w_overview: "Overview tab", w_floor: "Floor tabs", w_tiles: "Room tiles", w_popup: "Room window", w_settings: "Settings tab", w_status: "Status row",
+    w_overview: "Overview tab", w_floor: "Floor tabs", w_tiles: "Floor view", w_popup: "Room window", w_settings: "Settings tab", w_status: "Status row",
     weather: "Weather", feel: "{t}",
     cond_rainy: "rain", cond_pouring: "heavy rain", cond_snowy: "snow", cond_snowy_rainy: "sleet", cond_lightning_rainy: "thunderstorm", cond_hail: "hail",
   },
@@ -102,16 +84,7 @@ const I18N = {
     g_light: "Verlichting", g_switch: "Schakelaars", g_cover: "Rolluiken en zonneschermen", g_climate: "Klimaat",
     g_opening: "Ramen en deuren", g_security: "Beveiliging", g_media: "Media", g_sensor: "Sensoren", g_scene: "Scènes",
     g_look: "Weergave", nothing: "In deze ruimte zijn geen passende apparaten.",
-    image: "Ruimtefoto", image_auto: "Automatisch (op naam)", image_own: "Eigen afbeelding (adres)",
-    image_hint: "Eigen afbeelding: zet het bestand in /config/www en vul /local/bestand.jpg in. Een afbeelding bij de ruimte in Home Assistant wordt automatisch gebruikt.",
-    img_wohnzimmer: "Woonkamer", img_schlafzimmer: "Slaapkamer", img_kueche: "Keuken", img_buero: "Kantoor",
-    img_technik: "Technische ruimte", img_dachterrasse: "Dakterras", img_leer: "Lege ruimte",
-    outdoor: "Buitenruimte (weer tonen)", hidden_room: "Ruimte verbergen", reset_pos: "Posities herstellen",
-    save: "Opslaan", saved: "Opgeslagen", save_failed: "Opslaan mislukt: {e}", invalid_url: "Dit adres is niet toegestaan.",
-    edit: "Posities bewerken", edit_on: "Bewerken: sleep de symbolen naar hun plek. Opslaan gebeurt bij loslaten.",
-    done: "Klaar", edit_hint: "Alleen voor beheerders. Sleep de symbolen op de verdiepingen naar hun plek.",
-    edit_local: "De integratie is niet ingesteld. Posities worden alleen in deze browser opgeslagen.",
-    app_version: "App-versie", card: "Kaart", integration: "Integratie", latest: "Nieuwste versie", checked: "Laatst gecontroleerd",
+    outdoor: "Buitenruimte (reling, weer)", hidden_room: "Ruimte verbergen", save: "Opslaan", saved: "Opgeslagen", save_failed: "Opslaan mislukt: {e}", done: "Klaar", app_version: "App-versie", card: "Kaart", integration: "Integratie", latest: "Nieuwste versie", checked: "Laatst gecontroleerd",
     check_now: "Nu controleren", release: "Release bekijken", not_installed: "niet ingesteld",
     update_avail: "Nieuwe versie {v} beschikbaar. Werk bij via HACS en herstart Home Assistant. Laad daarna de browser opnieuw (Ctrl+F5).",
     mismatch: "Kaart en integratie hebben verschillende versies. Laad de browser opnieuw (Ctrl+F5).",
@@ -119,7 +92,7 @@ const I18N = {
     status: "Status", connected: "Integratie", yes: "verbonden", no: "niet verbonden", floors: "Verdiepingen", areas: "Ruimtes", devices_placed: "Symbolen",
     look: "Weergave en categorieën", look_hint: "Wijzigen via het potlood van de kaart (kaarteditor).", shown: "zichtbaar", hidden: "verborgen",
     action_failed: "Actie mislukt: {e}", exp_given: "Feedback gegeven", exp_where: "Te vinden: {w}",
-    w_overview: "Tabblad Overzicht", w_floor: "Verdiepingstabbladen", w_tiles: "Ruimtetegels", w_popup: "Ruimtevenster", w_settings: "Tabblad Instellingen", w_status: "Statusregel",
+    w_overview: "Tabblad Overzicht", w_floor: "Verdiepingstabbladen", w_tiles: "Verdiepingsweergave", w_popup: "Ruimtevenster", w_settings: "Tabblad Instellingen", w_status: "Statusregel",
     weather: "Weer", feel: "{t}",
     cond_rainy: "regen", cond_pouring: "zware regen", cond_snowy: "sneeuw", cond_snowy_rainy: "natte sneeuw", cond_lightning_rainy: "onweer", cond_hail: "hagel",
   },
@@ -371,23 +344,23 @@ const G_BEDIENUNG = { de: "Bedienung", en: "Control", nl: "Bediening" };
 const G_LIVE = { de: "Live-Anzeige", en: "Live view", nl: "Live-weergave" };
 const EXPERIMENTAL = [
   { key: "geschoss_reiter", since: "0.1.0", gruppe: G_ANSICHT, w: "w_floor",
-    label: { de: "Etagen als Reiter mit Raumkacheln", en: "Floors as tabs with room tiles", nl: "Verdiepingen als tabbladen met ruimtetegels" } },
+    label: { de: "Etagen als Reiter mit eigener Etagenansicht", en: "Floors as tabs with their own floor view", nl: "Verdiepingen als tabbladen met eigen verdiepingsweergave" } },
   { key: "uebersicht", since: "0.1.0", gruppe: G_ANSICHT, w: "w_overview",
     label: { de: "Übersicht aller Etagen", en: "Overview of all floors", nl: "Overzicht van alle verdiepingen" } },
-  { key: "raumbilder", since: "0.1.0", kurz: { de: "Raumbilder", en: "Room pictures", nl: "Ruimtefoto's" }, gruppe: G_ANSICHT, w: "w_tiles",
-    label: { de: "Raumbilder nach Raumname, Bild am Bereich oder eigenes Bild", en: "Room pictures by name, area picture or own picture", nl: "Ruimtefoto's op naam, foto van de ruimte of eigen afbeelding" } },
+  { key: "iso_ansicht", since: "0.3.0", kurz: { de: "Iso-Ansicht", en: "Iso view", nl: "Iso-weergave" }, gruppe: G_ANSICHT, w: "w_tiles",
+    label: { de: "Etagen selbst isometrisch gezeichnet: Wände, Böden, Möbel, Türen und Fenster", en: "Floors drawn isometrically by the card: walls, floors, furniture, doors and windows", nl: "Verdiepingen zelf isometrisch getekend: wanden, vloeren, meubels, deuren en ramen" } },
   { key: "licht_live", since: "0.1.0", kurz: { de: "Licht live", en: "Live light", nl: "Licht live" }, gruppe: G_LIVE, w: "w_tiles",
-    label: { de: "Lichtschein in Lampenfarbe, dunkle Räume bei Licht aus", en: "Light glow in the lamp colour, dark rooms when lights are off", nl: "Lichtschijn in lampkleur, donkere ruimtes bij licht uit" } },
+    label: { de: "Lichtschein in Lampenfarbe auf dem Boden, LED-Streifen an der Wand, dunkle Räume bei Licht aus, offene Fenster orange", en: "Light glow in the lamp colour on the floor, LED strips on the wall, dark rooms when lights are off, open windows in orange", nl: "Lichtschijn in lampkleur op de vloer, ledstrips aan de wand, donkere ruimtes bij licht uit, open ramen oranje" } },
   { key: "symbole_tippen", since: "0.1.0", kurz: { de: "Symbole tippen/halten", en: "Tap/hold icons", nl: "Symbolen tikken/vasthouden" }, gruppe: G_BEDIENUNG, w: "w_tiles",
     label: { de: "Symbole im Raum: Tippen schaltet, Halten öffnet Details", en: "Icons in the room: tap toggles, hold opens details", nl: "Symbolen in de ruimte: tikken schakelt, vasthouden opent details" } },
   { key: "etagen_raeume", since: "0.2.0", gruppe: G_BEDIENUNG, w: "w_settings",
-    label: { de: "Etagen und Räume anlegen, umbenennen, verschieben und löschen; Raumbild aus Galerie oder hochladen", en: "Create, rename, move and delete floors and rooms; room picture from gallery or upload", nl: "Verdiepingen en ruimtes aanmaken, hernoemen, verplaatsen en verwijderen; ruimtefoto uit galerij of uploaden" } },
-  { key: "positionen_bearbeiten", since: "0.1.0", gruppe: G_BEDIENUNG, w: "w_settings",
-    label: { de: "Positionen der Symbole per Ziehen bearbeiten", en: "Edit icon positions by dragging", nl: "Posities van symbolen bewerken door slepen" } },
+    label: { de: "Etagen und Räume anlegen, umbenennen, verschieben und löschen", en: "Create, rename, move and delete floors and rooms", nl: "Verdiepingen en ruimtes aanmaken, hernoemen, verplaatsen en verwijderen" } },
+  { key: "grundriss_editor", since: "0.3.0", gruppe: G_BEDIENUNG, w: "w_settings",
+    label: { de: "Grundriss-Editor: Räume verschieben und in der Größe ändern, Möbel, Türen, Fenster und Geräte setzen", en: "Floor plan editor: move and resize rooms, place furniture, doors, windows and devices", nl: "Plattegrond-editor: ruimtes verplaatsen en vergroten, meubels, deuren, ramen en apparaten plaatsen" } },
   { key: "raum_popup", since: "0.1.0", gruppe: G_BEDIENUNG, w: "w_popup",
     label: { de: "Raum-Fenster mit allen Geräten des Bereichs", en: "Room window with all devices of the area", nl: "Ruimtevenster met alle apparaten van de ruimte" } },
   { key: "raum_darstellung", since: "0.1.0", gruppe: G_BEDIENUNG, w: "w_popup",
-    label: { de: "Raumbild, Außenbereich und Ausblenden je Raum", en: "Room picture, outdoor and hiding per room", nl: "Ruimtefoto, buitenruimte en verbergen per ruimte" } },
+    label: { de: "Außenbereich und Ausblenden je Raum", en: "Outdoor and hiding per room", nl: "Buitenruimte en verbergen per ruimte" } },
   { key: "wetter", since: "0.1.0", gruppe: G_LIVE, w: "w_status",
     label: { de: "Wetter über Außenbereichen (Regen, Schnee, Wolken, Sonne)", en: "Weather over outdoor areas (rain, snow, clouds, sun)", nl: "Weer boven buitenruimtes (regen, sneeuw, wolken, zon)" } },
   { key: "warnungen", since: "0.1.0", gruppe: G_LIVE, w: "w_status",
@@ -416,25 +389,6 @@ const SAFE_COLOR_RE = /^[a-zA-Z0-9#(),.%\-\s]+$/;
 function sanitizeColor(v) { const t = String(v || "").trim(); return t && SAFE_COLOR_RE.test(t) ? t : ""; }
 
 /* ------------------------------------------------------------------ Räume und Geräte */
-
-const BUILTIN_IMAGES = ["wohnzimmer", "schlafzimmer", "kueche", "buero", "technik", "dachterrasse", "leer"];
-const ROOM_IMAGE_RULES = [
-  ["technik", /techn|heiz|keller|hauswirt|\bhwr\b|wasch|utility|boiler|laundry|garage|werkst|abstell|kelder|berging|cellar|basement|vorrat|pantry/],
-  ["dachterrasse", /dach|terrass|balkon|garten|loggia|roof|terrace|balcon|garden|patio|tuin|au(ss|ß)en|outdoor|carport|einfahrt|\bhof\b|veranda/],
-  ["kueche", /küche|kueche|kitchen|keuken|\bkoch/],
-  ["buero", /büro|buero|office|arbeit|kantoor|studio|werkkamer|study|bibliothek|library/],
-  ["schlafzimmer", /schlaf|bed|slaap|eltern|gäste|gaeste|guest|kinder|\bkid|nursery|ankleide/],
-  ["wohnzimmer", /wohn|living|lounge|woon|stube|\bess|dining|eetkamer|salon/],
-];
-const OUTDOOR_RE = /dach|terrass|balkon|garten|loggia|roof|terrace|balcon|garden|patio|tuin|au(ss|ß)en|outdoor|carport|einfahrt|\bhof\b|veranda/;
-// Eigene Bilder nur aus Home Assistant oder per https (gleiche Regel wie layout.py).
-const IMAGE_RE = /^(?:\/local\/|\/media\/local\/|\/api\/image\/serve\/|https:\/\/)[A-Za-z0-9._~/%:?=&+,@!$*-]{1,500}$/;
-
-function autoImage(name) {
-  const n = String(name || "").toLowerCase();
-  for (const [img, re] of ROOM_IMAGE_RULES) if (re.test(n)) return img;
-  return "leer";
-}
 
 const OPENING_DC = ["window", "door", "opening", "garage_door"];
 const MOTION_DC = ["motion", "occupancy", "presence"];
@@ -510,15 +464,576 @@ function lightColor(st) {
   return "";
 }
 
-/** Standardpositionen: gleichmäßig auf der Bodenraute der isometrischen Bilder verteilt. */
-function defaultPositions(ids) {
-  const n = ids.length, cols = Math.max(1, Math.ceil(Math.sqrt(n))), rows = Math.max(1, Math.ceil(n / cols));
-  const out = {};
+/* ------------------------------------------------------------------ Grundriss: Modell und isometrische Zeichnung
+   Die Karte zeichnet jede Etage selbst als isometrische Ansicht (SVG): weiße Wände, Holzboden, dunkler Hintergrund,
+   warmes Licht und vorne niedrige, angeschnittene Wände. Alle Maße in Metern. Ohne gespeicherten Grundriss ordnet die
+   Karte die Räume automatisch an und stellt passende Möbel hinein. */
+
+const ISO_S = 40, ISO_C = Math.cos(Math.PI / 6);
+const WALL_H = 2.6, WALL_LOW = 0.42, WALL_T = 0.14, RAIL_H = 1.0, SLAB = 0.2;
+const PLAN_FLOORS = ["holz", "fliese", "beton", "terrasse", "teppich"];
+const FLOOR_LOOK = {
+  holz: { c: "#b78a5e", line: "#8f6440", step: 0.2, dir: "x" },
+  fliese: { c: "#d8d5cf", line: "#b3aea6", step: 0.6, dir: "xy" },
+  beton: { c: "#a3a39f", line: "#8e8e8a", step: 1.2, dir: "xy" },
+  terrasse: { c: "#8e7a62", line: "#6c5b47", step: 0.15, dir: "y" },
+  teppich: { c: "#b8ab98", line: "#a89b88", step: 0, dir: "" },
+};
+const FC = {
+  stoff: "#8b8f95", stoffh: "#a7abb1", holz: "#a77a4d", holzh: "#c49c70", weiss: "#ebe7e0", dunkel: "#3c3f45", schwarz: "#24262a",
+  metall: "#c2c6cb", bett: "#ece8e0", decke: "#7f99b4", gruen: "#4d7c46", topf: "#cbc2b5", teppich: "#c9b89f", glas: "#a9d8ff",
+  arbeit: "#393939", buch1: "#a6533f", buch2: "#3f6a8a", buch3: "#c9a24b",
+};
+// Möbel: Teile als [u0, v0, u1, v1, z0, z1, Farbe, Deckkraft]; v = 0 ist die Rückseite (bei Drehung 0 im Norden).
+const legs = (h, c = FC.dunkel, i = 0.04) => [[0, 0, i, i, 0, h, c], [1 - i, 0, 1, i, 0, h, c], [0, 1 - i, i, 1, 0, h, c], [1 - i, 1 - i, 1, 1, 0, h, c]];
+const FURNITURE = {
+  sofa: { w: 2.2, d: 0.95, p: [[0, 0, 1, 1, 0.08, 0.42, FC.stoff], [0, 0, 1, 0.26, 0.42, 0.86, FC.stoff], [0, 0.26, 0.09, 1, 0.42, 0.62, FC.stoff], [0.91, 0.26, 1, 1, 0.42, 0.62, FC.stoff], [0.09, 0.26, 0.91, 0.96, 0.42, 0.5, FC.stoffh]] },
+  sessel: { w: 0.85, d: 0.85, p: [[0, 0, 1, 1, 0.08, 0.42, FC.stoffh], [0, 0, 1, 0.24, 0.42, 0.9, FC.stoffh], [0, 0.24, 0.14, 1, 0.42, 0.62, FC.stoffh], [0.86, 0.24, 1, 1, 0.42, 0.62, FC.stoffh]] },
+  bett: { w: 1.8, d: 2.1, p: [[0, 0, 1, 1, 0, 0.3, FC.holz], [0, 0, 1, 0.06, 0.3, 1.0, FC.holz], [0.03, 0.06, 0.97, 0.98, 0.3, 0.52, FC.bett], [0.08, 0.09, 0.46, 0.22, 0.52, 0.64, "#f7f5f1"], [0.54, 0.09, 0.92, 0.22, 0.52, 0.64, "#f7f5f1"], [0.02, 0.42, 0.98, 0.99, 0.52, 0.57, FC.decke]] },
+  nachttisch: { w: 0.45, d: 0.4, p: [[0, 0, 1, 1, 0, 0.5, FC.holzh]] },
+  schrank: { w: 1.6, d: 0.6, p: [[0, 0, 1, 1, 0, 2.1, FC.weiss], [0.495, 0.98, 0.505, 1, 0.1, 2.0, "#c9c4bc"]] },
+  regal: { w: 1.0, d: 0.35, p: [[0, 0, 0.05, 1, 0, 1.8, FC.holz], [0.95, 0, 1, 1, 0, 1.8, FC.holz], ...[0, 0.45, 0.9, 1.35, 1.76].map(z => [0.05, 0, 0.95, 1, z, z + 0.04, FC.holz]),
+    [0.1, 0.1, 0.3, 0.9, 0.49, 0.8, FC.buch1], [0.32, 0.15, 0.5, 0.9, 0.49, 0.75, FC.buch2], [0.6, 0.1, 0.85, 0.9, 0.94, 1.22, FC.buch3], [0.15, 0.1, 0.4, 0.9, 1.39, 1.62, FC.buch2]] },
+  tisch: { w: 1.6, d: 0.9, p: [[0, 0, 1, 1, 0.72, 0.76, FC.holz], ...legs(0.72)] },
+  couchtisch: { w: 1.0, d: 0.6, p: [[0, 0, 1, 1, 0.36, 0.4, FC.holzh], [0.12, 0.15, 0.88, 0.85, 0, 0.36, FC.dunkel]] },
+  teppich: { w: 2.4, d: 1.7, p: [[0, 0, 1, 1, 0, 0.015, FC.teppich]] },
+  tvboard: { w: 1.8, d: 0.4, p: [[0, 0, 1, 1, 0.05, 0.45, FC.weiss], [0.14, 0.3, 0.86, 0.4, 0.5, 1.12, FC.schwarz], [0.46, 0.2, 0.54, 0.4, 0.45, 0.5, FC.dunkel]] },
+  zeile: { w: 3.0, d: 0.6, p: [[0, 0, 1, 1, 0, 0.88, FC.weiss], [0, 0, 1, 1, 0.88, 0.92, FC.arbeit], [0.4, 0.3, 0.6, 0.8, 0.92, 0.94, FC.metall], [0.08, 0.05, 0.2, 0.35, 0.92, 1.25, FC.metall]] },
+  insel: { w: 1.8, d: 0.9, p: [[0.03, 0.03, 0.97, 0.97, 0, 0.88, FC.weiss], [0, 0, 1, 1, 0.88, 0.93, FC.arbeit]] },
+  kuehlschrank: { w: 0.65, d: 0.65, p: [[0, 0, 1, 1, 0, 2.0, FC.metall], [0.85, 0.98, 0.9, 1, 1.0, 1.6, FC.dunkel]] },
+  schreibtisch: { w: 1.4, d: 0.7, p: [[0, 0, 1, 1, 0.72, 0.75, FC.holzh], [0, 0, 0.04, 1, 0, 0.72, FC.dunkel], [0.96, 0, 1, 1, 0, 0.72, FC.dunkel], [0.28, 0.12, 0.72, 0.17, 0.82, 1.16, FC.schwarz], [0.47, 0.12, 0.53, 0.3, 0.75, 0.82, FC.dunkel]] },
+  stuhl: { w: 0.5, d: 0.5, p: [[0, 0, 1, 1, 0.44, 0.49, FC.dunkel], [0, 0, 1, 0.12, 0.49, 0.92, FC.dunkel], [0.44, 0.44, 0.56, 0.56, 0, 0.44, FC.metall]] },
+  pflanze: { w: 0.5, d: 0.5, p: [[0.22, 0.22, 0.78, 0.78, 0, 0.42, FC.topf]], blob: [0.5, 0.5, 0.42, 1.15, 0.34] },
+  waermepumpe: { w: 0.7, d: 0.7, p: [[0, 0, 1, 1, 0, 1.8, FC.weiss], [0.3, 0.98, 0.7, 1, 1.3, 1.48, FC.schwarz], [0.2, 0, 0.35, 0.2, 1.8, 2.4, FC.metall], [0.65, 0, 0.8, 0.2, 1.8, 2.4, FC.metall]] },
+  speicher: { w: 0.7, d: 0.7, p: [[0.05, 0.05, 0.95, 0.95, 0, 1.9, "#dadde2"], [0.4, 0.4, 0.6, 0.6, 1.9, 2.4, FC.metall]] },
+  waschmaschine: { w: 0.6, d: 0.6, p: [[0, 0, 1, 1, 0, 0.85, FC.weiss], [0, 0, 1, 1, 0.85, 0.88, "#d6d2cb"], [0.25, 0.98, 0.75, 1, 0.25, 0.65, "#7d8896"]] },
+  schaltschrank: { w: 0.8, d: 0.25, p: [[0, 0, 1, 1, 0.6, 1.8, "#d2d4d7"], [0.08, 0.97, 0.92, 1, 0.7, 1.7, "#bfc2c6"]] },
+  wanne: { w: 1.7, d: 0.75, p: [[0, 0, 1, 1, 0, 0.56, FC.weiss], [0.06, 0.1, 0.94, 0.9, 0.56, 0.57, "#cfe6f2"]] },
+  dusche: { w: 0.9, d: 0.9, p: [[0, 0, 1, 1, 0, 0.06, FC.weiss], [0, 0.97, 1, 1, 0.06, 2.0, FC.glas, 0.35], [0.97, 0, 1, 0.97, 0.06, 2.0, FC.glas, 0.35], [0.4, 0, 0.6, 0.06, 1.8, 2.0, FC.metall]] },
+  wc: { w: 0.4, d: 0.62, p: [[0.08, 0, 0.92, 0.26, 0.3, 0.82, FC.weiss], [0.1, 0.22, 0.9, 0.98, 0, 0.42, FC.weiss]] },
+  waschbecken: { w: 0.7, d: 0.48, p: [[0, 0, 1, 1, 0.45, 0.86, FC.weiss], [0.12, 0, 0.88, 0.05, 1.1, 1.85, FC.glas, 0.7]] },
+  gartenstuhl: { w: 0.6, d: 0.6, p: [[0, 0, 1, 1, 0.4, 0.45, FC.holzh], [0, 0, 1, 0.12, 0.45, 0.9, FC.holzh], ...legs(0.4, FC.dunkel, 0.06)] },
+  gartentisch: { w: 1.2, d: 0.8, p: [[0, 0, 1, 1, 0.72, 0.76, FC.holzh], ...legs(0.72, FC.dunkel, 0.05)] },
+  liege: { w: 0.7, d: 1.9, p: [[0, 0.3, 1, 1, 0.22, 0.34, "#efede8"], [0, 0, 1, 0.3, 0.3, 0.62, "#efede8"], ...legs(0.22, FC.dunkel, 0.06)] },
+  treppe: { w: 1.0, d: 2.8, p: Array.from({ length: 10 }, (_, i) => [0, i / 10, 1, (i + 1) / 10, 0, (10 - i) * 0.27, i % 2 ? FC.holz : FC.holzh]) },
+};
+const FURNITURE_ICONS = {
+  sofa: "mdi:sofa-outline", sessel: "mdi:seat-outline", bett: "mdi:bed-outline", nachttisch: "mdi:table-furniture", schrank: "mdi:wardrobe-outline",
+  regal: "mdi:bookshelf", tisch: "mdi:table-chair", couchtisch: "mdi:table-furniture", teppich: "mdi:rug", tvboard: "mdi:television",
+  zeile: "mdi:countertop-outline", insel: "mdi:countertop", kuehlschrank: "mdi:fridge-outline", schreibtisch: "mdi:desk", stuhl: "mdi:chair-rolling",
+  pflanze: "mdi:sprout-outline", waermepumpe: "mdi:heat-pump-outline", speicher: "mdi:water-boiler", waschmaschine: "mdi:washing-machine",
+  schaltschrank: "mdi:server", wanne: "mdi:bathtub-outline", dusche: "mdi:shower", wc: "mdi:toilet", waschbecken: "mdi:mirror",
+  gartenstuhl: "mdi:chair-school", gartentisch: "mdi:table-picnic", liege: "mdi:lounger", treppe: "mdi:stairs",
+};
+
+const ROOM_TYPE_RULES = [
+  ["bad", /\bbad|bath|dusch|toilet|\bwc\b|badkamer|sanitär/],
+  ["flur", /flur|diele|\bgang|hall|eingang|treppe|corridor|entree|stairs/],
+  ["technik", /techn|heiz|keller|hauswirt|\bhwr\b|wasch|utility|boiler|laundry|garage|werkst|abstell|kelder|berging|cellar|basement|vorrat|pantry/],
+  ["aussen", /dach|terrass|balkon|garten|loggia|roof|terrace|balcon|garden|patio|tuin|au(ss|ß)en|outdoor|carport|einfahrt|\bhof\b|veranda/],
+  ["kueche", /küche|kueche|kitchen|keuken|\bkoch/],
+  ["buero", /büro|buero|office|arbeit|kantoor|studio|werkkamer|study|bibliothek|library/],
+  ["schlaf", /schlaf|bed|slaap|eltern|gäste|gaeste|guest|kinder|\bkid|nursery|ankleide/],
+  ["wohn", /wohn|living|lounge|woon|stube|\bess|dining|eetkamer|salon/],
+];
+const OUTDOOR_RE = ROOM_TYPE_RULES[3][1];
+const ROOM_SIZES = { wohn: [6, 4.5], kueche: [4, 3.5], schlaf: [4.5, 4], buero: [3.5, 3.5], technik: [3.5, 3], bad: [3, 2.5], flur: [2, 4], aussen: [5, 3.5], leer: [4, 3.5] };
+const ROOM_FLOOR = { bad: "fliese", technik: "beton", aussen: "terrasse" };
+const LED_RE = /led|strip|streifen|stripe|band/;
+
+function roomType(name) {
+  const n = String(name || "").toLowerCase();
+  for (const [t, re] of ROOM_TYPE_RULES) if (re.test(n)) return t;
+  return "leer";
+}
+
+const rnd = n => Math.round(n * 100) / 100;
+
+/** Möbel passend zum Raumtyp, in Raumkoordinaten; was nicht passt, fällt weg. */
+function furniturePreset(type, r) {
+  const W = r.w, D = r.d, m = 0.15, out = [];
+  const add = (t, x, y, rot = 0, w, d) => {
+    const f = FURNITURE[t];
+    let fw = w ?? f.w, fd = d ?? f.d;
+    if (rot % 180) [fw, fd] = [d ?? f.d, w ?? f.w];
+    if (x < m - 0.01 || y < m - 0.01 || x + fw > W - m + 0.01 || y + fd > D - m + 0.01) return;
+    out.push({ t, x: rnd(r.x + x), y: rnd(r.y + y), w: rnd(fw), d: rnd(fd), r: rot });
+  };
+  const cx = W / 2;
+  switch (type) {
+    case "wohn": {
+      const rw = Math.min(2.4, W - 1.2), rd = Math.min(1.7, D - 2.2);
+      if (rd > 0.8) add("teppich", cx - rw / 2, D * 0.52 - rd / 2, 0, rw, rd);
+      add("tvboard", cx - 0.9, m, 0);
+      add("sofa", cx - 1.1, D - m - 0.95, 180);
+      add("couchtisch", cx - 0.5, D * 0.52 - 0.3, 0);
+      add("sessel", m + 0.1, D * 0.52 - 0.42, 270);
+      add("pflanze", W - m - 0.5, m, 0);
+      add("pflanze", m, m, 0);
+      break;
+    }
+    case "kueche": {
+      const zw = Math.min(3.6, W - 2 * m - 0.7);
+      if (zw >= 1.2) add("zeile", m, m, 0, zw);
+      add("kuehlschrank", W - m - 0.65, m, 0);
+      if (D >= 3.2 && W >= 2.6) {
+        const iw = Math.min(1.8, W - 1.6);
+        add("insel", cx - iw / 2, D * 0.55 - 0.45, 0, iw);
+        add("stuhl", cx - 0.6, D * 0.55 + 0.55, 180);
+        add("stuhl", cx + 0.1, D * 0.55 + 0.55, 180);
+      }
+      break;
+    }
+    case "schlaf":
+      add("bett", cx - 0.9, m, 0);
+      add("nachttisch", cx - 1.45, m, 0);
+      add("nachttisch", cx + 1.0, m, 0);
+      add("schrank", m, m, 270);
+      add("teppich", cx - 0.8, 2.35, 0, 1.6, 0.8);
+      break;
+    case "buero":
+      add("schreibtisch", cx - 0.7, m, 0);
+      add("stuhl", cx - 0.25, m + 0.8, 180);
+      add("regal", m, D / 2 - 0.2, 270);
+      add("pflanze", W - m - 0.5, m, 0);
+      add("teppich", cx - 0.9, D - m - 1.3, 0, 1.8, 1.2);
+      break;
+    case "technik":
+      add("waermepumpe", m, m, 0);
+      add("speicher", m + 0.85, m, 0);
+      add("schaltschrank", W - m - 0.25, m + 0.2, 90);
+      add("waschmaschine", W - m - 0.6, D - m - 0.6, 180);
+      break;
+    case "bad":
+      add("wanne", m, m, 0);
+      add("waschbecken", W - m - 0.7, m, 0);
+      add("wc", W - m - 0.62, D - m - 0.4 - 0.3, 90);
+      add("dusche", m, D - m - 0.9, 0);
+      break;
+    case "flur":
+      add("schrank", m, m + 0.3, 270, Math.min(1.6, D - 1.2));
+      add("pflanze", W - m - 0.5, D - m - 0.5, 0);
+      break;
+    case "aussen":
+      add("gartentisch", cx - 0.6, D / 2 - 0.4, 0);
+      add("gartenstuhl", cx - 0.3, D / 2 - 1.05, 180);
+      add("gartenstuhl", cx - 0.3, D / 2 + 0.45, 0);
+      add("liege", W - m - 0.75, m + 0.1, 0);
+      add("pflanze", m, m, 0);
+      add("pflanze", m, D - m - 0.5, 0);
+      break;
+    default:
+  }
+  return out;
+}
+
+/** Räume in Reihen anordnen (Außenbereiche als letzte Reihe vorne), Reihen auf gleiche Tiefe und Breite bringen. */
+function packRooms(list, originY = 0, maxW = 12) {
+  const rows = [];
+  let row = null;
+  const indoor = list.filter(r => !r.aussen), outdoor = list.filter(r => r.aussen);
+  for (const group of [indoor, outdoor]) {
+    row = null;
+    for (const r of group) {
+      if (!row || (row.w + r.w > maxW && row.items.length)) { row = { items: [], w: 0, d: 0 }; rows.push(row); }
+      row.items.push(r); row.w += r.w; row.d = Math.max(row.d, r.d);
+    }
+  }
+  const width = Math.max(0, ...rows.map(r => r.w));
+  let y = originY;
+  for (const rw of rows) {
+    let x = 0;
+    rw.items.forEach((r, i) => {
+      r.x = x; r.y = y; r.d = rw.d;
+      if (i === rw.items.length - 1) r.w = rnd(Math.max(r.w, width - x));
+      x += r.w;
+    });
+    y += rw.d;
+  }
+  return list;
+}
+
+function edgeOf(r, side) {
+  // Liefert Linie: ori 'h' (entlang x) oder 'v' (entlang y), Lage c, Bereich a..b
+  switch (side) {
+    case "n": return { ori: "h", c: r.y, a: r.x, b: r.x + r.w };
+    case "s": return { ori: "h", c: r.y + r.d, a: r.x, b: r.x + r.w };
+    case "w": return { ori: "v", c: r.x, a: r.y, b: r.y + r.d };
+    default: return { ori: "v", c: r.x + r.w, a: r.y, b: r.y + r.d };
+  }
+}
+const OPPOSITE = { n: "s", s: "n", e: "w", w: "e" };
+
+/** Geteilte Abschnitte einer Raumkante mit Nachbarräumen. */
+function sharedParts(r, side, rooms) {
+  const e = edgeOf(r, side), parts = [];
+  for (const o of rooms) {
+    if (o === r) continue;
+    const f = edgeOf(o, OPPOSITE[side]);
+    if (Math.abs(f.c - e.c) > 0.02) continue;
+    const a = Math.max(e.a, f.a), b = Math.min(e.b, f.b);
+    if (b - a > 0.02) parts.push({ a, b, other: o });
+  }
+  return parts.sort((p, q) => p.a - q.a);
+}
+
+/** Bereich a..b ohne die Abschnitte cuts (sortiert). */
+function subtract(a, b, cuts) {
+  const out = [];
+  let cur = a;
+  for (const c of cuts) {
+    if (c.b <= cur || c.a >= b) continue;
+    if (c.a > cur + 0.005) out.push([cur, Math.min(c.a, b)]);
+    cur = Math.max(cur, c.b);
+  }
+  if (b - cur > 0.005) out.push([cur, b]);
+  return out;
+}
+
+/** Automatischer Grundriss für eine Etage. */
+function autoPlan(rooms, originY = 0) {
+  const list = rooms.map(rm => {
+    const type = roomType(rm.name), aussen = !!rm.outdoor;
+    const [w, d] = ROOM_SIZES[aussen && type !== "aussen" ? "aussen" : type];
+    return { area: rm.id, w, d, boden: ROOM_FLOOR[aussen ? "aussen" : type] || "holz", aussen, _type: aussen ? "aussen" : type, _room: rm };
+  });
+  packRooms(list, originY);
+  const items = [], openings = [];
+  for (const r of list) {
+    items.push(...furniturePreset(r._type, r));
+    if (r.aussen) continue;
+    const winEnts = r._room.entities.filter(e => e.kind === "opening" && e.dc === "window").map(e => e.id);
+    const doorEnts = r._room.entities.filter(e => e.kind === "opening" && e.dc !== "window").map(e => e.id);
+    const roomsIn = list;
+    for (const side of ["n", "w"]) {
+      if (sharedParts(r, side, roomsIn).length) continue;
+      const len = side === "n" ? r.w : r.d;
+      if (len < 1.6) continue;
+      const o = { t: "window", area: r.area, side, pos: 0.5, w: rnd(Math.min(1.8, len * 0.45)) };
+      const ent = winEnts.shift();
+      if (ent) o.entity = ent;
+      openings.push(o);
+    }
+    // Türen zu Nachbarn rechts und vorne
+    for (const side of ["e", "s"]) {
+      for (const p of sharedParts(r, side, roomsIn)) {
+        if (p.b - p.a < 1.1 || p.other.aussen) continue;
+        const e = edgeOf(r, side), len = e.b - e.a;
+        const o = { t: "door", area: r.area, side, pos: rnd(((p.a + p.b) / 2 - e.a) / len), w: 0.9 };
+        const ent = doorEnts.shift();
+        if (ent) o.entity = ent;
+        openings.push(o);
+        break;
+      }
+    }
+    // Zur Terrasse eine breite Glastür
+    for (const p of sharedParts(r, "s", roomsIn)) {
+      if (!p.other.aussen || p.b - p.a < 1.6) continue;
+      const e = edgeOf(r, "s");
+      openings.push({ t: "door", area: r.area, side: "s", pos: rnd(((p.a + p.b) / 2 - e.a) / (e.b - e.a)), w: 1.6 });
+      break;
+    }
+  }
+  return { rooms: list.map(({ _type, _room, ...r }) => ({ ...r, x: rnd(r.x), y: rnd(r.y), w: rnd(r.w), d: rnd(r.d) })), items, openings, devices: {} };
+}
+
+function autoDevicePositions(r, ids) {
+  const out = {}, n = ids.length;
+  if (!n) return out;
+  const cols = Math.max(1, Math.ceil(Math.sqrt(n * r.w / Math.max(0.5, r.d)))), rows = Math.ceil(n / cols);
   ids.forEach((id, i) => {
-    const u = ((i % cols) + 0.5) / cols, v = (Math.floor(i / cols) + 0.5) / rows;
-    out[id] = [Math.round((50 + (u - v) * 46) * 10) / 10, Math.round((60 + (u + v - 1) * 26) * 10) / 10];
+    const c = i % cols, rw = Math.floor(i / cols);
+    out[id] = [rnd(r.x + r.w * (c + 0.5) / cols), rnd(r.y + r.d * (rw + 0.5) / rows)];
   });
   return out;
+}
+
+const inRect = (r, x, y) => x >= r.x - 0.01 && x <= r.x + r.w + 0.01 && y >= r.y - 0.01 && y <= r.y + r.d + 0.01;
+
+/** Gespeicherten Grundriss mit dem aktuellen Stand der Bereiche zusammenführen. */
+function effectivePlan(floor, saved) {
+  const rooms = floor.rooms;
+  const byId = new Map(rooms.map(r => [r.id, r]));
+  let plan;
+  if (!saved || !Array.isArray(saved.rooms)) plan = { ...autoPlan(rooms), auto: true };
+  else {
+    const kept = saved.rooms.filter(r => byId.has(r.area)).map(r => ({ ...r }));
+    const missing = rooms.filter(r => !kept.some(k => k.area === r.id));
+    const keptIds = new Set(kept.map(r => r.area));
+    plan = {
+      rooms: kept, items: (saved.items || []).map(i => ({ ...i })),
+      openings: (saved.openings || []).filter(o => keptIds.has(o.area)).map(o => ({ ...o })),
+      devices: { ...(saved.devices || {}) },
+    };
+    if (missing.length) {
+      const maxY = Math.max(0, ...kept.map(r => r.y + r.d));
+      const extra = autoPlan(missing, kept.length ? maxY + 0.6 : 0);
+      plan.rooms.push(...extra.rooms); plan.items.push(...extra.items); plan.openings.push(...extra.openings);
+    }
+  }
+  // Geräte: gespeicherte Position nur, wenn sie im eigenen Raum liegt
+  const devices = {};
+  for (const pr of plan.rooms) {
+    const room = byId.get(pr.area);
+    const ids = room.entities.filter(e => MARKER_KINDS.includes(e.kind)).map(e => e.id);
+    const free = ids.filter(id => !(plan.devices[id] && inRect(pr, ...plan.devices[id])));
+    const auto = autoDevicePositions(pr, free);
+    for (const id of ids) devices[id] = auto[id] || plan.devices[id];
+  }
+  plan.devices = devices;
+  return plan;
+}
+
+/* ---------- Zeichnen */
+
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = s => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * (1 + f))));
+  return `#${((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1)}`;
+}
+const P = (x, y, z) => [(x - y) * ISO_C * ISO_S, (x + y) * 0.5 * ISO_S - z * ISO_S];
+const pts = list => list.map(([x, y, z]) => P(x, y, z).map(n => n.toFixed(1)).join(",")).join(" ");
+
+/** Möbelteile in Weltkoordinaten (Drehung r: Rückseite 0 = Nord, 90 = Ost, 180 = Süd, 270 = West). */
+function itemBoxes(it) {
+  const f = FURNITURE[it.t];
+  if (!f) return [];
+  const map = (u, v) => {
+    switch (it.r) {
+      case 90: return [1 - v, u];
+      case 180: return [1 - u, 1 - v];
+      case 270: return [v, 1 - u];
+      default: return [u, v];
+    }
+  };
+  const boxes = f.p.map(([u0, v0, u1, v1, z0, z1, c, o]) => {
+    const [a, b] = map(u0, v0), [cc, d] = map(u1, v1);
+    return { x0: it.x + Math.min(a, cc) * it.w, x1: it.x + Math.max(a, cc) * it.w, y0: it.y + Math.min(b, d) * it.d, y1: it.y + Math.max(b, d) * it.d, z0, z1, c, o };
+  });
+  if (f.blob) {
+    const [u, v, z0, z1, rad] = f.blob;
+    const [a, b] = map(u, v), cx = it.x + a * it.w, cy = it.y + b * it.d, rr = rad * Math.min(it.w, it.d) / 0.5;
+    boxes.push({ x0: cx - rr, x1: cx + rr, y0: cy - rr, y1: cy + rr, z0, z1, blob: true, c: FC.gruen });
+  }
+  return boxes;
+}
+
+function boxSvg(b, cls) {
+  const { x0, y0, x1, y1, z0, z1 } = b;
+  const o = b.o ? ` fill-opacity="${b.o}"` : "";
+  const k = cls ? ` class="${cls}"` : "";
+  if (b.blob) {
+    const [cx, cy] = P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    const rx = (x1 - x0) / 2 * ISO_S * 1.05, ry = (z1 - z0) / 2 * ISO_S;
+    return `<g${k}><ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${b.c}"/>`
+      + `<ellipse cx="${(cx - rx * 0.25).toFixed(1)}" cy="${(cy - ry * 0.3).toFixed(1)}" rx="${(rx * 0.55).toFixed(1)}" ry="${(ry * 0.5).toFixed(1)}" fill="${shade(b.c, 0.25)}"/></g>`;
+  }
+  const s = b.o ? "" : ` stroke-width="0.6" stroke-linejoin="round"`;
+  const face = (p, c) => `<polygon points="${pts(p)}" fill="${c}"${b.o ? "" : ` stroke="${c}"`}${s}${o}/>`;
+  return `<g${k}>`
+    + face([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], shade(b.c, -0.13))
+    + face([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], shade(b.c, -0.26))
+    + face([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], b.top || b.c)
+    + "</g>";
+}
+
+/** Reihenfolge zum Zeichnen (hinten zuerst): Trennung entlang x, dann y, dann z; Überlappung nach Lage. */
+function before(a, b) {
+  const E = 0.001;
+  if (a.x1 <= b.x0 + E) return true;
+  if (b.x1 <= a.x0 + E) return false;
+  if (a.y1 <= b.y0 + E) return true;
+  if (b.y1 <= a.y0 + E) return false;
+  if (a.z1 <= b.z0 + E) return true;
+  if (b.z1 <= a.z0 + E) return false;
+  if (Math.min(a.z1 - a.z0, b.z1 - b.z0) < 0.05) return a.z1 < b.z1;
+  const px = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), py = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+  return px > py ? (a.y0 + a.y1) < (b.y0 + b.y1) : (a.x0 + a.x1) < (b.x0 + b.x1);
+}
+
+function screenBox(b) {
+  const xs = [], ys = [];
+  for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) for (const z of [b.z0, b.z1]) { const [u, v] = P(x, y, z); xs.push(u); ys.push(v); }
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+
+function depthSort(list) {
+  const n = list.length;
+  const sb = list.map(screenBox);
+  const after = Array.from({ length: n }, () => []), deg = new Array(n).fill(0);
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const A = sb[i], B = sb[j];
+      if (A[2] <= B[0] || B[2] <= A[0] || A[3] <= B[1] || B[3] <= A[1]) continue;
+      if (before(list[i], list[j])) { after[i].push(j); deg[j]++; } else { after[j].push(i); deg[i]++; }
+    }
+  }
+  const key = i => list[i].x0 + list[i].y0 + list[i].x1 + list[i].y1 + list[i].z0 * 0.1;
+  const done = new Array(n).fill(false), out = [];
+  let ready = [];
+  for (let i = 0; i < n; i++) if (!deg[i]) ready.push(i);
+  while (out.length < n) {
+    if (!ready.length) {
+      // Zyklus: den vordersten offenen Kandidaten mit kleinster Tiefe nehmen
+      let best = -1;
+      for (let i = 0; i < n; i++) if (!done[i] && (best < 0 || key(i) < key(best))) best = i;
+      ready.push(best);
+    }
+    ready.sort((p, q) => key(p) - key(q));
+    const i = ready.shift();
+    if (done[i]) continue;
+    done[i] = true; out.push(list[i]);
+    for (const j of after[i]) if (--deg[j] === 0 && !done[j]) ready.push(j);
+  }
+  return out;
+}
+
+let ISO_UID = 0;
+
+/**
+ * Zeichnet einen Grundriss isometrisch.
+ * opts: { info: Map(area → {name, outdoor}), lights: [{id, area, x, y, led}], hit: bool, uid }
+ * Rückgabe: { svg (Text), vb: [x, y, w, h] }
+ */
+function isoSvg(plan, opts = {}) {
+  const uid = `i${++ISO_UID}`;
+  const rooms = plan.rooms.map(r => ({ ...r, aussen: !!r.aussen }));
+  const prisms = [], slabs = [];
+  // Öffnungen in Weltkoordinaten
+  const opens = [];
+  for (const o of plan.openings || []) {
+    const r = rooms.find(x => x.area === o.area);
+    if (!r) continue;
+    const e = edgeOf(r, o.side), len = e.b - e.a, c = e.a + o.pos * len, w = Math.min(o.w, len);
+    opens.push({ ...o, ori: e.ori, c: e.c, a: Math.max(e.a, c - w / 2), b: Math.min(e.b, c + w / 2) });
+  }
+  const wall = (ori, c, a, b, z0, z1, cls, col = "#f1eee8", extra = {}) => {
+    const t = WALL_T / 2;
+    const box = ori === "h" ? { x0: a, x1: b, y0: c - t, y1: c + t } : { x0: c - t, x1: c + t, y0: a, y1: b };
+    prisms.push({ ...box, z0, z1, c: col, cls, ...extra });
+  };
+  for (const r of rooms) {
+    const cls = `ri r-${r.area}`;
+    for (const side of ["n", "w", "s", "e"]) {
+      const shared = sharedParts(r, side, rooms);
+      const e = edgeOf(r, side);
+      const back = side === "n" || side === "w";
+      const pieces = [];
+      for (const [a, b] of subtract(e.a, e.b, shared)) pieces.push({ a, b, outer: true });
+      if (back) for (const p of shared) if (!(r.aussen && p.other.aussen)) pieces.push({ a: p.a, b: p.b, outer: false });
+      for (const pc of pieces) {
+        let kind = "low";
+        if (pc.outer) kind = r.aussen ? "rail" : back ? "tall" : "low";
+        const H = kind === "tall" ? WALL_H : kind === "rail" ? RAIL_H : WALL_LOW;
+        const ext = WALL_T / 2;
+        const a = pc.a - (Math.abs(pc.a - e.a) < 0.01 ? ext : 0), b = pc.b + (Math.abs(pc.b - e.b) < 0.01 ? ext : 0);
+        const cuts = opens.filter(o => o.ori === e.ori && Math.abs(o.c - e.c) < 0.02 && o.b > a && o.a < b).sort((p, q) => p.a - q.a);
+        for (const [s0, s1] of subtract(a, b, cuts)) {
+          if (kind === "rail") wall(e.ori, e.c, s0, s1, 0, H, cls, FC.glas, { o: 0.28, rail: true });
+          else wall(e.ori, e.c, s0, s1, 0, H, cls);
+        }
+        if (kind === "rail") continue;
+        for (const o of cuts) {
+          const s0 = Math.max(a, o.a), s1 = Math.min(b, o.b);
+          if (o.t === "window") {
+            if (kind === "tall") {
+              wall(e.ori, e.c, s0, s1, 0, 0.9, cls);
+              wall(e.ori, e.c, s0, s1, 2.2, H, cls);
+              wall(e.ori, e.c, s0, s1, 0.9, 2.2, `${cls} gl`, FC.glas, { o: 0.45, ent: o.entity });
+            } else {
+              wall(e.ori, e.c, s0, s1, 0, H, cls);
+              wall(e.ori, e.c, s0, s1, H, H + 0.05, `${cls} gl`, FC.glas, { o: 0.8, ent: o.entity });
+            }
+          } else if (kind === "tall") wall(e.ori, e.c, s0, s1, 2.1, H, cls);
+          else if (o.entity) wall(e.ori, e.c, s0, s1, 0, 0.02, `${cls} gl`, "#8e8a84", { ent: o.entity });
+        }
+      }
+    }
+    // Bodenplatte mit Belag
+    const look = FLOOR_LOOK[r.boden] || FLOOR_LOOK.holz;
+    slabs.push({ x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y + r.d, z0: -SLAB, z1: 0, c: "#d9d4cb", top: look.c, cls, room: r, look });
+  }
+  // Möbel: Zugehörigkeit nach Mittelpunkt
+  for (const it of plan.items || []) {
+    const cx = it.x + it.w / 2, cy = it.y + it.d / 2;
+    const r = rooms.find(x => inRect(x, cx, cy));
+    if (opts.only && !r) continue;
+    for (const b of itemBoxes(it)) prisms.push({ ...b, cls: r ? `ri r-${r.area}` : "" });
+  }
+  // Ansichtsbereich
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const b of [...slabs, ...prisms]) {
+    const s = screenBox(b);
+    minX = Math.min(minX, s[0]); minY = Math.min(minY, s[1]); maxX = Math.max(maxX, s[2]); maxY = Math.max(maxY, s[3]);
+  }
+  if (!isFinite(minX)) { minX = 0; minY = 0; maxX = 100; maxY = 60; }
+  const pad = 14, vb = [minX - pad, minY - pad, maxX - minX + 2 * pad, maxY - minY + 2 * pad];
+
+  const out = [];
+  out.push(`<defs><filter id="${uid}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>`);
+  for (const r of rooms) out.push(`<clipPath id="${uid}c${r.area}"><polygon points="${pts([[r.x, r.y, 0], [r.x + r.w, r.y, 0], [r.x + r.w, r.y + r.d, 0], [r.x, r.y + r.d, 0]])}"/></clipPath>`);
+  const lights = opts.lights || [];
+  lights.forEach((l, i) => out.push(`<radialGradient id="${uid}g${i}"><stop offset="0" class="gs" stop-opacity=".95"/><stop offset=".45" class="gs" stop-opacity=".38"/><stop offset="1" class="gs" stop-opacity="0"/></radialGradient>`));
+  out.push(`</defs>`);
+  // Dunkle Räume: eine Regel je Raum, eingeschaltet über eine Klasse am SVG
+  out.push(`<style>${rooms.map(r => `.dk-${r.area} .r-${r.area}`).join(",") || ".x"}{filter:brightness(.42) saturate(.7)}</style>`);
+  // Bodenplatten
+  for (const s of depthSort(slabs)) {
+    out.push(boxSvg(s, s.cls));
+    const { room: r, look } = s;
+    if (look.step) {
+      const ln = [];
+      if (look.dir.includes("x")) for (let y = r.y + look.step; y < r.y + r.d - 0.01; y += look.step) ln.push([[r.x, y, 0], [r.x + r.w, y, 0]]);
+      if (look.dir.includes("y") || look.dir === "xy") for (let x = r.x + look.step; x < r.x + r.w - 0.01; x += look.step) ln.push([[x, r.y, 0], [x, r.y + r.d, 0]]);
+      if (look.dir === "x") {
+        // versetzte Stöße der Dielen
+        let k = 0;
+        for (let y = r.y; y < r.y + r.d - 0.01; y += look.step, k++) for (let x = r.x + 0.4 + (k % 3) * 0.45; x < r.x + r.w - 0.05; x += 1.35) ln.push([[x, y, 0], [x, Math.min(y + look.step, r.y + r.d), 0]]);
+      }
+      out.push(`<path class="${s.cls}" d="${ln.map(([p, q]) => { const [a, b] = P(...p), [c, d] = P(...q); return `M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}`; }).join("")}" stroke="${look.line}" stroke-width=".6" stroke-opacity=".55" fill="none"/>`);
+    }
+  }
+  // Lichtschein auf dem Boden
+  lights.forEach((l, i) => {
+    const r = rooms.find(x => x.area === l.area);
+    if (!r) return;
+    if (l.led && !r.aussen) {
+      const z = 0.04, m = 0.12;
+      const line = pts([[r.x + m, r.y + r.d - m, z], [r.x + m, r.y + m, z], [r.x + r.w - m, r.y + m, z]]);
+      out.push(`<polyline class="gl-l" data-l="${i}" points="${line}" fill="none" stroke-width="7" stroke-linecap="round" filter="url(#${uid}b)" opacity="0" clip-path="url(#${uid}c${r.area})"/>`);
+      return;
+    }
+    const R = Math.min(2.6, Math.max(1.2, Math.min(r.w, r.d) * 0.6));
+    const [cx, cy] = P(l.x, l.y, 0);
+    out.push(`<ellipse class="gl-l" data-l="${i}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(Math.SQRT2 * ISO_C * R * ISO_S).toFixed(1)}" ry="${(Math.SQRT2 * 0.5 * R * ISO_S).toFixed(1)}" fill="url(#${uid}g${i})" opacity="0" clip-path="url(#${uid}c${r.area})" style="mix-blend-mode:screen"/>`);
+  });
+  // Warnung je Raum
+  for (const r of rooms) out.push(`<polygon class="al" fill="transparent" data-room="${r.area}" points="${pts([[r.x, r.y, 0], [r.x + r.w, r.y, 0], [r.x + r.w, r.y + r.d, 0], [r.x, r.y + r.d, 0]])}"/>`);
+  // Wände, Fenster, Möbel
+  for (const b of depthSort(prisms)) {
+    let cls = b.cls || "";
+    out.push(b.ent ? boxSvg(b, cls).replace("<g ", `<g data-e="${b.ent}" `) : boxSvg(b, cls));
+  }
+  // Klickflächen
+  if (opts.hit) for (const r of rooms) out.push(`<polygon class="hit" fill="transparent" data-room="${r.area}" points="${pts([[r.x, r.y, 0], [r.x + r.w, r.y, 0], [r.x + r.w, r.y + r.d, 0], [r.x, r.y + r.d, 0]])}"/>`);
+  return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(n => n.toFixed(1)).join(" ")}" preserveAspectRatio="xMidYMid meet">${out.join("")}</svg>`, vb };
+}
+
+/** Prozentlage eines Punkts im Ansichtsbereich (für Symbole und Beschriftungen über der Zeichnung). */
+function isoPct(vb, x, y, z) {
+  const [u, v] = P(x, y, z);
+  return [((u - vb[0]) / vb[2]) * 100, ((v - vb[1]) / vb[3]) * 100];
+}
+
+/** Teil-Grundriss für einen einzelnen Raum (Raum-Fenster, Filteransicht). */
+function roomSubPlan(plan, area) {
+  const r = plan.rooms.find(x => x.area === area);
+  if (!r) return null;
+  return {
+    rooms: [r], openings: plan.openings.filter(o => o.area === area),
+    items: plan.items.filter(it => inRect(r, it.x + it.w / 2, it.y + it.d / 2)),
+    devices: Object.fromEntries(Object.entries(plan.devices).filter(([, p]) => inRect(r, ...p))),
+  };
 }
 
 /* ------------------------------------------------------------------ DOM-Hilfen */
@@ -539,6 +1054,31 @@ function h(tag, attrs, ...children) {
 const icon = (name, cls) => h("ha-icon", { icon: name, class: cls });
 
 /* ------------------------------------------------------------------ Stil */
+
+/** Gemeinsame Regeln der isometrischen Zeichnung (Karte und Raum-Fenster). */
+const ISO_STYLE = `
+.iso{position:relative;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--sg-color-stage,${STAGE_BG}) 86%,#ffffff),var(--sg-color-stage,${STAGE_BG}) 72%);border-radius:12px;overflow:hidden;color:#eef2f6}
+.iso .flaeche{position:relative;margin:0 auto}
+.iso svg{display:block;width:100%;height:auto}
+.iso .ri{transition:filter .8s ease}
+.iso .gl-l{transition:opacity .8s ease}
+.iso .al{fill:var(--sg-color-error,#db4437);opacity:0;pointer-events:none}
+.iso .al.an{animation:sg-al 1.4s ease-in-out infinite}
+.iso .hit{fill:transparent;cursor:pointer}
+.iso g.auf polygon{fill:#ed8c2a;fill-opacity:.9}
+.iso svg g.auf{filter:none}
+.iso .lage{position:absolute;inset:0;pointer-events:none}
+.iso .lage>*{pointer-events:auto}
+.iso .lage .wetter{position:absolute;inset:auto;pointer-events:none}
+.rl{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;padding:2px 8px 2px 6px;border-radius:99px;background:rgba(18,24,32,.74);color:#eef2f6;border:1px solid rgba(255,255,255,.2);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;max-width:44%;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rl ha-icon{--mdc-icon-size:14px;opacity:.85}
+.rl .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rl .wert{font-size:11px;padding:0 5px}
+.rl.alarm{background:var(--sg-color-error,#db4437)}
+.rl.blitz{outline:2px solid var(--sg-color-warning,#ed8c2a);outline-offset:2px}
+@container sg (max-width:560px){.rl .wert{display:none}.rl{font-size:11px;padding:1px 6px}}
+@keyframes sg-al{0%,100%{opacity:.1}50%{opacity:.5}}
+`;
 
 const STYLE = `
 :host{display:block}
@@ -574,7 +1114,7 @@ ha-card{display:block;overflow:hidden;container-type:inline-size;container-name:
 span.chip{cursor:default}
 .inhalt{padding:12px}
 .kopfzeile{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-.kopfzeile h3{margin:0;font-size:16px;font-weight:500;flex:1;min-width:0}
+.kopfzeile h3{margin:0;font-size:16px;font-weight:500;flex:1 1 110px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kopfzeile small{color:var(--secondary-text-color)}
 .hinweis{color:var(--secondary-text-color);padding:8px 2px;line-height:1.4}
 .exp-zeile{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-4px 0 10px}
@@ -586,24 +1126,17 @@ span.chip{cursor:default}
 .kachel.alarm{outline-color:var(--sg-color-error);animation:sg-rahmen 1.4s ease-in-out infinite}
 .kachel.blitz{outline-color:var(--sg-color-warning)}
 .kachel.versteckt{opacity:.45}
-.buehne{position:relative;aspect-ratio:4/3;cursor:pointer;overflow:hidden;touch-action:manipulation}
-.buehne.bearbeiten{cursor:default;touch-action:none}
-.buehne img.bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .8s ease;user-select:none;-webkit-user-drag:none}
-.buehne.dunkel img.bild{filter:brightness(.42) saturate(.65)}
-.schein{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
-.glow{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--c) 0%,color-mix(in srgb,var(--c) 45%,transparent) 28%,transparent 68%);opacity:0;transition:opacity .8s ease,background .8s}
-.alarmlage{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,rgba(219,68,55,.45),transparent 70%);opacity:0}
-.kachel.alarm .alarmlage{animation:sg-puls 1.4s ease-in-out infinite}
-.mk{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:var(--sg-color-marker);color:#f4f6f8;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.45);transition:background .3s,border-color .3s,transform .15s}
-.mk ha-icon,.mk ha-state-icon{--mdc-icon-size:18px;pointer-events:none}
+${ISO_STYLE}
+.iso.etage{padding:6px 4px}
+.kachel .iso{border-radius:0}
+.mk{position:absolute;transform:translate(-50%,-50%);width:clamp(24px,3.8cqw,34px);height:clamp(24px,3.8cqw,34px);border-radius:50%;border:2px solid rgba(255,255,255,.55);background:var(--sg-color-marker);color:#f4f6f8;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.45);transition:background .3s,border-color .3s,transform .15s}
+.mk ha-icon,.mk ha-state-icon{--mdc-icon-size:clamp(14px,2.2cqw,18px);pointer-events:none}
 .mk:hover{transform:translate(-50%,-50%) scale(1.12)}
 .mk.an{background:var(--c,var(--sg-color-glow));border-color:#fff;color:#1a231c}
 .mk.offen{background:var(--sg-color-warning);border-color:#fff;color:#1a231c}
 .mk.bewegung{background:var(--sg-color-info);border-color:#fff}
 .mk.alarm{background:var(--sg-color-error);border-color:#fff;animation:sg-mk 1s ease-in-out infinite}
 .mk.weg{opacity:.45;border-style:dashed}
-.bearbeiten .mk{cursor:grab;outline:2px dashed var(--sg-color-warning);outline-offset:2px}
-.bearbeiten .mk.ziehen{cursor:grabbing;transform:translate(-50%,-50%) scale(1.2);z-index:3}
 .wetter{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .wetter .wolke{position:absolute;width:34%;height:16%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.85),rgba(255,255,255,.35) 55%,transparent 72%);filter:blur(2px);animation:sg-zieh 38s linear infinite}
 .wetter .wolke.b{top:6%;left:-30%;animation-duration:52s;animation-delay:-20s;opacity:.8}
@@ -626,8 +1159,9 @@ span.chip{cursor:default}
 .stock{display:flex;gap:14px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--divider-color);cursor:pointer;background:none;font:inherit;color:inherit;width:100%;text-align:left;margin-bottom:10px}
 .stock:hover{border-color:var(--sg-color-tab-active)}
 .stock.alarm{border-color:var(--sg-color-error)}
-.stapel{position:relative;width:160px;height:84px;flex:none}
-.stapel img{position:absolute;width:96px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.35);background:var(--sg-color-stage)}
+.stock .iso.mini{width:190px;flex:none;border-radius:10px;pointer-events:none}
+.stock .iso.mini.leer{height:90px;display:flex;align-items:center;justify-content:center;color:#cfd6de}
+@container sg (max-width:480px){.stock .iso.mini{width:120px}}
 .stock .info{flex:1;min-width:0}
 .stock .info b{display:block;font-size:15px;font-weight:600}
 .stock .info small{color:var(--secondary-text-color)}
@@ -675,8 +1209,9 @@ const POPUP_STYLE = `
 .fkopf .grow{flex:1;min-width:0}
 .fkopf b{display:block;font-size:17px}
 .fkopf small{color:var(--secondary-text-color)}
-.fbild{position:relative;aspect-ratio:4/3;max-height:30vh;width:100%;background:${STAGE_BG};overflow:hidden;flex:none}
-.fbild img{width:100%;height:100%;object-fit:cover}
+.fbild{position:relative;width:100%;background:${STAGE_BG};overflow:hidden;flex:none;display:flex;justify-content:center}
+.fbild .iso{width:100%;border-radius:0}
+${ISO_STYLE}
 .fkoerper{overflow:auto;padding:10px 12px 14px}
 .zeile{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--divider-color,#eee)}
 .zeile:last-child{border-bottom:0}
@@ -714,7 +1249,7 @@ details[open]>.settings-accordion-summary::after{transform:rotate(-135deg)}
 
 /* ------------------------------------------------------------------ Etagen und Räume verwalten
    Legt Etagen und Bereiche direkt in Home Assistant an (Etagen- und Bereichsregister), ordnet Räume Etagen zu
-   und wählt das Raumbild aus der Galerie oder lädt ein eigenes hoch (Bild am Bereich). Nur für Administratoren;
+   und setzt je Raum Außenbereich und Ausblenden. Nur für Administratoren;
    die Befehle selbst prüft Home Assistant ebenfalls. Eingesetzt im Reiter „Einstellungen“ und im Karten-Editor. */
 
 const VERWALTUNG_TEXTE = {
@@ -724,12 +1259,10 @@ const VERWALTUNG_TEXTE = {
     v_add_floor: "Etage anlegen", v_room_new: "Neuer Raum", v_add_room: "Raum anlegen", v_no_floor: "Ohne Etage",
     v_edit: "Bearbeiten", v_save: "Speichern", v_cancel: "Abbrechen", v_delete: "Löschen", v_sure: "Wirklich löschen?",
     v_floor_del_hint: "Die Räume dieser Etage bleiben erhalten und stehen danach unter „Ohne Etage“.",
-    v_move: "Etage", v_picture: "Raumbild", v_auto: "Automatisch", v_upload: "Bild hochladen", v_uploading: "Wird hochgeladen …",
-    v_area_pic: "Bild am Bereich", v_remove_pic: "Bild am Bereich entfernen", v_name_missing: "Bitte einen Namen eingeben.",
+    v_move: "Etage", v_name_missing: "Bitte einen Namen eingeben.",
     v_done: "Gespeichert", v_failed: "Fehlgeschlagen: {e}", v_rooms_none: "Noch keine Räume auf dieser Etage.",
     v_devices: "Geräte ordnest du in Home Assistant dem Bereich zu (Gerät öffnen → Bereich). Sie erscheinen dann automatisch im Raum.",
-    v_admin: "Nur Administratoren können Etagen und Räume ändern.", v_too_big: "Das Bild ist zu groß (höchstens 10 MB).",
-    v_choose: "Bild wählen", v_close: "Fertig",
+    v_admin: "Nur Administratoren können Etagen und Räume ändern.", v_close: "Fertig", v_options: "Optionen",
   },
   en: {
     v_title: "Floors and rooms", v_hint: "These are Home Assistant's floors and areas. Whatever you create or change here applies everywhere in Home Assistant.",
@@ -737,12 +1270,10 @@ const VERWALTUNG_TEXTE = {
     v_add_floor: "Add floor", v_room_new: "New room", v_add_room: "Add room", v_no_floor: "No floor",
     v_edit: "Edit", v_save: "Save", v_cancel: "Cancel", v_delete: "Delete", v_sure: "Really delete?",
     v_floor_del_hint: "The rooms of this floor are kept and then appear under “No floor”.",
-    v_move: "Floor", v_picture: "Room picture", v_auto: "Automatic", v_upload: "Upload picture", v_uploading: "Uploading …",
-    v_area_pic: "Area picture", v_remove_pic: "Remove area picture", v_name_missing: "Please enter a name.",
+    v_move: "Floor", v_name_missing: "Please enter a name.",
     v_done: "Saved", v_failed: "Failed: {e}", v_rooms_none: "No rooms on this floor yet.",
     v_devices: "Assign devices to the area in Home Assistant (open the device → area). They then appear in the room automatically.",
-    v_admin: "Only administrators can change floors and rooms.", v_too_big: "The picture is too large (10 MB at most).",
-    v_choose: "Choose picture", v_close: "Done",
+    v_admin: "Only administrators can change floors and rooms.", v_close: "Done", v_options: "Options",
   },
   nl: {
     v_title: "Verdiepingen en ruimtes", v_hint: "Dit zijn de verdiepingen en ruimtes van Home Assistant. Wat je hier aanmaakt of wijzigt, geldt overal in Home Assistant.",
@@ -750,12 +1281,10 @@ const VERWALTUNG_TEXTE = {
     v_add_floor: "Verdieping aanmaken", v_room_new: "Nieuwe ruimte", v_add_room: "Ruimte aanmaken", v_no_floor: "Zonder verdieping",
     v_edit: "Bewerken", v_save: "Opslaan", v_cancel: "Annuleren", v_delete: "Verwijderen", v_sure: "Echt verwijderen?",
     v_floor_del_hint: "De ruimtes van deze verdieping blijven bestaan en staan daarna onder „Zonder verdieping”.",
-    v_move: "Verdieping", v_picture: "Ruimtefoto", v_auto: "Automatisch", v_upload: "Afbeelding uploaden", v_uploading: "Bezig met uploaden …",
-    v_area_pic: "Foto van de ruimte", v_remove_pic: "Foto van de ruimte verwijderen", v_name_missing: "Vul een naam in.",
+    v_move: "Verdieping", v_name_missing: "Vul een naam in.",
     v_done: "Opgeslagen", v_failed: "Mislukt: {e}", v_rooms_none: "Nog geen ruimtes op deze verdieping.",
     v_devices: "Wijs apparaten in Home Assistant toe aan de ruimte (apparaat openen → ruimte). Ze verschijnen dan automatisch in de ruimte.",
-    v_admin: "Alleen beheerders kunnen verdiepingen en ruimtes wijzigen.", v_too_big: "De afbeelding is te groot (maximaal 10 MB).",
-    v_choose: "Afbeelding kiezen", v_close: "Klaar",
+    v_admin: "Alleen beheerders kunnen verdiepingen en ruimtes wijzigen.", v_close: "Klaar", v_options: "Opties",
   },
 };
 for (const l of Object.keys(VERWALTUNG_TEXTE)) Object.assign(I18N[l], VERWALTUNG_TEXTE[l]);
@@ -769,8 +1298,7 @@ const VERWALTUNG_STYLE = `
 .vw-kopf b{flex:1;min-width:0}
 .vw-kopf small{color:var(--secondary-text-color)}
 .vw-raum{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--divider-color,#eee);flex-wrap:wrap}
-.vw-raum .daumen{width:64px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:${STAGE_BG};cursor:pointer;border:2px solid transparent;padding:0}
-.vw-raum .daumen:hover{border-color:var(--primary-color,#3b6642)}
+.vw-raum>ha-icon{--mdc-icon-size:20px;color:var(--secondary-text-color,#666)}
 .vw-raum .nm{flex:1 1 120px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vw select,.vw input[type=text],.vw input[type=number]{font:inherit;font-size:14px;padding:5px 8px;border-radius:6px;border:1px solid var(--divider-color,#ccc);background:var(--card-background-color,#fff);color:var(--primary-text-color,#212121);min-width:0}
 .vw input[type=number]{width:70px}
@@ -782,12 +1310,6 @@ const VERWALTUNG_STYLE = `
 .vw .btn.danger{border-color:var(--error-color,#db4437);color:var(--error-color,#db4437)}
 .vw .btn.danger.sicher{background:var(--error-color,#db4437);color:#fff}
 .vw .btn[disabled]{opacity:.5;cursor:default}
-.vw-galerie{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:8px 0 4px}
-.vw-galerie button{border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;color:inherit;font:inherit;font-size:12px;text-align:center}
-.vw-galerie button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:${STAGE_BG}}
-.vw-galerie button.gewaehlt{border-color:#ed8c2a}
-.vw-galerie .leer{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border:1px dashed var(--divider-color,#ccc);border-radius:6px}
-.vw-galerie .leer ha-icon{--mdc-icon-size:28px}
 .vw-optionen{flex-basis:100%;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center}
 .vw-optionen label{display:inline-flex;gap:6px;align-items:center}
 `;
@@ -797,7 +1319,7 @@ class GrundrissVerwaltung {
   constructor(host) {
     this.host = host;
     this.edit = null;        // "floor:<id>" oder "room:<id>" beim Umbenennen
-    this.gallery = null;     // area_id mit offener Galerie
+    this.options = null;     // area_id mit offenen Optionen
     this.sure = null;        // Schlüssel, der gerade auf die zweite Bestätigung wartet
     this.drafts = {};        // Eingaben, die ein Neuzeichnen überstehen
     this.busy = false;
@@ -833,14 +1355,6 @@ class GrundrissVerwaltung {
       try { await onConfirm(); } catch (e) { /* Meldung kam schon */ }
       this.host.refresh();
     } }, icon("mdi:delete-outline"), sure ? this.t("v_sure") : null);
-  }
-
-  imageOf(area) {
-    const cfg = this.host.layout()?.rooms?.[area.area_id] || {};
-    if (cfg.image && BUILTIN_IMAGES.includes(cfg.image)) return `${BASE}/raeume/${cfg.image}.webp?v=${CARD_VERSION}`;
-    if (cfg.image && IMAGE_RE.test(cfg.image)) return cfg.image;
-    if (area.picture && IMAGE_RE.test(area.picture)) return area.picture;
-    return `${BASE}/raeume/${autoImage(area.name)}.webp?v=${CARD_VERSION}`;
   }
 
   render() {
@@ -917,9 +1431,7 @@ class GrundrissVerwaltung {
   renderRoom(area, floors) {
     const key = `room:${area.area_id}`;
     const row = h("div", { class: "vw-raum" });
-    row.append(h("button", { class: "daumen", "data-fk": `pic-${area.area_id}`, title: this.t("v_choose"), "aria-label": this.t("v_choose"),
-      onclick: () => { this.gallery = this.gallery === area.area_id ? null : area.area_id; this.host.refresh(); } },
-    h("img", { src: this.imageOf(area), alt: "", style: { width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px", display: "block" } })));
+    row.append(icon(area.icon || "mdi:texture-box"));
     if (this.edit === key) {
       row.append(this.input(`rname-${area.area_id}`, { type: "text", value: area.name, "aria-label": this.t("v_room_new") }),
         h("button", { class: "btn primary", "data-fk": `rsave-${area.area_id}`, onclick: async () => {
@@ -940,51 +1452,15 @@ class GrundrissVerwaltung {
       });
       row.append(h("span", { class: "nm", title: area.name }, area.name), sel,
         h("button", { class: "btn", "data-fk": `redit-${area.area_id}`, title: this.t("v_edit"), "aria-label": this.t("v_edit"), onclick: () => { this.edit = key; this.host.refresh(); } }, icon("mdi:pencil")),
+        h("button", { class: "btn", "data-fk": `ropt-${area.area_id}`, title: this.t("v_options"), "aria-label": this.t("v_options"), onclick: () => { this.options = this.options === area.area_id ? null : area.area_id; this.host.refresh(); } }, icon("mdi:tune-variant")),
         this.deleteButton(key, () => this.ws({ type: "config/area_registry/delete", area_id: area.area_id })));
     }
-    if (this.gallery === area.area_id) row.append(...this.renderGallery(area));
+    if (this.options === area.area_id) row.append(this.renderOptions(area));
     return row;
   }
 
-  renderGallery(area) {
+  renderOptions(area) {
     const cfg = { ...(this.host.layout()?.rooms?.[area.area_id] || {}) };
-    const current = cfg.image || "";
-    const choose = async image => {
-      const next = { ...cfg };
-      if (image) next.image = image; else delete next.image;
-      await this.host.saveRoom(area.area_id, next);
-      this.host.refresh();
-    };
-    const tile = (value, label, src, extraClass = "") => h("button", { class: `${current === value ? "gewaehlt" : ""} ${extraClass}`, "data-fk": `g-${area.area_id}-${value || "auto"}`,
-      onclick: () => choose(value) }, src ? h("img", { src, alt: "" }) : h("span", { class: "leer" }, icon("mdi:auto-fix")), label);
-    const grid = h("div", { class: "vw-galerie" },
-      tile("", this.t("v_auto"), area.picture && IMAGE_RE.test(area.picture) ? area.picture : `${BASE}/raeume/${autoImage(area.name)}.webp?v=${CARD_VERSION}`),
-      ...BUILTIN_IMAGES.map(n => tile(n, this.t(`img_${n}`), `${BASE}/raeume/${n}.webp?v=${CARD_VERSION}`)));
-    // Eigenes Bild hochladen: wird als Bild am Bereich in Home Assistant gespeichert
-    const file = h("input", { type: "file", accept: "image/*", style: { display: "none" } });
-    const up = h("button", { "data-fk": `g-${area.area_id}-upload`, onclick: () => file.click() }, h("span", { class: "leer" }, icon("mdi:upload")), this.t("v_upload"));
-    file.addEventListener("change", async () => {
-      const f = file.files?.[0];
-      if (!f) return;
-      if (f.size > 10 * 1024 * 1024) { this.host.toast(this.t("v_too_big"), true); return; }
-      up.lastChild.textContent = this.t("v_uploading");
-      try {
-        const fd = new FormData();
-        fd.append("file", f);
-        const r = await this.host.hass().fetchWithAuth("/api/image/upload", { method: "POST", body: fd });
-        if (!r.ok) throw new Error(String(r.status));
-        const data = await r.json();
-        const picture = `/api/image/serve/${encodeURIComponent(data.id)}/512x512`;
-        await this.ws({ type: "config/area_registry/update", area_id: area.area_id, picture });
-        const next = { ...cfg }; delete next.image;
-        await this.host.saveRoom(area.area_id, next);
-        this.host.toast(this.t("v_done"));
-      } catch (e) {
-        this.host.toast(this.t("v_failed", { e: e?.message || e }), true);
-      }
-      this.host.refresh();
-    });
-    grid.append(up, file);
     const opts = h("div", { class: "vw-optionen" });
     const check = (k, label, val) => {
       const box = h("input", { type: "checkbox", ".checked": !!val, "data-fk": `o-${area.area_id}-${k}` });
@@ -992,13 +1468,705 @@ class GrundrissVerwaltung {
       return h("label", {}, box, label);
     };
     opts.append(check("outdoor", this.t("outdoor"), cfg.outdoor ?? OUTDOOR_RE.test(String(area.name).toLowerCase())),
-      check("hidden", this.t("hidden_room"), cfg.hidden));
-    if (area.picture) opts.append(h("button", { class: "btn", "data-fk": `rmpic-${area.area_id}`, onclick: async () => {
-      await this.ws({ type: "config/area_registry/update", area_id: area.area_id, picture: null }).catch(() => null);
-      this.host.refresh();
-    } }, icon("mdi:image-remove"), this.t("v_remove_pic")));
-    opts.append(h("button", { class: "btn primary", onclick: () => { this.gallery = null; this.host.refresh(); } }, this.t("v_close")));
-    return [grid, opts];
+      check("hidden", this.t("hidden_room"), cfg.hidden),
+      h("button", { class: "btn primary", onclick: () => { this.options = null; this.host.refresh(); } }, this.t("v_close")));
+    return opts;
+  }
+}
+
+/* ------------------------------------------------------------------ Grundriss-Editor
+   Vollbild-Fenster zum Anordnen der Räume einer Etage: Räume verschieben und in der Größe ändern, Möbel, Türen und
+   Fenster setzen, Geräte platzieren. Daneben die isometrische Vorschau. Gespeichert wird erst mit „Speichern“
+   (WebSocket smarter_grundriss/set_plan, nur Administratoren; ohne Integration im Browser). */
+
+const PLAN_TEXTE = {
+  de: {
+    pe_plans: "Gespeicherte Grundrisse", pe_overlap: "Rot markierte Räume überschneiden sich. Schiebe sie auseinander, damit die Wände sauber gezeichnet werden.", pe_title: "Grundriss bearbeiten", pe_open: "Grundriss-Editor öffnen", pe_edit: "Bearbeiten",
+    pe_hint: "Ordne die Räume jeder Etage an, setze Türen, Fenster und Möbel und lege fest, wo die Geräte im Raum stehen. Die Karte zeichnet daraus die isometrische Ansicht.",
+    pe_local: "Die Integration ist nicht eingerichtet. Der Grundriss wird nur in diesem Browser gespeichert.",
+    pe_auto_hint: "Die Räume sind automatisch angeordnet. Im Grundriss-Editor ordnest du sie selbst an.",
+    pe_floor: "Etage", pe_rooms: "Räume", pe_furniture: "Möbel", pe_openings: "Türen und Fenster", pe_preview: "Vorschau",
+    pe_auto: "Automatisch anordnen", pe_discard: "Verwerfen", pe_save: "Speichern", pe_close: "Schließen",
+    pe_unsaved: "Ungespeicherte Änderungen. Nochmal tippen zum Verwerfen.", pe_save_first: "Erst speichern oder verwerfen.",
+    pe_saved: "Grundriss gespeichert", pe_none: "Tippe einen Raum, ein Möbelstück, eine Tür, ein Fenster oder ein Gerät an. Ziehen verschiebt, die Ecke unten rechts eines Raums ändert die Größe. Tasten: Entf löscht, R dreht, Pfeile verschieben.",
+    pe_room: "Raum", pe_floor_type: "Boden", pe_outdoor: "Außenbereich (Geländer, Wetter)", pe_width: "Breite (m)", pe_depth: "Tiefe (m)",
+    pe_add_door: "Tür", pe_add_window: "Fenster", pe_side: "Wand", pe_side_n: "hinten rechts (Nord)", pe_side_e: "vorne rechts (Ost)", pe_side_s: "vorne links (Süd)", pe_side_w: "hinten links (West)",
+    pe_furnish: "Passend einrichten", pe_clear: "Möbel entfernen", pe_devices: "Geräte in diesem Raum", pe_no_devices: "Diesem Bereich sind keine Geräte zugeordnet.",
+    pe_rotate: "Drehen", pe_copy: "Kopieren", pe_delete: "Löschen", pe_type: "Art", pe_door: "Tür", pe_window: "Fenster",
+    pe_pos: "Lage auf der Wand", pe_sensor: "Sensor", pe_no_sensor: "Kein Sensor", pe_device: "Gerät", pe_auto_pos: "Automatisch platzieren",
+    pe_pick_room: "Wähle zuerst einen Raum aus.", pe_new_room: "Neuer Raum auf dieser Etage", pe_add_room: "Anlegen", pe_hidden: "ausgeblendet",
+    pe_limit: "Grenze erreicht.", pe_zoom_in: "Vergrößern", pe_zoom_out: "Verkleinern", pe_no_rooms: "Auf dieser Etage gibt es noch keine Räume. Lege unten einen an.",
+    pe_floors_none: "Lege zuerst unter „Etagen und Räume“ eine Etage an.",
+    fl_holz: "Holz", fl_fliese: "Fliesen", fl_beton: "Beton", fl_terrasse: "Terrassendielen", fl_teppich: "Teppich",
+  },
+  en: {
+    pe_plans: "Saved floor plans", pe_overlap: "Rooms marked red overlap. Move them apart so the walls are drawn cleanly.", pe_title: "Edit floor plan", pe_open: "Open floor plan editor", pe_edit: "Edit",
+    pe_hint: "Arrange the rooms of each floor, place doors, windows and furniture and set where the devices sit in the room. The card draws the isometric view from it.",
+    pe_local: "The integration is not set up. The floor plan is only saved in this browser.",
+    pe_auto_hint: "The rooms are arranged automatically. Arrange them yourself in the floor plan editor.",
+    pe_floor: "Floor", pe_rooms: "Rooms", pe_furniture: "Furniture", pe_openings: "Doors and windows", pe_preview: "Preview",
+    pe_auto: "Arrange automatically", pe_discard: "Discard", pe_save: "Save", pe_close: "Close",
+    pe_unsaved: "Unsaved changes. Tap again to discard.", pe_save_first: "Save or discard first.",
+    pe_saved: "Floor plan saved", pe_none: "Tap a room, a piece of furniture, a door, a window or a device. Dragging moves it, the bottom right corner of a room changes its size. Keys: Del deletes, R rotates, arrows move.",
+    pe_room: "Room", pe_floor_type: "Floor", pe_outdoor: "Outdoor area (railing, weather)", pe_width: "Width (m)", pe_depth: "Depth (m)",
+    pe_add_door: "Door", pe_add_window: "Window", pe_side: "Wall", pe_side_n: "back right (north)", pe_side_e: "front right (east)", pe_side_s: "front left (south)", pe_side_w: "back left (west)",
+    pe_furnish: "Furnish to match", pe_clear: "Remove furniture", pe_devices: "Devices in this room", pe_no_devices: "No devices are assigned to this area.",
+    pe_rotate: "Rotate", pe_copy: "Copy", pe_delete: "Delete", pe_type: "Type", pe_door: "Door", pe_window: "Window",
+    pe_pos: "Position on the wall", pe_sensor: "Sensor", pe_no_sensor: "No sensor", pe_device: "Device", pe_auto_pos: "Place automatically",
+    pe_pick_room: "Select a room first.", pe_new_room: "New room on this floor", pe_add_room: "Add", pe_hidden: "hidden",
+    pe_limit: "Limit reached.", pe_zoom_in: "Zoom in", pe_zoom_out: "Zoom out", pe_no_rooms: "There are no rooms on this floor yet. Add one below.",
+    pe_floors_none: "Create a floor under “Floors and rooms” first.",
+    fl_holz: "Wood", fl_fliese: "Tiles", fl_beton: "Concrete", fl_terrasse: "Decking", fl_teppich: "Carpet",
+  },
+  nl: {
+    pe_plans: "Opgeslagen plattegronden", pe_overlap: "Rood gemarkeerde ruimtes overlappen. Schuif ze uit elkaar zodat de wanden netjes worden getekend.", pe_title: "Plattegrond bewerken", pe_open: "Plattegrond-editor openen", pe_edit: "Bewerken",
+    pe_hint: "Rangschik de ruimtes van elke verdieping, plaats deuren, ramen en meubels en bepaal waar de apparaten in de ruimte staan. De kaart tekent daaruit de isometrische weergave.",
+    pe_local: "De integratie is niet ingesteld. De plattegrond wordt alleen in deze browser opgeslagen.",
+    pe_auto_hint: "De ruimtes zijn automatisch gerangschikt. In de plattegrond-editor rangschik je ze zelf.",
+    pe_floor: "Verdieping", pe_rooms: "Ruimtes", pe_furniture: "Meubels", pe_openings: "Deuren en ramen", pe_preview: "Voorbeeld",
+    pe_auto: "Automatisch rangschikken", pe_discard: "Verwerpen", pe_save: "Opslaan", pe_close: "Sluiten",
+    pe_unsaved: "Niet-opgeslagen wijzigingen. Tik nogmaals om te verwerpen.", pe_save_first: "Eerst opslaan of verwerpen.",
+    pe_saved: "Plattegrond opgeslagen", pe_none: "Tik op een ruimte, een meubelstuk, een deur, een raam of een apparaat. Slepen verplaatst, de hoek rechtsonder van een ruimte wijzigt de grootte. Toetsen: Del verwijdert, R draait, pijlen verplaatsen.",
+    pe_room: "Ruimte", pe_floor_type: "Vloer", pe_outdoor: "Buitenruimte (reling, weer)", pe_width: "Breedte (m)", pe_depth: "Diepte (m)",
+    pe_add_door: "Deur", pe_add_window: "Raam", pe_side: "Wand", pe_side_n: "achter rechts (noord)", pe_side_e: "voor rechts (oost)", pe_side_s: "voor links (zuid)", pe_side_w: "achter links (west)",
+    pe_furnish: "Passend inrichten", pe_clear: "Meubels verwijderen", pe_devices: "Apparaten in deze ruimte", pe_no_devices: "Aan deze ruimte zijn geen apparaten toegewezen.",
+    pe_rotate: "Draaien", pe_copy: "Kopiëren", pe_delete: "Verwijderen", pe_type: "Soort", pe_door: "Deur", pe_window: "Raam",
+    pe_pos: "Positie op de wand", pe_sensor: "Sensor", pe_no_sensor: "Geen sensor", pe_device: "Apparaat", pe_auto_pos: "Automatisch plaatsen",
+    pe_pick_room: "Kies eerst een ruimte.", pe_new_room: "Nieuwe ruimte op deze verdieping", pe_add_room: "Aanmaken", pe_hidden: "verborgen",
+    pe_limit: "Limiet bereikt.", pe_zoom_in: "Inzoomen", pe_zoom_out: "Uitzoomen", pe_no_rooms: "Op deze verdieping zijn nog geen ruimtes. Maak er hieronder een aan.",
+    pe_floors_none: "Maak eerst onder „Verdiepingen en ruimtes” een verdieping aan.",
+    fl_holz: "Hout", fl_fliese: "Tegels", fl_beton: "Beton", fl_terrasse: "Vlonder", fl_teppich: "Tapijt",
+  },
+};
+const FURNITURE_NAMES = {
+  de: { sofa: "Sofa", sessel: "Sessel", bett: "Bett", nachttisch: "Nachttisch", schrank: "Schrank", regal: "Regal", tisch: "Esstisch", couchtisch: "Couchtisch", teppich: "Teppich", tvboard: "TV-Board", zeile: "Küchenzeile", insel: "Kochinsel", kuehlschrank: "Kühlschrank", schreibtisch: "Schreibtisch", stuhl: "Stuhl", pflanze: "Pflanze", waermepumpe: "Wärmepumpe", speicher: "Speicher", waschmaschine: "Waschmaschine", schaltschrank: "Schaltschrank", wanne: "Badewanne", dusche: "Dusche", wc: "WC", waschbecken: "Waschbecken", gartenstuhl: "Gartenstuhl", gartentisch: "Gartentisch", liege: "Liege", treppe: "Treppe" },
+  en: { sofa: "Sofa", sessel: "Armchair", bett: "Bed", nachttisch: "Bedside table", schrank: "Wardrobe", regal: "Shelf", tisch: "Dining table", couchtisch: "Coffee table", teppich: "Rug", tvboard: "TV stand", zeile: "Kitchen units", insel: "Kitchen island", kuehlschrank: "Fridge", schreibtisch: "Desk", stuhl: "Chair", pflanze: "Plant", waermepumpe: "Heat pump", speicher: "Water tank", waschmaschine: "Washing machine", schaltschrank: "Distribution board", wanne: "Bathtub", dusche: "Shower", wc: "Toilet", waschbecken: "Washbasin", gartenstuhl: "Garden chair", gartentisch: "Garden table", liege: "Lounger", treppe: "Stairs" },
+  nl: { sofa: "Bank", sessel: "Fauteuil", bett: "Bed", nachttisch: "Nachtkastje", schrank: "Kast", regal: "Boekenkast", tisch: "Eettafel", couchtisch: "Salontafel", teppich: "Vloerkleed", tvboard: "Tv-meubel", zeile: "Keukenblok", insel: "Kookeiland", kuehlschrank: "Koelkast", schreibtisch: "Bureau", stuhl: "Stoel", pflanze: "Plant", waermepumpe: "Warmtepomp", speicher: "Boiler", waschmaschine: "Wasmachine", schaltschrank: "Meterkast", wanne: "Bad", dusche: "Douche", wc: "Toilet", waschbecken: "Wastafel", gartenstuhl: "Tuinstoel", gartentisch: "Tuintafel", liege: "Ligstoel", treppe: "Trap" },
+};
+for (const l of Object.keys(PLAN_TEXTE)) Object.assign(I18N[l], PLAN_TEXTE[l]);
+
+const PLAN_LIMITS = { rooms: 60, items: 400, openings: 200, devices: 500, size: 60 };
+const ED_FLOOR_FILL = { holz: "#e7d3bb", fliese: "#e4e2de", beton: "#d2d2cf", terrasse: "#d9cbb8", teppich: "#ddd4c6" };
+const KIND_FILL = { light: "#ffc864", switch: "#8fb5ff", cover: "#a7c4a0", climate: "#ff9b7a", media: "#b9a2ff", camera: "#9aa4b2", lock: "#d6b36a", vacuum: "#7fd0c6", opening: "#ed8c2a", motion: "#039be5", alarm: "#db4437" };
+
+const EDITOR_STYLE = `
+:host{all:initial}
+.hinter{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.55);display:flex;font-family:var(--paper-font-body1_-_font-family,Roboto,sans-serif);color:var(--primary-text-color,#212121)}
+.ed{background:var(--card-background-color,#fff);margin:auto;width:min(1400px,100%);height:min(920px,100%);border-radius:14px;display:grid;grid-template-rows:auto 1fr;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+@media (max-width:700px){.ed{border-radius:0;height:100%}}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--divider-color,#ddd);flex-wrap:wrap}
+header b{font-size:17px;font-weight:500}
+header .grow{flex:1}
+header ha-icon{--mdc-icon-size:22px;color:var(--primary-color,#3b6642)}
+.haupt{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;min-height:0}
+@media (max-width:1000px){.haupt{grid-template-columns:200px minmax(0,1fr)}.rechts{grid-column:1 / -1;border-left:0!important;border-top:1px solid var(--divider-color,#ddd)}}
+@media (max-width:700px){.haupt{display:flex;flex-direction:column;overflow:auto}.flaeche{height:56vh;flex:none;order:1}.rechts{order:2}.links{order:3}.links,.rechts{flex:none;border:0!important;border-top:1px solid var(--divider-color,#ddd)!important;overflow:visible!important}header b{font-size:15px}}
+.links,.rechts{overflow:auto;padding:10px;min-height:0}
+.links{border-right:1px solid var(--divider-color,#ddd)}
+.rechts{border-left:1px solid var(--divider-color,#ddd)}
+h4{margin:12px 0 6px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--secondary-text-color,#666)}
+h4:first-child{margin-top:0}
+.flaeche{position:relative;overflow:auto;background:#f4f5f3;min-height:0}
+.flaeche svg{display:block;user-select:none;-webkit-user-select:none}
+.flaeche [data-k]{touch-action:none}
+.zoom{position:sticky;left:8px;top:8px;display:inline-flex;gap:4px;z-index:2;float:left;margin:8px}
+.liste{display:flex;flex-direction:column;gap:2px}
+.liste button{display:flex;align-items:center;gap:8px;text-align:left;font:inherit;font-size:14px;background:none;border:1px solid transparent;border-radius:6px;padding:5px 6px;cursor:pointer;color:inherit}
+.liste button:hover{background:color-mix(in srgb,var(--primary-color,#3b6642) 8%,transparent)}
+.liste button.an{border-color:#ed8c2a}
+.liste button small{color:var(--secondary-text-color,#888);margin-left:auto}
+.liste ha-icon{--mdc-icon-size:18px;color:var(--secondary-text-color,#666)}
+.moebel{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px}
+.moebel button{display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:11px;padding:6px 2px;border:1px solid var(--divider-color,#ddd);border-radius:8px;background:none;color:inherit;cursor:pointer;text-align:center}
+.moebel button:hover{border-color:var(--primary-color,#3b6642)}
+.moebel ha-icon{--mdc-icon-size:22px}
+.btn{font:inherit;font-size:14px;border-radius:6px;border:1px solid var(--divider-color,#ccc);background:none;color:inherit;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn ha-icon{--mdc-icon-size:18px}
+.btn.primary{background:#3b6642;border-color:#3b6642;color:#fff}
+.btn.danger{border-color:var(--error-color,#db4437);color:var(--error-color,#db4437)}
+.btn.small{font-size:12px;padding:3px 8px}
+.btn.icon{padding:5px 7px}
+.btn[disabled]{opacity:.45;cursor:default}
+.zoom .btn{background:var(--card-background-color,#fff)}
+.reihe{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+label.feld{display:flex;flex-direction:column;gap:3px;margin:6px 0;font-size:12px;color:var(--secondary-text-color,#666)}
+label.feld.halb{flex:1 1 90px}
+select,input[type=text],input[type=number]{font:inherit;font-size:14px;padding:5px 8px;border-radius:6px;border:1px solid var(--divider-color,#ccc);background:var(--card-background-color,#fff);color:var(--primary-text-color,#212121);min-width:0}
+input[type=range]{width:100%}
+label.haken{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.hinweis{color:var(--secondary-text-color,#666);font-size:13px;line-height:1.45}
+.vorschau{border-radius:10px;overflow:hidden;background:${STAGE_BG};margin-top:6px}
+.vorschau svg{display:block;width:100%;height:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 16px;border-radius:8px;z-index:20;max-width:90vw}
+.toast.err{background:var(--error-color,#db4437)}
+.r rect.boden{stroke:#5f554a;stroke-width:.06;cursor:move}
+.r.aus rect.boden{stroke-dasharray:.2 .12}
+.r.versteckt{opacity:.45}
+.r.ueber rect.boden{stroke:#db4437;stroke-width:.1;fill-opacity:.75}
+.warn{color:var(--error-color,#db4437);font-size:13px;line-height:1.4;margin-bottom:8px}
+.r text{font-size:.36px;fill:#3a332c;pointer-events:none;font-weight:600}
+.sel rect.boden,.sel>rect,.sel>line,.sel>circle{stroke:#ed8c2a!important;stroke-width:.1!important}
+.griff{fill:#ed8c2a;cursor:nwse-resize}
+.it rect{fill:rgba(80,86,96,.22);stroke:#505660;stroke-width:.03;cursor:move}
+.it line{stroke:#505660;stroke-width:.08}
+.it text{font-size:.22px;fill:#2f3338;pointer-events:none}
+.op line{stroke-width:.2;stroke-linecap:butt;cursor:ew-resize}
+.op.door line{stroke:#8a5a35}
+.op.window line{stroke:#3d9be0}
+.dv circle{stroke:#fff;stroke-width:.04;cursor:move}
+.dv text{font-size:.2px;fill:#1a231c;pointer-events:none;font-weight:700}
+.raster line{stroke:#dfe2dd;stroke-width:.02}
+.raster line.m{stroke:#cfd3cd;stroke-width:.03}
+`;
+
+class GrundrissEditor {
+  /** host: { hass(), lang(), layout(), model(), integration(), savePlan(floorId, plan), saveRoom(areaId, room), marke(key), toast? } */
+  constructor(host) {
+    this.host = host;
+    this.el = null;
+    this.floorId = null;
+    this.plan = null;
+    this.dirty = false;
+    this.sel = null;
+    this.zoom = 48;
+    this.sure = null;
+    this.drafts = {};
+  }
+
+  t(key, params) { return translate(this.host.lang(), key, params); }
+
+  open(floorId) {
+    if (this.el) this.close(true);
+    const floors = this.floors();
+    this.floorId = floors.some(f => f.id === floorId) ? floorId : floors[0]?.id || null;
+    this.load();
+    this._sig = null;
+    this._fit = false;
+    const host = document.createElement("div");
+    host.attachShadow({ mode: "open" });
+    document.body.append(host);
+    this.el = host;
+    this._key = e => this.key(e);
+    window.addEventListener("keydown", this._key);
+    this.render();
+  }
+
+  close(force) {
+    if (!force && this.dirty && this.sure !== "close") { this.sure = "close"; this.toast(this.t("pe_unsaved"), true); this.render(); return; }
+    this.sure = null;
+    if (this.el) this.el.remove();
+    this.el = null;
+    if (this._key) window.removeEventListener("keydown", this._key);
+    this._key = null;
+  }
+
+  get isOpen() { return !!this.el; }
+
+  floors() { return this.host.model().floors.filter(f => !f.rest || f.rooms.length); }
+  floor() { return this.floors().find(f => f.id === this.floorId); }
+
+  load() {
+    const f = this.floor();
+    this.sel = null;
+    this.dirty = false;
+    this.plan = f ? JSON.parse(JSON.stringify(effectivePlan({ rooms: f.rooms }, this.host.layout()?.plans?.[f.id]))) : null;
+  }
+
+  /** Vom Host aufgerufen, wenn sich Register oder Zustände ändern. */
+  refresh() {
+    if (!this.el) return;
+    const f = this.floor();
+    const sig = JSON.stringify(this.floors().map(x => [x.id, x.name, x.rooms.map(r => [r.id, r.name, r.icon, r.hidden, r.entities.map(e => e.id).join()])]));
+    if (sig === this._sig) return;
+    this._sig = sig;
+    if (!f) { this.render(); return; }
+    if (!this.plan) { this.load(); this.render(); return; }
+    // Neue Räume dieser Etage ergänzen, gelöschte entfernen
+    const ids = new Set(f.rooms.map(r => r.id));
+    const before = this.plan.rooms.length;
+    this.plan.rooms = this.plan.rooms.filter(r => ids.has(r.area));
+    this.plan.openings = this.plan.openings.filter(o => ids.has(o.area));
+    const missing = f.rooms.filter(r => !this.plan.rooms.some(p => p.area === r.id));
+    if (missing.length) {
+      const maxY = Math.max(0, ...this.plan.rooms.map(r => r.y + r.d));
+      const extra = autoPlan(missing, this.plan.rooms.length ? maxY + 0.6 : 0);
+      this.plan.rooms.push(...extra.rooms); this.plan.items.push(...extra.items); this.plan.openings.push(...extra.openings);
+      this.fillDevices();
+      this.dirty = true;
+      this.sel = { k: "room", i: this.plan.rooms.length - 1 };
+    }
+    this.render();
+  }
+
+  fillDevices() {
+    const f = this.floor();
+    for (const pr of this.plan.rooms) {
+      const room = f.rooms.find(r => r.id === pr.area);
+      const ids = (room?.entities || []).filter(e => MARKER_KINDS.includes(e.kind)).map(e => e.id);
+      const free = ids.filter(id => !(this.plan.devices[id] && inRect(pr, ...this.plan.devices[id])));
+      Object.assign(this.plan.devices, autoDevicePositions(pr, free));
+    }
+  }
+
+  changed(full = true) {
+    this.dirty = true;
+    this.sure = null;
+    if (full) this.render(); else { this.drawPlan(); this.renderProps(); }
+    clearTimeout(this._pv);
+    this._pv = setTimeout(() => this.drawPreview(), 250);
+  }
+
+  toast(text, err) {
+    if (this.host.toast && !this.el) return this.host.toast(text, err);
+    const root = this.el?.shadowRoot;
+    if (!root) return;
+    root.querySelector(".toast")?.remove();
+    const t = h("div", { class: `toast ${err ? "err" : ""}`, role: "status" }, text);
+    root.append(t);
+    setTimeout(() => t.remove(), 4000);
+  }
+
+  roomOf(area) { return this.host.model().rooms.get(area); }
+
+  /* ---------- Aufbau */
+
+  render() {
+    if (!this.el) return;
+    const root = this.el.shadowRoot;
+    const floors = this.floors();
+    const f = this.floor();
+    const scroll = root.querySelector(".flaeche");
+    const keep = scroll ? [scroll.scrollLeft, scroll.scrollTop] : null;
+    const sel = h("select", { "aria-label": this.t("pe_floor"), "data-fk": "floor" }, ...floors.map(x => h("option", { value: x.id }, x.name)));
+    sel.value = this.floorId || "";
+    sel.addEventListener("change", () => {
+      if (this.dirty) { sel.value = this.floorId; this.toast(this.t("pe_save_first"), true); return; }
+      this.floorId = sel.value; this.load(); this.render();
+    });
+    const head = h("header", {}, icon("mdi:floor-plan"), h("b", {}, this.t("pe_title")), floors.length ? sel : null, this.host.marke("grundriss_editor"), h("span", { class: "grow" }),
+      h("button", { class: "btn", disabled: !f || !f.rooms.length, onclick: () => { this.plan = autoPlan(f.rooms); this.fillDevices(); this.sel = null; this.changed(); } }, icon("mdi:auto-fix"), this.t("pe_auto")),
+      h("button", { class: "btn", disabled: !this.dirty, onclick: () => { this.load(); this.render(); } }, icon("mdi:undo"), this.t("pe_discard")),
+      h("button", { class: "btn primary", disabled: !this.dirty, onclick: () => this.save() }, icon("mdi:content-save-outline"), this.t("pe_save")),
+      h("button", { class: `btn icon ${this.sure === "close" ? "danger" : ""}`, title: this.t("pe_close"), "aria-label": this.t("pe_close"), onclick: () => this.close() }, icon("mdi:close")));
+    const ed = h("div", { class: "ed", role: "dialog", "aria-modal": "true", "aria-label": this.t("pe_title") }, head);
+    if (!f) {
+      ed.append(h("div", { style: { padding: "16px" } }, h("div", { class: "hinweis" }, this.t("pe_floors_none"))));
+      root.replaceChildren(h("style", {}, EDITOR_STYLE), h("div", { class: "hinter" }, ed));
+      return;
+    }
+    this.links = h("div", { class: "links" });
+    this.flaeche = h("div", { class: "flaeche" });
+    this.rechts = h("div", { class: "rechts" });
+    ed.append(h("div", { class: "haupt" }, this.links, this.flaeche, this.rechts));
+    root.replaceChildren(h("style", {}, EDITOR_STYLE), h("div", { class: "hinter" }, ed));
+    this.renderPalette();
+    this.drawPlan(true);
+    this.renderProps();
+    this.drawPreview();
+    if (keep) { this.flaeche.scrollLeft = keep[0]; this.flaeche.scrollTop = keep[1]; }
+  }
+
+  renderPalette() {
+    const f = this.floor();
+    const lang = this.host.lang();
+    const L = this.links;
+    L.replaceChildren();
+    L.append(h("h4", {}, this.t("pe_rooms")));
+    if (!f.rooms.length) L.append(h("div", { class: "hinweis" }, this.t("pe_no_rooms")));
+    const list = h("div", { class: "liste" });
+    this.plan.rooms.forEach((pr, i) => {
+      const room = this.roomOf(pr.area);
+      list.append(h("button", { class: this.sel?.k === "room" && this.sel.i === i ? "an" : "", onclick: () => { this.sel = { k: "room", i }; this.drawPlan(); this.renderProps(); this.renderPalette(); } },
+        icon(room?.icon || "mdi:texture-box"), room?.name || pr.area, room?.hidden ? h("small", {}, this.t("pe_hidden")) : h("small", {}, `${this.fmt(pr.w)} × ${this.fmt(pr.d)} m`)));
+    });
+    L.append(list);
+    // Neuer Raum direkt auf dieser Etage
+    if (!f.rest) {
+      const inp = h("input", { type: "text", placeholder: this.t("pe_new_room"), "aria-label": this.t("pe_new_room"), "data-fk": "newroom", ".value": this.drafts.newroom || "" });
+      inp.addEventListener("input", () => { this.drafts.newroom = inp.value; });
+      const add = h("button", { class: "btn small primary", onclick: async () => {
+        const n = inp.value.trim();
+        if (!n) return this.toast(this.t("v_name_missing"), true);
+        try {
+          await this.host.hass().callWS({ type: "config/area_registry/create", name: n, floor_id: f.id });
+          this.drafts.newroom = "";
+          this.toast(this.t("v_done"));
+        } catch (e) { this.toast(this.t("v_failed", { e: e?.message || e }), true); }
+      } }, icon("mdi:plus"), this.t("pe_add_room"));
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") add.click(); });
+      L.append(h("div", { class: "reihe" }, inp, add));
+    }
+    L.append(h("h4", {}, this.t("pe_furniture")));
+    const grid = h("div", { class: "moebel" });
+    for (const t of Object.keys(FURNITURE)) {
+      grid.append(h("button", { title: (FURNITURE_NAMES[lang] || FURNITURE_NAMES.en)[t], onclick: () => this.addItem(t) }, icon(FURNITURE_ICONS[t]), (FURNITURE_NAMES[lang] || FURNITURE_NAMES.en)[t]));
+    }
+    L.append(grid);
+    L.append(h("h4", {}, this.t("pe_openings")),
+      h("div", { class: "reihe" },
+        h("button", { class: "btn small", onclick: () => this.addOpening("door") }, icon("mdi:door"), this.t("pe_add_door")),
+        h("button", { class: "btn small", onclick: () => this.addOpening("window") }, icon("mdi:window-closed-variant"), this.t("pe_add_window"))));
+  }
+
+  fmt(n) { return Number(n).toLocaleString(this.host.lang(), { maximumFractionDigits: 2 }); }
+
+  selRoom() {
+    if (!this.sel) return null;
+    if (this.sel.k === "room") return this.plan.rooms[this.sel.i];
+    if (this.sel.k === "opening") return this.plan.rooms.find(r => r.area === this.plan.openings[this.sel.i]?.area);
+    if (this.sel.k === "item") { const it = this.plan.items[this.sel.i]; return it && this.plan.rooms.find(r => inRect(r, it.x + it.w / 2, it.y + it.d / 2)); }
+    if (this.sel.k === "device") { const p = this.plan.devices[this.sel.id]; return p && this.plan.rooms.find(r => inRect(r, ...p)); }
+    return null;
+  }
+
+  addItem(t) {
+    if (this.plan.items.length >= PLAN_LIMITS.items) return this.toast(this.t("pe_limit"), true);
+    const f = FURNITURE[t];
+    const r = this.selRoom() || this.plan.rooms[0];
+    const cx = r ? r.x + r.w / 2 : 2, cy = r ? r.y + r.d / 2 : 2;
+    this.plan.items.push({ t, x: rnd(Math.max(0, cx - f.w / 2)), y: rnd(Math.max(0, cy - f.d / 2)), w: f.w, d: f.d, r: 0 });
+    this.sel = { k: "item", i: this.plan.items.length - 1 };
+    this.changed();
+  }
+
+  addOpening(t, side) {
+    const r = this.selRoom();
+    if (!r) return this.toast(this.t("pe_pick_room"), true);
+    if (this.plan.openings.length >= PLAN_LIMITS.openings) return this.toast(this.t("pe_limit"), true);
+    const s = side || (t === "window" ? "n" : "s");
+    const len = s === "n" || s === "s" ? r.w : r.d;
+    this.plan.openings.push({ t, area: r.area, side: s, pos: 0.5, w: rnd(Math.min(t === "window" ? 1.4 : 0.9, len)) });
+    this.sel = { k: "opening", i: this.plan.openings.length - 1 };
+    this.changed();
+  }
+
+  /* ---------- 2D-Plan */
+
+  bounds() {
+    let w = 12, d = 9;
+    for (const r of this.plan.rooms) { w = Math.max(w, r.x + r.w + 3); d = Math.max(d, r.y + r.d + 3); }
+    return [Math.min(PLAN_LIMITS.size, w), Math.min(PLAN_LIMITS.size, d)];
+  }
+
+  drawPlan(first) {
+    if (!this.flaeche) return;
+    const [W, D] = this.bounds();
+    const NS = "http://www.w3.org/2000/svg";
+    if (first || !this.svg) {
+      this.svg = document.createElementNS(NS, "svg");
+      this.flaeche.replaceChildren(h("div", { class: "zoom" },
+        h("button", { class: "btn icon", title: this.t("pe_zoom_out"), "aria-label": this.t("pe_zoom_out"), onclick: () => { this.zoom = Math.max(16, this.zoom / 1.25); this.drawPlan(); } }, icon("mdi:magnify-minus-outline")),
+        h("button", { class: "btn icon", title: this.t("pe_zoom_in"), "aria-label": this.t("pe_zoom_in"), onclick: () => { this.zoom = Math.min(140, this.zoom * 1.25); this.drawPlan(); } }, icon("mdi:magnify-plus-outline"))), this.svg);
+      this.bindCanvas();
+    }
+    if (!this._fit && this.flaeche.clientWidth) {
+      this._fit = true;
+      const cw = Math.max(6, ...this.plan.rooms.map(r => r.x + r.w)) + 1.5;
+      this.zoom = Math.max(16, Math.min(90, (this.flaeche.clientWidth - 16) / cw));
+    }
+    const svg = this.svg;
+    svg.setAttribute("viewBox", `-0.5 -0.5 ${W + 1} ${D + 1}`);
+    svg.setAttribute("width", String(Math.round((W + 1) * this.zoom)));
+    svg.setAttribute("height", String(Math.round((D + 1) * this.zoom)));
+    const s = [];
+    s.push(`<g class="raster">`);
+    for (let x = 0; x <= W; x += 1) s.push(`<line class="${x % 5 ? "" : "m"}" x1="${x}" y1="0" x2="${x}" y2="${D}"/>`);
+    for (let y = 0; y <= D; y += 1) s.push(`<line class="${y % 5 ? "" : "m"}" x1="0" y1="${y}" x2="${W}" y2="${y}"/>`);
+    s.push(`</g>`);
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const over = this.overlaps();
+    this.plan.rooms.forEach((r, i) => {
+      const room = this.roomOf(r.area);
+      const on = this.sel?.k === "room" && this.sel.i === i;
+      s.push(`<g class="r ${r.aussen ? "aus" : ""} ${room?.hidden ? "versteckt" : ""} ${over.has(i) ? "ueber" : ""} ${on ? "sel" : ""}" data-k="room" data-i="${i}">`
+        + `<rect class="boden" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.d}" fill="${ED_FLOOR_FILL[r.boden] || ED_FLOOR_FILL.holz}"/>`
+        + `<text x="${r.x + 0.15}" y="${r.y + 0.45}">${esc(room?.name || r.area)}</text>`
+        + (on ? `<rect class="griff" data-k="size" data-i="${i}" x="${r.x + r.w - 0.22}" y="${r.y + r.d - 0.22}" width="0.44" height="0.44" rx="0.08"/>` : "")
+        + `</g>`);
+    });
+    const lang = this.host.lang();
+    this.plan.items.forEach((it, i) => {
+      const on = this.sel?.k === "item" && this.sel.i === i;
+      // Rückseite markieren
+      const b = { 0: [it.x, it.y, it.x + it.w, it.y], 90: [it.x + it.w, it.y, it.x + it.w, it.y + it.d], 180: [it.x, it.y + it.d, it.x + it.w, it.y + it.d], 270: [it.x, it.y, it.x, it.y + it.d] }[it.r] || [0, 0, 0, 0];
+      const name = (FURNITURE_NAMES[lang] || FURNITURE_NAMES.en)[it.t] || it.t;
+      s.push(`<g class="it ${on ? "sel" : ""}" data-k="item" data-i="${i}"><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.d}" rx="0.04"/>`
+        + `<line x1="${b[0]}" y1="${b[1]}" x2="${b[2]}" y2="${b[3]}"/>`
+        + (Math.min(it.w, it.d) > 0.45 ? `<text x="${it.x + it.w / 2}" y="${it.y + it.d / 2 + 0.07}" text-anchor="middle">${esc(name)}</text>` : "") + `</g>`);
+    });
+    this.plan.openings.forEach((o, i) => {
+      const r = this.plan.rooms.find(x => x.area === o.area);
+      if (!r) return;
+      const e = edgeOf(r, o.side), len = e.b - e.a, c = e.a + o.pos * len, w = Math.min(o.w, len);
+      const [x1, y1, x2, y2] = e.ori === "h" ? [c - w / 2, e.c, c + w / 2, e.c] : [e.c, c - w / 2, e.c, c + w / 2];
+      const on = this.sel?.k === "opening" && this.sel.i === i;
+      s.push(`<g class="op ${o.t} ${on ? "sel" : ""}" data-k="opening" data-i="${i}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/></g>`);
+    });
+    const f = this.floor();
+    for (const room of f.rooms) {
+      for (const e of room.entities) {
+        if (!MARKER_KINDS.includes(e.kind)) continue;
+        const p = this.plan.devices[e.id];
+        if (!p) continue;
+        const on = this.sel?.k === "device" && this.sel.id === e.id;
+        const name = this.host.hass().states[e.id]?.attributes?.friendly_name || e.id;
+        s.push(`<g class="dv ${on ? "sel" : ""}" data-k="device" data-id="${esc(e.id)}"><title>${esc(name)}</title><circle cx="${p[0]}" cy="${p[1]}" r="0.2" fill="${KIND_FILL[e.kind] || "#999"}"/>`
+          + `<text x="${p[0]}" y="${p[1] + 0.07}" text-anchor="middle">${esc(name.slice(0, 1).toUpperCase())}</text></g>`);
+      }
+    }
+    svg.innerHTML = s.join("");
+  }
+
+  /** Räume, die sich überschneiden (Index). */
+  overlaps() {
+    const out = new Set(), R = this.plan.rooms;
+    for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+      const a = R[i], b = R[j];
+      if (Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 0.05 && Math.min(a.y + a.d, b.y + b.d) - Math.max(a.y, b.y) > 0.05) { out.add(i); out.add(j); }
+    }
+    return out;
+  }
+
+  toPlan(ev) {
+    const m = this.svg.getScreenCTM();
+    if (!m) return [0, 0];
+    const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
+    return [p.x, p.y];
+  }
+
+  bindCanvas() {
+    const svg = this.svg;
+    const snap = (v, s) => Math.round(v / s) * s;
+    svg.addEventListener("pointerdown", ev => {
+      const g = ev.target.closest("[data-k]");
+      if (!g) { if (this.sel) { this.sel = null; this.drawPlan(); this.renderProps(); this.renderPalette(); } return; }
+      ev.preventDefault();
+      const k = g.dataset.k, i = Number(g.dataset.i), id = g.dataset.id;
+      const start = this.toPlan(ev);
+      let orig = null;
+      if (k === "room" || k === "size") {
+        const r = this.plan.rooms[i];
+        orig = { r: { ...r }, items: this.plan.items.map((it, j) => inRect(r, it.x + it.w / 2, it.y + it.d / 2) ? [j, it.x, it.y] : null).filter(Boolean),
+          dev: Object.entries(this.plan.devices).filter(([, p]) => inRect(r, ...p)).map(([d, p]) => [d, ...p]) };
+        this.sel = { k: "room", i };
+      } else if (k === "item") { orig = { ...this.plan.items[i] }; this.sel = { k, i }; }
+      else if (k === "opening") { orig = { ...this.plan.openings[i] }; this.sel = { k, i }; }
+      else if (k === "device") { orig = [...this.plan.devices[id]]; this.sel = { k, id }; }
+      svg.setPointerCapture(ev.pointerId);
+      this.drag = { k, i, id, start, orig, moved: false, pid: ev.pointerId };
+      this.drawPlan(); this.renderProps(); this.renderPalette();
+    });
+    svg.addEventListener("pointermove", ev => {
+      const d = this.drag;
+      if (!d || d.pid !== ev.pointerId) return;
+      const [px, py] = this.toPlan(ev);
+      const dx = px - d.start[0], dy = py - d.start[1];
+      if (!d.moved && Math.hypot(dx, dy) < 0.08) return;
+      d.moved = true;
+      const [W, D] = [PLAN_LIMITS.size, PLAN_LIMITS.size];
+      if (d.k === "room") {
+        const r = this.plan.rooms[d.i];
+        let nx = snap(d.orig.r.x + dx, 0.25), ny = snap(d.orig.r.y + dy, 0.25);
+        // An Kanten anderer Räume einrasten
+        const fx = d.orig.r.x + dx, fy = d.orig.r.y + dy;
+        let bx = 0.35, by = 0.35;
+        for (const o of this.plan.rooms) {
+          if (o === r) continue;
+          for (const c of [o.x + o.w, o.x - r.w, o.x, o.x + o.w - r.w]) if (Math.abs(c - fx) < bx) { bx = Math.abs(c - fx); nx = c; }
+          for (const c of [o.y + o.d, o.y - r.d, o.y, o.y + o.d - r.d]) if (Math.abs(c - fy) < by) { by = Math.abs(c - fy); ny = c; }
+        }
+        nx = Math.max(0, Math.min(W - r.w, nx)); ny = Math.max(0, Math.min(D - r.d, ny));
+        const mx = nx - d.orig.r.x, my = ny - d.orig.r.y;
+        r.x = rnd(nx); r.y = rnd(ny);
+        for (const [j, x, y] of d.orig.items) { this.plan.items[j].x = rnd(x + mx); this.plan.items[j].y = rnd(y + my); }
+        for (const [id, x, y] of d.orig.dev) this.plan.devices[id] = [rnd(x + mx), rnd(y + my)];
+      } else if (d.k === "size") {
+        const r = this.plan.rooms[d.i];
+        r.w = rnd(Math.max(1, Math.min(W - r.x, snap(d.orig.r.w + dx, 0.25))));
+        r.d = rnd(Math.max(1, Math.min(D - r.y, snap(d.orig.r.d + dy, 0.25))));
+      } else if (d.k === "item") {
+        const it = this.plan.items[d.i];
+        it.x = rnd(Math.max(0, Math.min(W - it.w, snap(d.orig.x + dx, 0.05))));
+        it.y = rnd(Math.max(0, Math.min(D - it.d, snap(d.orig.y + dy, 0.05))));
+      } else if (d.k === "opening") {
+        const o = this.plan.openings[d.i];
+        const r = this.plan.rooms.find(x => x.area === o.area);
+        const e = edgeOf(r, o.side), len = e.b - e.a, half = Math.min(o.w, len) / 2 / len;
+        const along = e.ori === "h" ? px : py;
+        o.pos = rnd(Math.max(half, Math.min(1 - half, (along - e.a) / len)));
+      } else if (d.k === "device") {
+        this.plan.devices[d.id] = [rnd(Math.max(0, Math.min(W, snap(d.orig[0] + dx, 0.05)))), rnd(Math.max(0, Math.min(D, snap(d.orig[1] + dy, 0.05))))];
+      }
+      this.drawPlan();
+    });
+    const end = ev => {
+      const d = this.drag;
+      if (!d || d.pid !== ev.pointerId) return;
+      this.drag = null;
+      if (d.moved) this.changed(false);
+    };
+    svg.addEventListener("pointerup", end);
+    svg.addEventListener("pointercancel", end);
+  }
+
+  key(e) {
+    if (!this.el || !this.sel) return;
+    const path = e.composedPath();
+    if (path.some(n => n.localName === "input" || n.localName === "select" || n.localName === "textarea")) return;
+    const s = this.sel;
+    if (e.key === "Delete" || e.key === "Backspace") {
+      if (s.k === "item") { this.plan.items.splice(s.i, 1); this.sel = null; this.changed(); e.preventDefault(); }
+      else if (s.k === "opening") { this.plan.openings.splice(s.i, 1); this.sel = null; this.changed(); e.preventDefault(); }
+    } else if ((e.key === "r" || e.key === "R") && s.k === "item") { this.rotate(this.plan.items[s.i]); e.preventDefault(); }
+    else if (e.key.startsWith("Arrow")) {
+      const st = s.k === "room" ? 0.25 : 0.05;
+      const dx = e.key === "ArrowLeft" ? -st : e.key === "ArrowRight" ? st : 0, dy = e.key === "ArrowUp" ? -st : e.key === "ArrowDown" ? st : 0;
+      if (s.k === "room") this.moveRoom(this.plan.rooms[s.i], dx, dy);
+      else if (s.k === "item") { const it = this.plan.items[s.i]; it.x = rnd(Math.max(0, it.x + dx)); it.y = rnd(Math.max(0, it.y + dy)); }
+      else if (s.k === "device") { const p = this.plan.devices[s.id]; this.plan.devices[s.id] = [rnd(Math.max(0, p[0] + dx)), rnd(Math.max(0, p[1] + dy))]; }
+      else return;
+      e.preventDefault();
+      this.changed(false);
+    } else if (e.key === "Escape") { this.sel = null; this.drawPlan(); this.renderProps(); e.stopPropagation(); }
+  }
+
+  moveRoom(r, dx, dy) {
+    const nx = Math.max(0, r.x + dx), ny = Math.max(0, r.y + dy), mx = nx - r.x, my = ny - r.y;
+    for (const it of this.plan.items) if (inRect(r, it.x + it.w / 2, it.y + it.d / 2)) { it.x = rnd(it.x + mx); it.y = rnd(it.y + my); }
+    for (const [id, p] of Object.entries(this.plan.devices)) if (inRect(r, ...p)) this.plan.devices[id] = [rnd(p[0] + mx), rnd(p[1] + my)];
+    r.x = rnd(nx); r.y = rnd(ny);
+  }
+
+  rotate(it) {
+    const cx = it.x + it.w / 2, cy = it.y + it.d / 2;
+    it.r = (it.r + 90) % 360;
+    [it.w, it.d] = [it.d, it.w];
+    it.x = rnd(Math.max(0, cx - it.w / 2)); it.y = rnd(Math.max(0, cy - it.d / 2));
+    this.changed(false);
+  }
+
+  /* ---------- Eigenschaften */
+
+  num(label, value, onSet, step = 0.25, min = 0.1, max = PLAN_LIMITS.size) {
+    const inp = h("input", { type: "number", step: String(step), min: String(min), max: String(max), ".value": String(value) });
+    inp.addEventListener("change", () => { const v = parseFloat(inp.value); if (!isNaN(v)) onSet(Math.max(min, Math.min(max, v))); });
+    return h("label", { class: "feld halb" }, label, inp);
+  }
+
+  selectField(label, options, value, onSet) {
+    const s = h("select", {}, ...options.map(([v, l]) => h("option", { value: v }, l)));
+    s.value = value;
+    s.addEventListener("change", () => onSet(s.value));
+    return h("label", { class: "feld" }, label, s);
+  }
+
+  renderProps() {
+    const R = this.rechts;
+    if (!R) return;
+    R.replaceChildren();
+    const s = this.sel;
+    const lang = this.host.lang();
+    const sides = ["n", "e", "s", "w"].map(x => [x, this.t(`pe_side_${x}`)]);
+    if (this.overlaps().size) R.append(h("div", { class: "warn" }, this.t("pe_overlap")));
+    if (!s) R.append(h("div", { class: "hinweis" }, this.t("pe_none")));
+    else if (s.k === "room") {
+      const r = this.plan.rooms[s.i];
+      if (!r) { this.sel = null; return this.renderProps(); }
+      const room = this.roomOf(r.area);
+      R.append(h("h4", {}, this.t("pe_room")), h("div", { class: "reihe" }, icon(room?.icon || "mdi:texture-box"), h("b", {}, room?.name || r.area)),
+        this.selectField(this.t("pe_floor_type"), PLAN_FLOORS.map(x => [x, this.t(`fl_${x}`)]), r.boden, v => { r.boden = v; this.changed(false); }));
+      const out = h("input", { type: "checkbox", ".checked": !!r.aussen });
+      out.addEventListener("change", () => { r.aussen = out.checked; if (out.checked && r.boden === "holz") r.boden = "terrasse"; this.changed(false); });
+      const hid = h("input", { type: "checkbox", ".checked": !!room?.hidden });
+      hid.addEventListener("change", () => { this.host.saveRoom(r.area, { ...(this.host.layout()?.rooms?.[r.area] || {}), hidden: hid.checked }); });
+      R.append(h("label", { class: "haken" }, out, this.t("pe_outdoor")), h("label", { class: "haken" }, hid, this.t("hidden_room")),
+        h("div", { class: "reihe" }, this.num(this.t("pe_width"), r.w, v => { r.w = rnd(v); this.changed(false); }, 0.25, 1),
+          this.num(this.t("pe_depth"), r.d, v => { r.d = rnd(v); this.changed(false); }, 0.25, 1)));
+      const side = h("select", { "aria-label": this.t("pe_side") }, ...sides.map(([v, l]) => h("option", { value: v }, l)));
+      side.value = "s";
+      R.append(h("label", { class: "feld" }, this.t("pe_side"), side), h("div", { class: "reihe" },
+        h("button", { class: "btn small", onclick: () => this.addOpening("door", side.value) }, icon("mdi:door"), this.t("pe_add_door")),
+        h("button", { class: "btn small", onclick: () => this.addOpening("window", side.value) }, icon("mdi:window-closed-variant"), this.t("pe_add_window"))),
+      h("div", { class: "reihe" },
+        h("button", { class: "btn small", onclick: () => {
+          this.plan.items = this.plan.items.filter(it => !inRect(r, it.x + it.w / 2, it.y + it.d / 2));
+          this.plan.items.push(...furniturePreset(r.aussen ? "aussen" : roomType(room?.name), r));
+          this.changed();
+        } }, icon("mdi:sofa-outline"), this.t("pe_furnish")),
+        h("button", { class: "btn small", onclick: () => { this.plan.items = this.plan.items.filter(it => !inRect(r, it.x + it.w / 2, it.y + it.d / 2)); this.changed(); } }, icon("mdi:broom"), this.t("pe_clear"))));
+      R.append(h("h4", {}, this.t("pe_devices")));
+      const devs = (room?.entities || []).filter(e => MARKER_KINDS.includes(e.kind));
+      if (!devs.length) R.append(h("div", { class: "hinweis" }, this.t("pe_no_devices")));
+      const list = h("div", { class: "liste" });
+      for (const e of devs) list.append(h("button", { onclick: () => { this.sel = { k: "device", id: e.id }; this.drawPlan(); this.renderProps(); } },
+        icon(FALLBACK_ICONS[e.kind]?.[0] || "mdi:circle"), this.host.hass().states[e.id]?.attributes?.friendly_name || e.id));
+      R.append(list);
+    } else if (s.k === "item") {
+      const it = this.plan.items[s.i];
+      if (!it) { this.sel = null; return this.renderProps(); }
+      R.append(h("h4", {}, this.t("pe_furniture")), h("div", { class: "reihe" }, icon(FURNITURE_ICONS[it.t]), h("b", {}, (FURNITURE_NAMES[lang] || FURNITURE_NAMES.en)[it.t])),
+        h("div", { class: "reihe" }, this.num(this.t("pe_width"), it.w, v => { it.w = rnd(v); this.changed(false); }, 0.05, 0.1, 20),
+          this.num(this.t("pe_depth"), it.d, v => { it.d = rnd(v); this.changed(false); }, 0.05, 0.1, 20)),
+        h("div", { class: "reihe" },
+          h("button", { class: "btn small", onclick: () => this.rotate(it) }, icon("mdi:rotate-right"), this.t("pe_rotate")),
+          h("button", { class: "btn small", onclick: () => {
+            if (this.plan.items.length >= PLAN_LIMITS.items) return this.toast(this.t("pe_limit"), true);
+            this.plan.items.push({ ...it, x: rnd(it.x + 0.3), y: rnd(it.y + 0.3) }); this.sel = { k: "item", i: this.plan.items.length - 1 }; this.changed();
+          } }, icon("mdi:content-copy"), this.t("pe_copy")),
+          h("button", { class: "btn small danger", onclick: () => { this.plan.items.splice(s.i, 1); this.sel = null; this.changed(); } }, icon("mdi:delete-outline"), this.t("pe_delete"))));
+    } else if (s.k === "opening") {
+      const o = this.plan.openings[s.i];
+      if (!o) { this.sel = null; return this.renderProps(); }
+      const room = this.roomOf(o.area);
+      const sensors = (room?.entities || []).filter(e => e.kind === "opening");
+      const pos = h("input", { type: "range", min: "0", max: "1", step: "0.01", ".value": String(o.pos) });
+      pos.addEventListener("input", () => { o.pos = Number(pos.value); this.dirty = true; this.drawPlan(); });
+      pos.addEventListener("change", () => this.changed(false));
+      R.append(h("h4", {}, o.t === "door" ? this.t("pe_door") : this.t("pe_window")), h("div", { class: "reihe" }, icon(room?.icon || "mdi:texture-box"), h("b", {}, room?.name || o.area)),
+        this.selectField(this.t("pe_type"), [["door", this.t("pe_door")], ["window", this.t("pe_window")]], o.t, v => { o.t = v; this.changed(false); }),
+        this.selectField(this.t("pe_side"), sides, o.side, v => { o.side = v; this.changed(false); }),
+        h("label", { class: "feld" }, this.t("pe_pos"), pos),
+        h("div", { class: "reihe" }, this.num(this.t("pe_width"), o.w, v => { o.w = rnd(v); this.changed(false); }, 0.1, 0.3, 12)),
+        this.selectField(this.t("pe_sensor"), [["", this.t("pe_no_sensor")], ...sensors.map(e => [e.id, this.host.hass().states[e.id]?.attributes?.friendly_name || e.id])], o.entity || "",
+          v => { if (v) o.entity = v; else delete o.entity; this.changed(false); }),
+        h("div", { class: "reihe" }, h("button", { class: "btn small danger", onclick: () => { this.plan.openings.splice(s.i, 1); this.sel = null; this.changed(); } }, icon("mdi:delete-outline"), this.t("pe_delete"))));
+    } else if (s.k === "device") {
+      const st = this.host.hass().states[s.id];
+      R.append(h("h4", {}, this.t("pe_device")), h("div", { class: "reihe" }, h("b", {}, st?.attributes?.friendly_name || s.id)), h("div", { class: "hinweis" }, s.id),
+        h("div", { class: "reihe" }, h("button", { class: "btn small", onclick: () => {
+          const r = this.selRoom() || this.plan.rooms.find(x => this.roomOf(x.area)?.entities.some(e => e.id === s.id));
+          if (!r) return;
+          const room = this.roomOf(r.area);
+          const ids = room.entities.filter(e => MARKER_KINDS.includes(e.kind)).map(e => e.id);
+          this.plan.devices[s.id] = autoDevicePositions(r, ids)[s.id];
+          this.changed(false);
+        } }, icon("mdi:auto-fix"), this.t("pe_auto_pos"))));
+    }
+    R.append(h("h4", {}, this.t("pe_preview")));
+    this.vorschau = h("div", { class: "vorschau" });
+    R.append(this.vorschau);
+    this.drawPreview();
+  }
+
+  drawPreview() {
+    if (!this.vorschau || !this.plan) return;
+    const f = this.floor();
+    const visible = new Set(f.rooms.filter(r => !r.hidden).map(r => r.id));
+    const plan = { ...this.plan, rooms: this.plan.rooms.filter(r => visible.has(r.area)) };
+    this.vorschau.innerHTML = plan.rooms.length ? isoSvg(plan, {}).svg : "";
+  }
+
+  async save() {
+    const f = this.floor();
+    if (!f) return;
+    const plan = {
+      rooms: this.plan.rooms.map(r => ({ area: r.area, x: r.x, y: r.y, w: r.w, d: r.d, boden: r.boden, ...(r.aussen ? { aussen: true } : {}) })),
+      items: this.plan.items.slice(0, PLAN_LIMITS.items).map(it => ({ t: it.t, x: it.x, y: it.y, w: it.w, d: it.d, r: it.r })),
+      openings: this.plan.openings.slice(0, PLAN_LIMITS.openings).map(o => ({ t: o.t, area: o.area, side: o.side, pos: o.pos, w: o.w, ...(o.entity ? { entity: o.entity } : {}) })),
+      devices: Object.fromEntries(Object.entries(this.plan.devices).filter(([id]) => f.rooms.some(r => r.entities.some(e => e.id === id))).slice(0, PLAN_LIMITS.devices)),
+    };
+    const ok = await this.host.savePlan(f.id, plan);
+    if (ok) { this.dirty = false; this.sure = null; this.toast(this.t("pe_saved")); this.render(); }
   }
 }
 
@@ -1010,6 +2178,53 @@ const DEFAULTS = {
   weather_entity: "", zoom: 100, tile_width: 260, read_only: false, language: "",
 };
 
+/** Etagen, Räume und Geräte aus den Registern von Home Assistant (ohne Zwischenspeicher). */
+function buildModel(hass, layout, lang) {
+  const floorsReg = hass.floors || {}, areasReg = hass.areas || {}, entReg = hass.entities || {}, devReg = hass.devices || {};
+  const byArea = new Map();
+  for (const ent of Object.values(entReg)) {
+    if (!ent || ent.hidden || ent.entity_category) continue;
+    const area = ent.area_id || (ent.device_id && devReg[ent.device_id]?.area_id);
+    if (!area) continue;
+    const st = hass.states[ent.entity_id];
+    if (!st) continue;
+    const kind = kindOf(ent.entity_id, st);
+    if (!kind) continue;
+    if (!byArea.has(area)) byArea.set(area, []);
+    byArea.get(area).push({ id: ent.entity_id, kind, dc: st.attributes?.device_class || "" });
+  }
+  const floors = Object.values(floorsReg).map(f => ({
+    id: f.floor_id, name: f.name, level: typeof f.level === "number" ? f.level : null,
+    icon: f.icon || (typeof f.level === "number" && f.level >= -1 && f.level <= 3 ? `mdi:home-floor-${f.level < 0 ? "negative-1" : f.level}` : "mdi:layers"),
+    rooms: [],
+  }));
+  floors.sort((a, b) => (a.level ?? 99) - (b.level ?? 99) || String(a.name).localeCompare(String(b.name), lang));
+  const floorById = new Map(floors.map(f => [f.id, f]));
+  const rest = { id: "_ohne", name: translate(lang, "unassigned"), level: null, icon: "mdi:floor-plan", rooms: [], rest: true };
+  const rooms = new Map();
+  for (const a of Object.values(areasReg)) {
+    const cfg = layout?.rooms?.[a.area_id] || {};
+    const ents = (byArea.get(a.area_id) || []).sort((x, y) => x.id.localeCompare(y.id));
+    const room = {
+      id: a.area_id, name: a.name, icon: a.icon || "mdi:texture-box", floorId: floorById.has(a.floor_id) ? a.floor_id : "_ohne", entities: ents,
+      outdoor: cfg.outdoor ?? OUTDOOR_RE.test(String(a.name).toLowerCase()), hidden: !!cfg.hidden, cfg,
+    };
+    rooms.set(a.area_id, room);
+    (floorById.get(a.floor_id) || rest).rooms.push(room);
+  }
+  for (const f of [...floors, rest]) f.rooms.sort((x, y) => String(x.name).localeCompare(String(y.name), lang));
+  const allFloors = rest.rooms.length ? [...floors, rest] : floors;
+  return { floors: allFloors, realFloors: floors.length, rooms };
+}
+
+function readLocalLayout() {
+  try {
+    const l = JSON.parse(localStorage.getItem(LOCAL_LAYOUT_KEY) || "");
+    if (l && typeof l === "object" && l.rooms) return { plans: {}, ...l };
+  } catch (e) { /* nichts gespeichert */ }
+  return { rooms: {}, plans: {} };
+}
+
 class SmarterGrundrissCard extends HTMLElement {
   constructor() {
     super();
@@ -1018,12 +2233,13 @@ class SmarterGrundrissCard extends HTMLElement {
     this._hass = null;
     this._tab = null;
     this._filter = "";
-    this._edit = false;
-    this._layout = { rooms: {} };
+    this._layout = { rooms: {}, plans: {} };
+    this._plans = new Map();
+    this._editor = null;
     this._layoutRev = 0;
     this._integration = null; // null = unbekannt, true/false nach dem Abo
     this._version = null;
-    this._acc = { app_version: true, status: true, rooms: true, edit: true, look: false, msw: true };
+    this._acc = { app_version: true, status: true, rooms: true, plan: true, look: false, msw: true };
     this._signature = "";
     this._model = null;
     this._modelKey = null;
@@ -1082,7 +2298,7 @@ class SmarterGrundrissCard extends HTMLElement {
       this._unsub = conn.subscribeMessage(msg => {
         this._integration = true;
         this._version = msg.version || null;
-        this._layout = msg.layout && msg.layout.rooms ? msg.layout : { rooms: {} };
+        this._layout = msg.layout && msg.layout.rooms ? { plans: {}, ...msg.layout } : { rooms: {}, plans: {} };
         this._layoutRev++;
         this._signature = "";
         this._update();
@@ -1096,8 +2312,7 @@ class SmarterGrundrissCard extends HTMLElement {
   _noIntegration() {
     this._unsub = null;
     this._integration = false;
-    try { this._layout = JSON.parse(localStorage.getItem(LOCAL_LAYOUT_KEY) || "") || { rooms: {} }; } catch (e) { this._layout = { rooms: {} }; }
-    if (!this._layout.rooms) this._layout = { rooms: {} };
+    this._layout = readLocalLayout();
     this._layoutRev++;
     this._signature = "";
     this._update();
@@ -1111,7 +2326,7 @@ class SmarterGrundrissCard extends HTMLElement {
       } else {
         const rooms = { ...this._layout.rooms };
         if (clean) rooms[areaId] = clean; else delete rooms[areaId];
-        this._layout = { rooms };
+        this._layout = { ...this._layout, rooms };
         localStorage.setItem(LOCAL_LAYOUT_KEY, JSON.stringify(this._layout));
         this._layoutRev++;
         this._signature = "";
@@ -1161,7 +2376,7 @@ class SmarterGrundrissCard extends HTMLElement {
   /** An der Bedienstelle verschwindet das Zeichen, in der Liste kommt der Vermerk dazu. */
   _fbApply() {
     if (!this._fbGiven) return;
-    const roots = [this.shadowRoot, this._popupHost?.shadowRoot].filter(Boolean);
+    const roots = [this.shadowRoot, this._popupHost?.shadowRoot, this._editor?.el?.shadowRoot].filter(Boolean);
     for (const root of roots) root.querySelectorAll("[data-msw]").forEach(el => {
       if (!this._fbGiven.has(el.dataset.msw) || el.querySelector("dialog[open]")) return;
       const row = el.closest(".msw-zeile");
@@ -1188,58 +2403,54 @@ class SmarterGrundrissCard extends HTMLElement {
 
   _buildModel() {
     const hass = this._hass;
-    const floorsReg = hass.floors || {}, areasReg = hass.areas || {}, entReg = hass.entities || {}, devReg = hass.devices || {};
-    const key = [floorsReg, areasReg, entReg, devReg, this._layoutRev, Object.keys(hass.states).length];
+    const key = [hass.floors, hass.areas, hass.entities, hass.devices, this._layoutRev, Object.keys(hass.states).length, resolveLang(this._config, hass)];
     if (this._model && this._modelKey && key.every((v, i) => v === this._modelKey[i])) return this._model;
-    const lang = resolveLang(this._config, hass);
-    const byArea = new Map();
-    for (const ent of Object.values(entReg)) {
-      if (!ent || ent.hidden || ent.entity_category) continue;
-      const area = ent.area_id || (ent.device_id && devReg[ent.device_id]?.area_id);
-      if (!area) continue;
-      const st = hass.states[ent.entity_id];
-      if (!st) continue;
-      const kind = kindOf(ent.entity_id, st);
-      if (!kind) continue;
-      if (!byArea.has(area)) byArea.set(area, []);
-      byArea.get(area).push({ id: ent.entity_id, kind });
-    }
-    const floors = Object.values(floorsReg).map(f => ({
-      id: f.floor_id, name: f.name, level: typeof f.level === "number" ? f.level : null,
-      icon: f.icon || (typeof f.level === "number" && f.level >= -1 && f.level <= 3 ? `mdi:home-floor-${f.level < 0 ? "negative-1" : f.level}` : "mdi:layers"),
-      rooms: [],
-    }));
-    floors.sort((a, b) => (a.level ?? 99) - (b.level ?? 99) || String(a.name).localeCompare(String(b.name), lang));
-    const floorById = new Map(floors.map(f => [f.id, f]));
-    const rest = { id: "_ohne", name: this._t("unassigned"), level: null, icon: "mdi:floor-plan", rooms: [], rest: true };
-    const rooms = new Map();
-    for (const a of Object.values(areasReg)) {
-      const cfg = this._layout.rooms?.[a.area_id] || {};
-      const ents = (byArea.get(a.area_id) || []).sort((x, y) => x.id.localeCompare(y.id));
-      const room = {
-        id: a.area_id, name: a.name, icon: a.icon || "mdi:texture-box", floorId: a.floor_id || "_ohne", entities: ents,
-        image: this._imageFor(a, cfg), outdoor: cfg.outdoor ?? OUTDOOR_RE.test(String(a.name).toLowerCase()),
-        hidden: !!cfg.hidden, cfg,
-      };
-      const markerIds = ents.filter(e => MARKER_KINDS.includes(e.kind)).map(e => e.id);
-      const auto = defaultPositions(markerIds.filter(id => !cfg.markers?.[id]));
-      room.markers = markerIds.map(id => ({ id, kind: ents.find(e => e.id === id).kind, pos: cfg.markers?.[id] || auto[id] }));
-      rooms.set(a.area_id, room);
-      (floorById.get(a.floor_id) || rest).rooms.push(room);
-    }
-    for (const f of [...floors, rest]) f.rooms.sort((x, y) => String(x.name).localeCompare(String(y.name), lang));
-    const allFloors = rest.rooms.length ? [...floors, rest] : floors;
-    this._model = { floors: allFloors, realFloors: floors.length, rooms };
+    this._model = buildModel(hass, this._layout, resolveLang(this._config, hass));
     this._modelKey = key;
+    this._plans = new Map();
     return this._model;
   }
 
-  _imageFor(area, cfg) {
-    const pick = cfg.image;
-    if (pick && BUILTIN_IMAGES.includes(pick)) return `${BASE}/raeume/${pick}.webp?v=${CARD_VERSION}`;
-    if (pick && IMAGE_RE.test(pick) && !pick.includes("..")) return pick;
-    if (area.picture && IMAGE_RE.test(area.picture)) return area.picture;
-    return `${BASE}/raeume/${autoImage(area.name)}.webp?v=${CARD_VERSION}`;
+  /** Grundriss einer Etage für die Anzeige (ohne ausgeblendete Räume). */
+  _planFor(floor) {
+    this._buildModel();
+    let p = this._plans.get(floor.id);
+    if (!p) {
+      p = effectivePlan({ rooms: floor.rooms.filter(r => !r.hidden) }, this._layout.plans?.[floor.id]);
+      this._plans.set(floor.id, p);
+    }
+    return p;
+  }
+
+  async _savePlan(floorId, plan) {
+    try {
+      if (this._integration) await this._hass.callWS({ type: `${DOMAIN}/set_plan`, floor: floorId, plan });
+      else {
+        const plans = { ...(this._layout.plans || {}) };
+        if (plan) plans[floorId] = plan; else delete plans[floorId];
+        this._layout = { ...this._layout, plans };
+        localStorage.setItem(LOCAL_LAYOUT_KEY, JSON.stringify(this._layout));
+        this._layoutRev++;
+        this._signature = "";
+        this._update();
+      }
+      return true;
+    } catch (e) {
+      this._editor?.toast(this._t("save_failed", { e: e?.message || e }), true);
+      return false;
+    }
+  }
+
+  _openEditor(floorId) {
+    if (!this._canEdit()) return;
+    if (!this._editor) {
+      this._editor = new GrundrissEditor({
+        hass: () => this._hass, lang: () => resolveLang(this._config, this._hass), layout: () => this._layout, model: () => this._buildModel(),
+        savePlan: (f, p) => this._savePlan(f, p), saveRoom: (a, r) => this._saveRoom(a, r), marke: k => this._marke(k),
+      });
+    }
+    const current = this._tab?.startsWith("floor:") ? this._tab.slice(6) : null;
+    this._editor.open(floorId || current);
   }
 
   _visibleFloors(model) {
@@ -1314,7 +2525,8 @@ class SmarterGrundrissCard extends HTMLElement {
     const liveRooms = new Map([...model.rooms.values()].map(r => [r.id, this._roomLive(r)]));
     const shown = this._filter ? [...model.rooms.values()].filter(r => !r.hidden && this._matches(r, liveRooms.get(r.id))).map(r => r.id) : [];
     const alarms = this._alarmList(model, liveRooms);
-    const sig = JSON.stringify([this._tab, this._filter, shown, this._edit, this._layoutRev, this._rawConfig, model.floors.map(f => [f.id, f.name, f.level, f.rooms.map(r => [r.id, r.name, r.markers.length, r.image])]),
+    const sig = JSON.stringify([this._tab, this._filter, shown, this._layoutRev, this._rawConfig,
+      model.floors.map(f => [f.id, f.name, f.level, f.icon, f.rooms.map(r => [r.id, r.name, r.icon, r.hidden, r.outdoor, r.entities.map(e => e.id).join()])]),
       alarms.map(a => a.key), this._integration, this._version, resolveLang(this._config, this._hass), this._tab === "settings" ? this._hass.user?.is_admin : 0]);
     if (sig !== this._signature) {
       this._signature = sig;
@@ -1322,6 +2534,7 @@ class SmarterGrundrissCard extends HTMLElement {
     }
     this._updateLive(model, liveRooms);
     this._refreshPopup();
+    this._editor?.refresh();
   }
 
   _alarmList(model, liveRooms) {
@@ -1359,7 +2572,7 @@ class SmarterGrundrissCard extends HTMLElement {
     const prevScroll = root.querySelector(".tabs")?.scrollLeft || 0;
     const card = h("ha-card");
     this._applyColors(card);
-    this._refs = { tiles: new Map(), stats: null, floorTiles: new Map() };
+    this._refs = { stages: [] };
 
     // Kopf: Logo, Name, Version, Update-Hinweis
     const title = this._config.title === undefined ? this._t("title") : String(this._config.title || "");
@@ -1380,11 +2593,6 @@ class SmarterGrundrissCard extends HTMLElement {
       if (a === alarms[0]) b.append(this._marke("warnungen"));
       card.append(b);
     }
-    if (this._edit) {
-      card.append(h("div", { class: "banner live" }, icon("mdi:cursor-move"), h("span", { class: "grow" }, this._t("edit_on")),
-        this._marke("positionen_bearbeiten"), h("button", { onclick: () => { this._edit = false; this._update(); } }, this._t("done"))));
-    }
-
     // Reiter
     if (tabs.length > 1) {
       const bar = h("div", { class: `tabs ${tabs.length > 5 ? "viele" : ""}`, role: "tablist" });
@@ -1426,11 +2634,14 @@ class SmarterGrundrissCard extends HTMLElement {
     this._filter = "";
     this._tab = this._tabs(this._buildModel()).some(t => t.key === tabKey) ? tabKey : this._tab;
     this._update();
-    const ref = this._refs?.tiles.get(room.id);
-    if (ref) {
-      ref.tile.scrollIntoView({ behavior: "smooth", block: "center" });
-      ref.tile.classList.add("blitz");
-      setTimeout(() => ref.tile.classList.remove("blitz"), 2500);
+    for (const st of this._refs?.stages || []) {
+      const rr = st.rooms.get(room.id);
+      const el = rr?.label || rr?.tile;
+      if (!el) continue;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("blitz");
+      setTimeout(() => el.classList.remove("blitz"), 2500);
+      break;
     }
   }
 
@@ -1472,16 +2683,14 @@ class SmarterGrundrissCard extends HTMLElement {
       const rooms = f.rooms.filter(r => !r.hidden);
       let lightsOn = 0, open = 0, alarm = 0; const temps = [];
       for (const r of rooms) { const l = liveRooms.get(r.id); lightsOn += l.lightsOn; open += l.open; alarm += l.alarm.length; if (l.temp !== null) temps.push(l.temp); }
-      const stapel = h("div", { class: "stapel" });
-      // Räume mit eigenem Bild nach vorn, der leere Raum nach hinten
-      const pics = [...rooms].sort((a, b) => Number(a.image.includes("/leer.webp")) - Number(b.image.includes("/leer.webp"))).slice(0, 3);
-      pics.forEach((r, i) => stapel.append(h("img", { src: r.image, alt: "", loading: "lazy", style: { left: `${i * 30}px`, top: `${i * 4}px`, zIndex: String(3 - i), opacity: String(1 - i * 0.12) } })));
+      const plan = this._planFor(f);
+      const mini = plan.rooms.length ? this._stage(plan, { cls: "mini" }) : h("div", { class: "iso mini leer" }, icon(f.icon));
       const werte = h("div", { class: "werte" },
         h("span", { class: "wert licht" }, icon("mdi:lightbulb-on-outline"), String(lightsOn)),
         open ? h("span", { class: "wert warn" }, icon("mdi:window-open-variant"), `${open} ${this._t("open")}`) : null,
         temps.length ? h("span", { class: "wert" }, icon("mdi:thermometer"), `${this._fmt(temps.reduce((a, b) => a + b, 0) / temps.length)} ${this._tempUnit()}`) : null,
         alarm ? h("span", { class: "wert warn" }, icon("mdi:alert"), String(alarm)) : null);
-      wrap.append(h("button", { class: `stock ${alarm ? "alarm" : ""}`, onclick: () => this._setTab(`floor:${f.id}`) }, stapel,
+      wrap.append(h("button", { class: `stock ${alarm ? "alarm" : ""}`, onclick: () => this._setTab(`floor:${f.id}`) }, mini,
         h("div", { class: "info" }, h("b", {}, f.name), h("small", {}, rooms.length === 1 ? this._t("room1") : this._t("rooms", { n: rooms.length })), werte),
         icon("mdi:chevron-right")));
     }
@@ -1491,19 +2700,20 @@ class SmarterGrundrissCard extends HTMLElement {
   _renderFloor(floor, liveRooms) {
     const wrap = h("div");
     if (!floor) return wrap;
-    const rooms = floor.rooms.filter(r => this._edit || !r.hidden);
+    const rooms = floor.rooms.filter(r => !r.hidden);
     wrap.append(h("div", { class: "kopfzeile" }, icon(floor.icon), h("h3", {}, floor.name),
-      h("small", {}, rooms.length === 1 ? this._t("room1") : this._t("rooms", { n: rooms.length })), this._marke("geschoss_reiter")));
+      h("small", {}, rooms.length === 1 ? this._t("room1") : this._t("rooms", { n: rooms.length })), this._marke("geschoss_reiter"),
+      this._canEdit() ? h("button", { class: "btn small", title: this._t("pe_title"), onclick: () => this._openEditor(floor.id) }, icon("mdi:floor-plan"), this._t("pe_edit")) : null));
     if (!rooms.length) { wrap.append(h("div", { class: "hinweis" }, this._t("no_rooms"))); return wrap; }
-    // Funktionen ohne eigenen Knopf: Badge mit kurzer Beschriftung über den Kacheln (Regel 0.10)
+    // Funktionen ohne eigenen Knopf: Badge mit kurzer Beschriftung über der Zeichnung (Regel 0.10)
     const lang = resolveLang(this._config, this._hass);
-    wrap.append(h("div", { class: "exp-zeile" }, ...["raumbilder", "licht_live", "symbole_tippen"].map(k => {
+    wrap.append(h("div", { class: "exp-zeile" }, ...["iso_ansicht", "licht_live", "symbole_tippen"].map(k => {
       const f = EXPERIMENTAL.find(x => x.key === k);
       return h("span", { class: "exp-item" }, h("small", {}, f.kurz[lang] || f.kurz.en), this._marke(k));
     })));
-    const grid = h("div", { class: "raster" });
-    for (const r of rooms) grid.append(this._renderTile(r));
-    wrap.append(grid);
+    const plan = this._planFor(floor);
+    wrap.append(this._stage(plan, { labels: true, markers: true, hit: true, cls: "etage" }));
+    if (plan.auto && this._canEdit()) wrap.append(h("div", { class: "hinweis" }, this._t("pe_auto_hint")));
     return wrap;
   }
 
@@ -1515,89 +2725,111 @@ class SmarterGrundrissCard extends HTMLElement {
     const wrap = h("div", {}, h("div", { class: "kopfzeile" }, h("h3", {}, this._t("filter_hits", { f }))));
     if (!rooms.length) { wrap.append(h("div", { class: "hinweis" }, this._t("filter_none", { f }))); return wrap; }
     const grid = h("div", { class: "raster" });
-    for (const r of rooms) grid.append(this._renderTile(r, true));
+    for (const r of rooms) {
+      const floor = model.floors.find(x => x.id === r.floorId);
+      const sub = floor && roomSubPlan(this._planFor(floor), r.id);
+      if (!sub) continue;
+      const werte = h("span", { class: "werte-reihe", style: { display: "contents" } });
+      const stage = this._stage(sub, { markers: true, hit: true, cls: "einzel" });
+      const tile = h("div", { class: "kachel" }, stage,
+        h("div", { class: "etikett" }, icon(r.icon), h("span", { class: "name", title: r.name }, `${r.name}${floor && !floor.rest ? ` · ${floor.name}` : ""}`), werte));
+      const ref = this._refs.stages[this._refs.stages.length - 1].rooms.get(r.id);
+      if (ref) { ref.werte = werte; ref.tile = tile; }
+      grid.append(tile);
+    }
     wrap.append(grid);
     return wrap;
   }
 
-  _renderTile(room, withFloor) {
-    const img = h("img", { class: "bild", src: room.image, alt: "", loading: "lazy", draggable: "false" });
-    const schein = h("div", { class: "schein" });
-    const stage = h("div", { class: `buehne ${this._edit ? "bearbeiten" : ""}`, role: "button", tabindex: "0", "aria-label": room.name,
-      onclick: e => { if (!this._edit && !e.target.closest(".mk")) this._openPopup(room.id); },
-      onkeydown: e => { if ((e.key === "Enter" || e.key === " ") && e.target === stage) { e.preventDefault(); this._openPopup(room.id); } } },
-      img, schein);
-    const wetter = h("div", { class: "wetter" });
-    if (room.outdoor) stage.append(wetter);
-    stage.append(h("div", { class: "alarmlage" }));
-    const markers = new Map(), glows = new Map();
-    if (this._config.show_markers !== false) {
-      for (const m of room.markers) {
-        const btn = h("button", { class: "mk", style: { left: `${m.pos[0]}%`, top: `${m.pos[1]}%` } });
-        const ic = customElements.get("ha-state-icon") ? h("ha-state-icon") : h("ha-icon");
-        btn.append(ic);
-        this._bindMarker(btn, room, m);
-        stage.append(btn);
-        markers.set(m.id, { btn, ic, kind: m.kind, pos: m.pos });
-        if (m.kind === "light") {
-          const g = h("div", { class: "glow", style: { left: `${m.pos[0]}%`, top: `${m.pos[1]}%` } });
-          schein.append(g);
-          glows.set(m.id, g);
+  /**
+   * Isometrische Bühne: SVG-Zeichnung plus Ebene mit Symbolen, Raumnamen und Wetter.
+   * opts: { labels, markers, hit, cls, register (Standard true) }
+   */
+  _stage(plan, opts = {}) {
+    const model = this._buildModel();
+    const lights = [];
+    for (const pr of plan.rooms) {
+      const room = model.rooms.get(pr.area);
+      for (const e of room?.entities || []) {
+        if (e.kind !== "light") continue;
+        const pos = plan.devices[e.id] || [pr.x + pr.w / 2, pr.y + pr.d / 2];
+        lights.push({ id: e.id, area: pr.area, x: pos[0], y: pos[1], led: LED_RE.test(`${e.id} ${this._entityName(e.id)}`.toLowerCase()) });
+      }
+    }
+    const iso = isoSvg(plan, { lights, hit: !!opts.hit });
+    const flaeche = h("div", { class: "flaeche" });
+    flaeche.innerHTML = iso.svg; // nur eigene, geprüfte Werte (Zahlen, Farben, Bereichs- und Entitäts-IDs)
+    const svg = flaeche.firstElementChild;
+    const lage = h("div", { class: "lage" });
+    flaeche.append(lage);
+    // Große Etagen nicht höher als etwa drei Viertel des Bildschirms
+    const maxH = { etage: 74, pop: 30 }[opts.cls];
+    if (maxH) flaeche.style.maxWidth = `calc(${(iso.vb[2] / iso.vb[3]).toFixed(3)} * ${maxH}vh)`;
+    const wrap = h("div", { class: `iso ${opts.cls || ""}` }, flaeche);
+    const ref = { svg, rooms: new Map(), markers: new Map(), glows: new Map(), openings: [] };
+    svg.querySelectorAll(".gl-l").forEach(el => {
+      const l = lights[Number(el.dataset.l)];
+      const gid = /url\(#([^)]+)\)/.exec(el.getAttribute("fill") || "")?.[1];
+      const stops = gid ? [...svg.querySelectorAll(`[id="${gid}"] stop`)] : [];
+      if (!ref.glows.has(l.id)) ref.glows.set(l.id, []);
+      ref.glows.get(l.id).push({ el, stops, led: l.led });
+    });
+    svg.querySelectorAll("[data-e]").forEach(el => ref.openings.push({ el, id: el.dataset.e }));
+    svg.querySelectorAll(".hit").forEach(el => el.addEventListener("click", () => this._openPopup(el.dataset.room)));
+    for (const pr of plan.rooms) {
+      const room = model.rooms.get(pr.area);
+      if (!room) continue;
+      const rr = { room, alarm: svg.querySelector(`.al[data-room="${pr.area}"]`), label: null, werte: null, wetter: null };
+      if (opts.labels) {
+        const [lx, ly] = isoPct(iso.vb, pr.x + pr.w / 2, pr.y + pr.d - Math.min(0.6, pr.d * 0.25), 0);
+        rr.werte = h("span", { class: "werte-reihe", style: { display: "contents" } });
+        rr.label = h("button", { class: "rl", style: { left: `${lx}%`, top: `${ly}%` }, title: room.name, onclick: () => this._openPopup(room.id) },
+          icon(room.icon), h("span", { class: "n" }, room.name), rr.werte);
+        lage.append(rr.label);
+      }
+      if (pr.aussen || room.outdoor) {
+        const H = 2.4, corners = [[pr.x, pr.y, H], [pr.x + pr.w, pr.y, H], [pr.x + pr.w, pr.y, 0], [pr.x + pr.w, pr.y + pr.d, 0], [pr.x, pr.y + pr.d, 0], [pr.x, pr.y + pr.d, H]]
+          .map(([x, y, z]) => isoPct(iso.vb, x, y, z));
+        const xs = corners.map(c => c[0]), ys = corners.map(c => c[1]);
+        const l = Math.min(...xs), t = Math.min(...ys), w = Math.max(...xs) - l, hh = Math.max(...ys) - t;
+        rr.wetter = h("div", { class: "wetter", style: { left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${hh}%`,
+          clipPath: `polygon(${corners.map(([x, y]) => `${(((x - l) / w) * 100).toFixed(1)}% ${(((y - t) / hh) * 100).toFixed(1)}%`).join(",")})` } });
+        lage.prepend(rr.wetter);
+      }
+      ref.rooms.set(pr.area, rr);
+      if (opts.markers && this._config.show_markers !== false) {
+        for (const e of room.entities) {
+          if (!MARKER_KINDS.includes(e.kind) || !plan.devices[e.id]) continue;
+          const [mx, my] = isoPct(iso.vb, plan.devices[e.id][0], plan.devices[e.id][1], 1.0);
+          const btn = h("button", { class: "mk", style: { left: `${mx}%`, top: `${my}%` } });
+          const ic = customElements.get("ha-state-icon") ? h("ha-state-icon") : h("ha-icon");
+          btn.append(ic);
+          this._bindMarker(btn, e);
+          lage.append(btn);
+          ref.markers.set(e.id, { btn, ic, kind: e.kind, room });
         }
       }
     }
-    const floorName = withFloor ? this._buildModel().floors.find(f => f.id === room.floorId)?.name : "";
-    const werte = h("span", { class: "werte-reihe", style: { display: "contents" } });
-    const tile = h("div", { class: `kachel ${room.hidden ? "versteckt" : ""}` }, stage,
-      h("div", { class: "etikett" }, icon(room.icon), h("span", { class: "name", title: room.name }, room.name + (floorName ? ` · ${floorName}` : "")), werte));
-    this._refs.tiles.set(room.id, { tile, stage, img, markers, glows, werte, wetter, room });
-    return tile;
+    if (opts.register !== false) this._refs.stages.push(ref);
+    wrap._ref = ref;
+    return wrap;
   }
 
-  _bindMarker(btn, room, m) {
-    let timer = null, held = false, drag = null;
+  _bindMarker(btn, m) {
+    let timer = null, held = false;
     const moreInfo = () => this._moreInfo(m.id);
-    btn.addEventListener("contextmenu", e => { e.preventDefault(); if (!this._edit) moreInfo(); });
+    btn.addEventListener("contextmenu", e => { e.preventDefault(); moreInfo(); });
     btn.addEventListener("pointerdown", e => {
       e.stopPropagation();
-      if (this._edit) {
-        if (!this._canEdit()) return;
-        drag = { id: e.pointerId, moved: false };
-        btn.setPointerCapture(e.pointerId);
-        btn.classList.add("ziehen");
-        return;
-      }
       held = false;
       timer = setTimeout(() => { held = true; moreInfo(); }, 550);
     });
-    btn.addEventListener("pointermove", e => {
-      if (!drag || drag.id !== e.pointerId) return;
-      const rect = btn.parentElement.getBoundingClientRect();
-      const x = Math.max(2, Math.min(98, ((e.clientX - rect.left) / rect.width) * 100));
-      const y = Math.max(3, Math.min(97, ((e.clientY - rect.top) / rect.height) * 100));
-      drag.moved = true; drag.pos = [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
-      btn.style.left = `${drag.pos[0]}%`; btn.style.top = `${drag.pos[1]}%`;
-      const g = this._refs?.tiles.get(room.id)?.glows.get(m.id);
-      if (g) { g.style.left = btn.style.left; g.style.top = btn.style.top; }
-    });
-    const end = e => {
-      if (drag && drag.id === e.pointerId) {
-        btn.classList.remove("ziehen");
-        const d = drag; drag = null;
-        if (d.moved) {
-          const cfg = { ...(this._layout.rooms?.[room.id] || {}) };
-          cfg.markers = { ...(cfg.markers || {}), [m.id]: d.pos };
-          this._saveRoom(room.id, cfg);
-        }
-        return;
-      }
-      if (timer) { clearTimeout(timer); timer = null; }
-    };
-    btn.addEventListener("pointerup", end);
-    btn.addEventListener("pointercancel", e => { if (drag) { drag = null; btn.classList.remove("ziehen"); } if (timer) { clearTimeout(timer); timer = null; } held = true; });
+    const stop = () => { if (timer) { clearTimeout(timer); timer = null; } };
+    btn.addEventListener("pointerup", stop);
+    btn.addEventListener("pointerleave", stop);
+    btn.addEventListener("pointercancel", () => { stop(); held = true; });
     btn.addEventListener("click", e => {
       e.stopPropagation();
-      if (this._edit) return;
       if (held) { held = false; return; }
       this._tapMarker(m);
     });
@@ -1621,55 +2853,66 @@ class SmarterGrundrissCard extends HTMLElement {
 
   _updateLive(model, liveRooms) {
     if (!this._refs) return;
-    const w = this._weather();
-    const wcls = this._weatherParts(w);
-    for (const ref of this._refs.tiles.values()) {
-      const room = ref.room;
-      const live = liveRooms.get(room.id);
+    const wparts = this._weatherParts(this._weather());
+    for (const ref of this._refs.stages) this._liveStage(ref, liveRooms, wparts);
+  }
+
+  /** Live-Zustand einer Bühne: dunkle Räume, Lichtschein, offene Fenster, Warnungen, Symbole, Werte, Wetter. */
+  _liveStage(ref, liveRooms, wparts) {
+    for (const [id, rr] of ref.rooms) {
+      const live = liveRooms.get(id);
       if (!live) continue;
       const dark = this._config.dim_dark_rooms !== false && live.lights > 0 && live.lightsOn === 0;
-      ref.stage.classList.toggle("dunkel", dark);
-      ref.tile.classList.toggle("alarm", live.alarm.length > 0);
-      for (const [id, mk] of ref.markers) {
-        const st = this._st(id);
-        const on = isActive(mk.kind, st);
-        const cls = mk.btn.classList;
-        cls.toggle("weg", isUnavailable(st));
-        cls.toggle("an", on && !["opening", "motion", "alarm"].includes(mk.kind));
-        cls.toggle("offen", on && mk.kind === "opening");
-        cls.toggle("bewegung", on && mk.kind === "motion");
-        cls.toggle("alarm", on && mk.kind === "alarm");
-        if (mk.kind === "light") mk.btn.style.setProperty("--c", (on && lightColor(st)) || "var(--sg-color-glow)");
-        const name = this._entityName(id, room);
-        mk.btn.title = `${name}: ${this._stateText(mk.kind, st)}`;
-        mk.btn.setAttribute("aria-label", mk.btn.title);
-        if (mk.ic.localName === "ha-state-icon") { mk.ic.hass = this._hass; mk.ic.stateObj = st; }
-        else mk.ic.setAttribute("icon", st?.attributes?.icon || FALLBACK_ICONS[mk.kind][on ? 1 : 0]);
-        const g = ref.glows.get(id);
-        if (g) {
-          const bri = Number(st?.attributes?.brightness);
-          g.style.setProperty("--c", lightColor(st) || "var(--sg-color-glow)");
-          g.style.opacity = on && this._config.show_glow !== false ? String(0.45 + 0.55 * (isNaN(bri) ? 1 : bri / 255)) : "0";
+      ref.svg.classList.toggle(`dk-${id}`, dark);
+      rr.alarm?.classList.toggle("an", live.alarm.length > 0);
+      rr.label?.classList.toggle("alarm", live.alarm.length > 0);
+      rr.tile?.classList.toggle("alarm", live.alarm.length > 0);
+      if (rr.werte) {
+        const parts = [];
+        if (live.temp !== null) parts.push(h("span", { class: "wert" }, icon("mdi:thermometer"), `${this._fmt(live.temp)}°`));
+        if (rr.tile && live.hum !== null) parts.push(h("span", { class: "wert" }, icon("mdi:water-percent"), `${this._fmt(live.hum, 0)} %`));
+        if (live.lights) parts.push(h("span", { class: "wert licht" }, icon(live.lightsOn ? "mdi:lightbulb-on" : "mdi:lightbulb-outline"), `${live.lightsOn}/${live.lights}`));
+        if (live.open) parts.push(h("span", { class: "wert warn" }, icon("mdi:window-open-variant"), String(live.open)));
+        if (live.motion) parts.push(h("span", { class: "wert punkt" }, rr.tile ? this._t("motion") : ""));
+        const key = parts.map(p => p.textContent + p.className).join("|");
+        if (rr.werte.dataset.k !== key) { rr.werte.dataset.k = key; rr.werte.replaceChildren(...parts); }
+      }
+      if (rr.wetter) {
+        const wkey = wparts.join(" ");
+        if (rr.wetter.dataset.k !== wkey) {
+          rr.wetter.dataset.k = wkey;
+          rr.wetter.className = `wetter ${wparts.includes("dunkel") ? "dunkel" : ""}`;
+          rr.wetter.replaceChildren(...wparts.filter(c => c !== "dunkel").map(c => h("div", { class: c })));
         }
       }
-      // Werte im Etikett
-      const parts = [];
-      if (live.temp !== null) parts.push(h("span", { class: "wert" }, icon("mdi:thermometer"), `${this._fmt(live.temp)}°`));
-      if (live.hum !== null) parts.push(h("span", { class: "wert" }, icon("mdi:water-percent"), `${this._fmt(live.hum, 0)} %`));
-      if (live.lights) parts.push(h("span", { class: "wert licht" }, icon(live.lightsOn ? "mdi:lightbulb-on" : "mdi:lightbulb-outline"), `${live.lightsOn}/${live.lights}`));
-      if (live.open) parts.push(h("span", { class: "wert warn" }, icon("mdi:window-open-variant"), String(live.open)));
-      if (live.motion) parts.push(h("span", { class: "wert punkt" }, this._t("motion")));
-      const key = parts.map(p => p.textContent + p.className).join("|");
-      if (ref.werte.dataset.k !== key) { ref.werte.dataset.k = key; ref.werte.replaceChildren(...parts); }
-      // Wetter über Außenbereichen
-      if (room.outdoor) {
-        const wkey = wcls.join(" ");
-        if (ref.wetter.dataset.k !== wkey) {
-          ref.wetter.dataset.k = wkey;
-          ref.wetter.className = `wetter ${wcls.includes("dunkel") ? "dunkel" : ""}`;
-          ref.wetter.replaceChildren(...wcls.filter(c => c !== "dunkel").map(c => h("div", { class: c })));
-        }
+    }
+    for (const [id, list] of ref.glows) {
+      const st = this._st(id);
+      const on = isActive("light", st) && this._config.show_glow !== false;
+      const bri = Number(st?.attributes?.brightness);
+      const color = lightColor(st) || "var(--sg-color-glow)";
+      for (const g of list) {
+        g.el.style.opacity = on ? String(0.55 + 0.45 * (isNaN(bri) ? 1 : bri / 255)) : "0";
+        if (g.led) g.el.style.stroke = color;
+        else for (const s of g.stops) s.style.stopColor = color;
       }
+    }
+    for (const o of ref.openings) o.el.classList.toggle("auf", isActive("opening", this._st(o.id)));
+    for (const [id, mk] of ref.markers) {
+      const st = this._st(id);
+      const on = isActive(mk.kind, st);
+      const cls = mk.btn.classList;
+      cls.toggle("weg", isUnavailable(st));
+      cls.toggle("an", on && !["opening", "motion", "alarm"].includes(mk.kind));
+      cls.toggle("offen", on && mk.kind === "opening");
+      cls.toggle("bewegung", on && mk.kind === "motion");
+      cls.toggle("alarm", on && mk.kind === "alarm");
+      if (mk.kind === "light") mk.btn.style.setProperty("--c", (on && lightColor(st)) || "var(--sg-color-glow)");
+      const name = this._entityName(id, mk.room);
+      mk.btn.title = `${name}: ${this._stateText(mk.kind, st)}`;
+      mk.btn.setAttribute("aria-label", mk.btn.title);
+      if (mk.ic.localName === "ha-state-icon") { mk.ic.hass = this._hass; mk.ic.stateObj = st; }
+      else mk.ic.setAttribute("icon", st?.attributes?.icon || FALLBACK_ICONS[mk.kind][on ? 1 : 0]);
     }
   }
 
@@ -1744,12 +2987,13 @@ class SmarterGrundrissCard extends HTMLElement {
         h("a", { class: "btn small", href: v.release_url && String(v.release_url).startsWith("https://github.com/") ? v.release_url : RELEASES_URL, target: "_blank", rel: "noopener noreferrer" }, icon("mdi:open-in-new"), this._t("release"))));
     wrap.append(this._acco("app_version", "mdi:tag-outline", this._t("app_version"), `v${CARD_VERSION}`, ver, upd || mismatch ? "update" : ""));
 
-    const markers = [...model.rooms.values()].reduce((n, r) => n + r.markers.length, 0);
+    const markers = [...model.rooms.values()].reduce((n, r) => n + r.entities.filter(e => MARKER_KINDS.includes(e.kind)).length, 0);
     wrap.append(this._acco("status", "mdi:floor-plan", this._t("status"), "", h("div", {},
       this._line(this._t("connected"), this._integration ? this._t("yes") : this._t("no"), this._integration ? "" : "warn"),
       this._line(this._t("floors"), String(model.realFloors)),
       this._line(this._t("areas"), String(model.rooms.size)),
       this._line(this._t("devices_placed"), String(markers)),
+      this._line(this._t("pe_plans"), String(Object.keys(this._layout.plans || {}).length)),
       !model.realFloors ? h("div", { class: "hinweis" }, this._t("no_floors")) : null)));
 
     if (this._canEdit()) {
@@ -1757,14 +3001,10 @@ class SmarterGrundrissCard extends HTMLElement {
       wrap.append(this._acco("rooms", "mdi:home-edit-outline", this._t("v_title"), `${model.realFloors} · ${model.rooms.size}`, area));
     }
     if (this._canEdit()) {
-      wrap.append(this._acco("edit", "mdi:cursor-move", this._t("edit"), "", h("div", {},
-        h("div", { class: "hinweis" }, this._t("edit_hint")),
-        this._integration === false ? h("div", { class: "hinweis", style: { color: "var(--sg-color-warning)" } }, this._t("edit_local")) : null,
-        h("div", { class: "knopfreihe" }, h("button", { class: `btn ${this._edit ? "" : "primary"}`, onclick: () => {
-          this._edit = !this._edit;
-          if (this._edit) { const f = this._visibleFloors(model)[0]; this._tab = f ? `floor:${f.id}` : this._tab; }
-          this._update();
-        } }, icon("mdi:cursor-move"), this._edit ? this._t("done") : this._t("edit")), this._marke("positionen_bearbeiten")))));
+      wrap.append(this._acco("plan", "mdi:floor-plan", this._t("pe_title"), "", h("div", {},
+        h("div", { class: "hinweis" }, this._t("pe_hint")),
+        this._integration === false ? h("div", { class: "hinweis", style: { color: "var(--sg-color-warning)" } }, this._t("pe_local")) : null,
+        h("div", { class: "knopfreihe" }, h("button", { class: "btn primary", onclick: () => this._openEditor() }, icon("mdi:floor-plan"), this._t("pe_open")), this._marke("grundriss_editor")))));
     }
 
     const cats = h("div", {}, h("div", { class: "hinweis" }, this._t("look_hint")),
@@ -1819,7 +3059,7 @@ class SmarterGrundrissCard extends HTMLElement {
     const room = this._buildModel().rooms.get(this._popupRoom);
     if (!room) { this._closePopup(); return; }
     const sig = JSON.stringify([room.entities.map(e => { const s = this._st(e.id); return [e.id, s?.state, s?.attributes?.brightness, s?.attributes?.current_position, s?.attributes?.temperature, s?.attributes?.current_temperature]; }),
-      this._layoutRev, room.image, resolveLang(this._config, this._hass)]);
+      this._layoutRev, resolveLang(this._config, this._hass)]);
     if (sig === this._popupSig) return;
     this._popupSig = sig;
     const root = this._popupHost.shadowRoot;
@@ -1834,7 +3074,13 @@ class SmarterGrundrissCard extends HTMLElement {
     fenster.append(h("div", { class: "fkopf" }, icon(room.icon), h("div", { class: "grow" }, h("b", {}, room.name), h("small", {}, floor?.name || "")),
       this._marke("raum_popup"),
       h("button", { class: "btn icon", title: this._t("close"), "aria-label": this._t("close"), "data-fk": "close", onclick: () => this._closePopup() }, icon("mdi:close"))));
-    fenster.append(h("div", { class: "fbild" }, h("img", { src: room.image, alt: "" })));
+    const fl = this._buildModel().floors.find(x => x.id === room.floorId);
+    const sub = fl && !room.hidden ? roomSubPlan(this._planFor(fl), room.id) : null;
+    if (sub) {
+      const stage = this._stage(sub, { register: false, cls: "pop" });
+      this._liveStage(stage._ref, new Map([[room.id, this._roomLive(room)]]), this._weatherParts(this._weather()));
+      fenster.append(h("div", { class: "fbild" }, stage));
+    }
     const body = h("div", { class: "fkoerper" });
     let any = false;
     for (const [g, kinds] of GROUPS) {
@@ -1904,37 +3150,14 @@ class SmarterGrundrissCard extends HTMLElement {
 
   _popupLook(room) {
     const cfg = { ...(this._layout.rooms?.[room.id] || {}) };
-    const current = cfg.image || "";
-    const isOwn = current && !BUILTIN_IMAGES.includes(current);
-    const select = h("select", { "data-fk": "img" },
-      h("option", { value: "" }, this._t("image_auto")),
-      ...BUILTIN_IMAGES.map(n => h("option", { value: n }, this._t(`img_${n}`))),
-      h("option", { value: "__own" }, this._t("image_own")));
-    select.value = isOwn ? "__own" : current;
-    const url = h("input", { type: "text", "data-fk": "url", value: isOwn ? current : "", placeholder: "/local/raum.jpg" });
-    const urlWrap = h("label", { class: "feld", style: { display: isOwn ? "" : "none" } }, this._t("image_own"), url);
-    select.addEventListener("change", () => {
-      if (select.value === "__own") { urlWrap.style.display = ""; url.focus(); return; }
-      urlWrap.style.display = "none";
-      const next = { ...cfg }; if (select.value) next.image = select.value; else delete next.image;
-      this._saveRoom(room.id, next);
-    });
-    const saveUrl = h("button", { class: "btn small primary", "data-fk": "saveurl", onclick: () => {
-      const v = url.value.trim();
-      if (!IMAGE_RE.test(v) || v.includes("..")) { this._toast(this._t("invalid_url"), true); return; }
-      this._saveRoom(room.id, { ...cfg, image: v }).then(ok => ok && this._toast(this._t("saved")));
-    } }, this._t("save"));
-    urlWrap.append(h("div", { class: "knopfreihe" }, saveUrl));
     const check = (key, label, val) => {
       const box = h("input", { type: "checkbox", "data-fk": key, ".checked": !!val });
       box.addEventListener("change", () => this._saveRoom(room.id, { ...cfg, [key]: box.checked }));
       return h("label", { class: "haken" }, box, label);
     };
-    const reset = cfg.markers ? h("button", { class: "btn small", "data-fk": "reset", onclick: () => { const n = { ...cfg }; delete n.markers; this._saveRoom(room.id, n); } }, icon("mdi:restore"), this._t("reset_pos")) : null;
     const head = h("div", { class: "knopfreihe", style: { marginTop: "0" } }, this._marke("raum_darstellung"));
-    return this._popupAcco("look", this._t("g_look"), "", [head, h("label", { class: "feld" }, this._t("image"), select), urlWrap,
-      h("div", { class: "hinweis" }, this._t("image_hint")), check("outdoor", this._t("outdoor"), room.outdoor), check("hidden", this._t("hidden_room"), room.hidden),
-      reset ? h("div", { class: "knopfreihe" }, reset) : null], false);
+    const edit = h("div", { class: "knopfreihe" }, h("button", { class: "btn small", "data-fk": "plan", onclick: () => { this._closePopup(); this._openEditor(room.floorId); } }, icon("mdi:floor-plan"), this._t("pe_title")));
+    return this._popupAcco("look", this._t("g_look"), "", [head, check("outdoor", this._t("outdoor"), room.outdoor), check("hidden", this._t("hidden_room"), room.hidden), edit], false);
   }
 
   _toast(text, err) {
@@ -1967,11 +3190,35 @@ class SmarterGrundrissCardEditor extends HTMLElement {
     this._config = {};
     this._colorsOpen = false;
     this._roomsOpen = true;
-    this._layout = { rooms: {} };
+    this._layout = { rooms: {}, plans: {} };
     this._vw = new GrundrissVerwaltung({
       hass: () => this._hass, lang: () => resolveLang(this._config, this._hass), layout: () => this._layout,
       saveRoom: (a, r) => this._saveRoom(a, r), toast: (t, e) => this._toast(t, e), refresh: () => this._renderRooms(),
     });
+    this._editor = new GrundrissEditor({
+      hass: () => this._hass, lang: () => resolveLang(this._config, this._hass), layout: () => this._layout, model: () => this._model(),
+      savePlan: (f, p) => this._savePlan(f, p), saveRoom: (a, r) => this._saveRoom(a, r), marke: () => h("span"),
+    });
+  }
+
+  _model() {
+    const hass = this._hass, lang = resolveLang(this._config, hass);
+    const key = [hass.floors, hass.areas, hass.entities, hass.devices, this._layout, Object.keys(hass.states).length, lang];
+    if (!this._mKey || key.some((v, i) => v !== this._mKey[i])) { this._m = buildModel(hass, this._layout, lang); this._mKey = key; }
+    return this._m;
+  }
+
+  async _savePlan(floorId, plan) {
+    try {
+      if (this._version === false) {
+        this._layout = { ...this._layout, plans: { ...(this._layout.plans || {}), [floorId]: plan } };
+        localStorage.setItem(LOCAL_LAYOUT_KEY, JSON.stringify(this._layout));
+      } else await this._hass.callWS({ type: `${DOMAIN}/set_plan`, floor: floorId, plan });
+      return true;
+    } catch (e) {
+      this._editor.toast(translate(resolveLang(this._config, this._hass), "save_failed", { e: e?.message || e }), true);
+      return false;
+    }
   }
 
   async _saveRoom(areaId, room) {
@@ -1980,7 +3227,7 @@ class SmarterGrundrissCardEditor extends HTMLElement {
       if (this._version === false) {
         const rooms = { ...(this._layout.rooms || {}) };
         if (clean) rooms[areaId] = clean; else delete rooms[areaId];
-        this._layout = { rooms };
+        this._layout = { ...this._layout, rooms };
         localStorage.setItem(LOCAL_LAYOUT_KEY, JSON.stringify(this._layout));
       } else {
         await this._hass.callWS({ type: `${DOMAIN}/set_room`, area: areaId, room: clean });
@@ -2004,7 +3251,11 @@ class SmarterGrundrissCardEditor extends HTMLElement {
     if (!this._rooms || !this._hass) return;
     const focusKey = this.shadowRoot.activeElement?.dataset?.fk;
     this._rooms.open = this._roomsOpen;
-    this._rooms.replaceChildren(h("summary", {}, translate(resolveLang(this._config, this._hass), "v_title")), this._vw.render());
+    const lang = resolveLang(this._config, this._hass);
+    this._rooms.replaceChildren(h("summary", {}, translate(lang, "v_title")),
+      h("div", { class: "plan" }, h("div", { class: "hinweis" }, translate(lang, "pe_hint")),
+        h("button", { class: "planknopf", disabled: !this._hass.user?.is_admin, onclick: () => this._editor.open() }, h("ha-icon", { icon: "mdi:floor-plan" }), translate(lang, "pe_open"))),
+      this._vw.render());
     if (focusKey) this.shadowRoot.querySelector(`[data-fk="${CSS.escape(focusKey)}"]`)?.focus();
   }
 
@@ -2014,13 +3265,14 @@ class SmarterGrundrissCardEditor extends HTMLElement {
     const first = !this._hass;
     this._hass = hass;
     if (first) {
-      hass.connection?.subscribeMessage?.(msg => { this._version = msg.version; this._layout = msg.layout || { rooms: {} }; this._render(); }, { type: `${DOMAIN}/subscribe` })
+      hass.connection?.subscribeMessage?.(msg => { this._version = msg.version; this._layout = { rooms: {}, plans: {}, ...(msg.layout || {}) }; this._render(); this._editor.refresh(); }, { type: `${DOMAIN}/subscribe` })
         .then?.(unsub => { this._unsub = unsub; }).catch?.(() => {
           this._version = false;
-          try { this._layout = JSON.parse(localStorage.getItem(LOCAL_LAYOUT_KEY) || "") || { rooms: {} }; } catch (e) { this._layout = { rooms: {} }; }
+          this._layout = readLocalLayout();
           this._render();
         });
     }
+    this._editor.refresh();
     if (this._form) {
       this._form.hass = hass;
       // Etagen und Räume neu zeichnen, wenn Home Assistant die Register ändert
@@ -2028,7 +3280,7 @@ class SmarterGrundrissCardEditor extends HTMLElement {
     } else this._render();
   }
 
-  disconnectedCallback() { if (this._unsub) { this._unsub(); this._unsub = null; } }
+  disconnectedCallback() { if (this._unsub) { this._unsub(); this._unsub = null; } this._editor.close(true); }
 
   _schema() {
     const floors = Object.values(this._hass?.floors || {}).sort((a, b) => (a.level ?? 99) - (b.level ?? 99));
@@ -2087,7 +3339,7 @@ class SmarterGrundrissCardEditor extends HTMLElement {
     let state = "";
     if (v && v.update_available) state = `Neue Version ${v.latest} verfügbar. Aktualisiere über HACS und starte Home Assistant neu. Danach Browser neu laden (Strg+F5).`;
     else if (v && v.installed !== CARD_VERSION) state = "Karte und Integration haben unterschiedliche Versionen. Browser neu laden (Strg+F5).";
-    else if (v === false) state = "Ohne Integration speichert die Karte Positionen und Raumbilder nur im Browser.";
+    else if (v === false) state = "Ohne Integration speichert die Karte den Grundriss nur im Browser.";
     const warn = !!state && v !== undefined;
     if (!this._form) {
       this._info = h("div", { class: "info" });
@@ -2118,6 +3370,10 @@ class SmarterGrundrissCardEditor extends HTMLElement {
         .farbe input[type=text]{width:150px;font:inherit;padding:4px 6px;border:1px solid var(--divider-color);border-radius:6px;background:var(--card-background-color);color:var(--primary-text-color)}
         .farbe input[type=color]{width:36px;height:28px;border:0;background:none;padding:0}
         .raeume{padding-bottom:12px}
+        .plan{border:1px solid var(--divider-color);border-radius:10px;padding:10px;margin-bottom:10px}
+        .plan .hinweis{color:var(--secondary-text-color);font-size:13px;line-height:1.4;margin-bottom:8px}
+        .planknopf{font:inherit;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;border:1px solid #3b6642;background:#3b6642;color:#fff;cursor:pointer}
+        .planknopf[disabled]{opacity:.5;cursor:default}
         .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 16px;border-radius:8px;z-index:20}
         .toast.err{background:var(--error-color,#db4437)}
         .farben>button{font:inherit;margin:8px 0 12px;padding:6px 12px;border-radius:6px;border:1px solid var(--divider-color);background:none;color:var(--primary-text-color);cursor:pointer}`),
@@ -2151,6 +3407,6 @@ if (!customElements.get("smarter-grundriss-card")) customElements.define("smarte
 if (!customElements.get("smarter-grundriss-card-editor")) customElements.define("smarter-grundriss-card-editor", SmarterGrundrissCardEditor);
 window.customCards = window.customCards || [];
 if (!window.customCards.some(c => c.type === "smarter-grundriss-card")) {
-  window.customCards.push({ type: "smarter-grundriss-card", name: "Smarter Grundriss", description: "Etagen als Reiter, Räume als Bilder, live mit Licht, Fenstern, Wetter und Warnungen.", preview: false, documentationURL: "https://github.com/Meine-smarte-Welt/smarter_grundriss" });
+  window.customCards.push({ type: "smarter-grundriss-card", name: "Smarter Grundriss", description: "Etagen als Reiter, selbst gezeichnet in isometrischer Ansicht, live mit Licht, Fenstern, Wetter und Warnungen. Mit Grundriss-Editor.", preview: false, documentationURL: "https://github.com/Meine-smarte-Welt/smarter_grundriss" });
 }
 console.info(`%c SMARTER GRUNDRISS %c v${CARD_VERSION} `, "color:#fff;background:#3b6642;font-weight:700", "color:#3b6642;background:#eef5ef;font-weight:700");

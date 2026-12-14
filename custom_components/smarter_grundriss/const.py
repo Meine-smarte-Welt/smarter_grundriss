@@ -1,11 +1,11 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 51ed41db3b0be4626940367d9f097ec98e8c5b4a57fc863010b8c0f7205a5be3
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): b7328a50713a1d3742f1104f04e446531a0ba953c8ec4750accde1cef5c63d3d
 """Konstanten fuer Smarter Grundriss."""
 
 from __future__ import annotations
 
 DOMAIN = "smarter_grundriss"
 NAME = "Smarter Grundriss"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 GITHUB_REPO = "Meine-smarte-Welt/smarter_grundriss"
 RELEASES_URL = f"https://github.com/{GITHUB_REPO}/releases"
 
@@ -26,23 +26,34 @@ FEEDBACK_URL = "https://feedback.meinesmartewelt.de/"
 YOUTUBE_SUB_URL = "https://www.youtube.com/@meinesmartewelt?sub_confirmation=1"
 SUPPORT_URL = "https://meinesmartewelt.de/linktree"
 
-# Eingebaute Raumbilder (www/raeume/<name>.webp)
-BUILTIN_IMAGES = ("wohnzimmer", "schlafzimmer", "kueche", "buero", "technik", "dachterrasse", "leer")
+# Grundriss: Bodenarten und Moebel (gleich zu FLOORS/FURNITURE in der Karte)
+FLOORS = ("holz", "fliese", "beton", "terrasse", "teppich")
+FURNITURE = (
+    "sofa", "sessel", "bett", "nachttisch", "schrank", "regal", "tisch", "couchtisch", "teppich",
+    "tvboard", "zeile", "insel", "kuehlschrank", "schreibtisch", "stuhl", "pflanze", "waermepumpe",
+    "speicher", "waschmaschine", "schaltschrank", "wanne", "dusche", "wc", "waschbecken",
+    "gartenstuhl", "gartentisch", "liege", "treppe",
+)
 
 # Grenzen fuer gespeicherte Daten (Schutz vor uebergrossen Eingaben)
 MAX_ROOMS = 200
-MAX_MARKERS_PER_ROOM = 80
+MAX_PLANS = 20
+MAX_PLAN_SIZE = 60
+MAX_ROOMS_PER_PLAN = 60
+MAX_ITEMS_PER_PLAN = 400
+MAX_OPENINGS_PER_PLAN = 200
+MAX_DEVICES_PER_PLAN = 500
 
 # Registry der experimentellen Funktionen. Gleich zu EXPERIMENTAL in der Karte
 # und zu EXPERIMENTELL.md (Regelwerk 0.10).
 EXPERIMENTAL_FEATURES = (
     "geschoss_reiter",
     "uebersicht",
-    "raumbilder",
+    "iso_ansicht",
     "licht_live",
     "symbole_tippen",
     "etagen_raeume",
-    "positionen_bearbeiten",
+    "grundriss_editor",
     "raum_popup",
     "raum_darstellung",
     "wetter",

@@ -16,19 +16,21 @@
 
 > This is a shortened version. The complete documentation is the [German README](README.md).
 
-Smarter Grundriss shows your home as a living floor plan on the dashboard. Every floor from Home Assistant becomes a tab, every area a room tile with an isometric room picture. Lights glow in their colour, rooms without light go dark, open windows turn orange, smoke and water detectors make the room pulse red, and the current weather drifts over terraces and balconies. Nothing to draw: floors, areas and devices come straight from Home Assistant.
+Smarter Grundriss shows your home as a living floor plan on the dashboard. Every floor from Home Assistant becomes a tab, and the card draws it itself in an isometric view: white walls, wooden floors, furniture, doors and windows, cut-away front walls. Lights glow in their colour, rooms without light go dark, open windows turn orange, smoke and water detectors make the room pulse red, and the current weather drifts over terraces and balconies. Nothing to draw: the card arranges and furnishes the rooms automatically, and the floor plan editor lets you arrange them yourself.
 
-> **Everything experimental.** 0.2.0 was tested with invented test data in a browser and in the Home Assistant test environment, not yet on a real installation. Feedback helps: hover or tap “Experimental” in the card, then ✓ or ✕.
+> **Everything experimental.** 0.3.0 was tested with invented test data in a browser and in the Home Assistant test environment, not yet on a real installation. Feedback helps: hover or tap “Experimental” in the card, then ✓ or ✕.
 
 ## Features
 
-- **Create floors and rooms in the card** (Settings → “Floors and rooms”, also in the visual card editor): add, rename, move and delete floors and rooms, pick the room picture from a gallery or upload your own. These are Home Assistant's own floors and areas.
+- **Isometric floors drawn by the card**: rooms side by side to scale, tall back walls with windows, low cut-away front walls, doors as openings, wood, tile, concrete, decking or carpet floors and 28 pieces of furniture. Outdoor areas get a glass railing. No photos, no image files.
+- **Floor plan editor** (“Edit” on a floor tab, Settings → “Edit floor plan” or the card editor): drag rooms (they snap to neighbours), resize them, set the floor type, add doors and windows and link them to sensors, add, rotate and copy furniture, place devices. Isometric preview next to it. Stored in Home Assistant.
+- **Automatic layout**: without a saved plan, rooms are placed in rows, outdoor areas at the front, and furnished to match their name.
+- **Create floors and rooms in the card** (Settings → “Floors and rooms”, also in the visual card editor). These are Home Assistant's own floors and areas.
 - **Floors as tabs**, sorted by level; areas without a floor under “Other rooms”. Each tab can be hidden in the card editor.
-- **Overview** of all floors with room pictures, lights on, open windows, average temperature and alerts.
-- **Room pictures**: living room, bedroom, kitchen, office, utility room, roof terrace and an empty room, chosen by the room name. An area picture from Home Assistant or your own picture (`/local/…`) takes precedence.
-- **Live light**: glow in the lamp's colour and brightness, dark rooms when all lights are off.
-- **Icons in the room**: tap toggles lights and switches, hold (0.5 s) or right-click opens the Home Assistant dialog. Administrators drag icons into place; positions are stored in Home Assistant.
-- **Room window** with all devices of the area: switches, blinds ▲ ■ ▼, thermostat − / +, scenes, “All off”.
+- **Overview** of all floors as small isometric drawings with lights on, open windows, average temperature and alerts.
+- **Live light**: glow in the lamp's colour and brightness on the floor, LED strips (name contains LED/strip) along the wall, dark rooms when all lights are off, open windows in orange.
+- **Icons in the room**: tap toggles lights and switches, hold (0.5 s) or right-click opens the Home Assistant dialog.
+- **Room window** with a drawing of the room and all devices of the area: switches, blinds ▲ ■ ▼, thermostat − / +, scenes, “All off”.
 - **Weather** over outdoor areas (clouds, rain, snow, fog, thunderstorm, sun).
 - **Alerts** for smoke, water, gas, CO and window open in the rain, with a jump to the room.
 - **Status chips** that double as filters. 360 px without horizontal scrolling, light and dark, zoom, read-only mode for wall tablets.
@@ -36,13 +38,13 @@ Smarter Grundriss shows your home as a living floor plan on the dashboard. Every
 
 ## Pictures
 
-Pictures show 0.2.0 with invented test data.
+Pictures show 0.3.0 with invented test data.
 
 | Overview | Ground floor with alert |
 |---|---|
-| ![Overview of all floors](docs/images/uebersicht.webp) | ![Ground floor: kitchen pulsing red](docs/images/erdgeschoss-warnung.webp) |
-| **Room window** | **Phone, dark theme** |
-| ![Room window of the living room](docs/images/raum-fenster.webp) | ![Upper floor on a phone](docs/images/handy-obergeschoss.webp) |
+| ![Overview of all floors as isometric drawings](docs/images/uebersicht.webp) | ![Ground floor: kitchen pulsing red](docs/images/erdgeschoss-warnung.webp) |
+| **Floor plan editor** | **Phone, dark theme** |
+| ![Floor plan editor with grid, furniture and preview](docs/images/editor.webp) | ![Upper floor on a phone](docs/images/handy-obergeschoss.webp) |
 
 ## Installation and setup
 
@@ -62,13 +64,14 @@ Everything stays in your Home Assistant except the version check at `api.github.
 
 ## Known limitations
 
-Not yet tested on a real installation. No 3D and no floor plan drawing: rooms are pictures in tiles. Only six built-in room pictures plus an empty room. Devices are still assigned to rooms in Home Assistant itself. Dutch texts are not reviewed by native speakers.
+Not yet tested on a real installation. Rooms are rectangles, one fixed viewing direction, no sloped roofs. Overlapping rooms look untidy (the editor marks them red). Positions from 0.2.0 (percent on the photos) are not carried over. Devices are still assigned to rooms in Home Assistant itself. Dutch texts are not reviewed by native speakers.
 
 ## Version history
 
 | Version | Changes |
 |---|---|
-| **0.2.0** | Create, rename, move and delete floors and rooms in the card and the card editor; room picture from a gallery or upload. Experimental. |
+| **0.3.0** | The card draws the floors itself in isometric view; floor plan editor; automatic layout and furniture; open windows in orange, LED strips on the wall. Room photos, gallery and picture upload removed. Experimental. |
+| **0.2.0** | Create, rename, move and delete floors and rooms in the card and the card editor; room picture from a gallery or upload (removed in 0.3.0). Experimental. |
 | **0.1.0** | First version (not released). |
 
 ## License
