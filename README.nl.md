@@ -18,13 +18,14 @@
 
 Smarter Grundriss toont je huis als levende plattegrond op het dashboard. Elke verdieping uit Home Assistant wordt een tabblad, en de kaart tekent die zelf in isometrische weergave: witte wanden, houten vloeren, meubels, deuren en ramen, aangesneden voorwanden. Lampen schijnen in hun kleur, ruimtes zonder licht worden donker, open ramen kleuren oranje, rook- en watermelders laten de ruimte rood pulseren en boven terras en balkon trekt het actuele weer. Niets te tekenen: de kaart rangschikt en richt de ruimtes automatisch in, met de plattegrond-editor rangschik je ze zelf.
 
-> **Alles experimenteel.** 0.4.0 is getest met verzonnen testgegevens in de browser en in de testomgeving van Home Assistant, nog niet in een echte installatie. Feedback helpt: ga met de muis over „Experimenteel” of tik erop, dan ✓ of ✕.
+> **Alles experimenteel.** 0.5.0 is getest met verzonnen testgegevens in de browser en in de testomgeving van Home Assistant, nog niet in een echte installatie. Feedback helpt: ga met de muis over „Experimenteel” of tik erop, dan ✓ of ✕.
 
 ## Functies
 
 - **Isometrische verdiepingen**, door de kaart zelf getekend: ruimtes op schaal naast elkaar, hoge achterwanden met ramen, lage voorwanden, deuren, vloeren van hout, tegels, beton, vlonder of tapijt en 28 meubelstukken. Geen foto's, geen afbeeldingsbestanden.
 - **Plattegrond-editor** („Bewerken” bij een verdieping, Instellingen → „Plattegrond bewerken” of de kaarteditor): ruimtes slepen (klikken vast aan buren), grootte wijzigen, vloer kiezen, deuren en ramen plaatsen en aan sensoren koppelen, meubels toevoegen, draaien en kopiëren, apparaten plaatsen, met isometrisch voorbeeld.
 - **Maten van ruimte en verdieping** (nieuw in 0.4.0): breedte, diepte en positie in meters (stappen van 5 cm) of aan de greep op elke rand slepen; de maten staan in de ruimte. Zonder selectie schaalt „Maten van de verdieping” de hele verdieping.
+- **Ruimtes vrij tekenen** (nieuw in 0.5.0): met „Vorm vrij tekenen” tik je de hoeken van een ruimte aan, ook met schuine wanden (tot 32 hoeken). „Hoeken vrij bewerken” maakt van een rechthoek een veelhoek: hoeken slepen, het punt midden op een wand voegt een hoek toe, Del verwijdert de gekozen hoek. De kaart tekent schuine wanden met ramen en deuren.
 - **Gekoppeld aan de ruimtes van Home Assistant** (nieuw in 0.4.0): in de editor de ruimte hernoemen, een andere ruimte koppelen, naar een andere verdieping verplaatsen, in Home Assistant openen of een bestaande ruimte van een andere verdieping in de plattegrond halen.
 - **Automatische indeling** zolang er geen plattegrond is opgeslagen.
 - **Verdiepingen en ruimtes aanmaken in de kaart** (Instellingen → „Verdiepingen en ruimtes”, ook in de kaarteditor).
@@ -51,12 +52,13 @@ Alles blijft in je Home Assistant, behalve de versiecontrole bij `api.github.com
 
 ## Bekende beperkingen
 
-Nog niet getest in een echte installatie. Bij een andere verdiepingsmaat schalen alle ruimtes mee; meubels houden hun maat. Hernoemen of verplaatsen van een ruimte geldt meteen in Home Assistant, niet pas bij „Opslaan”. Ruimtes zijn rechthoeken, één vaste kijkrichting. Posities uit 0.2.0 worden niet overgenomen. Nederlandse teksten zijn niet door moedertaalsprekers gecontroleerd.
+Nog niet getest in een echte installatie. Bij een andere verdiepingsmaat schalen alle ruimtes mee; meubels houden hun maat. Hernoemen of verplaatsen van een ruimte geldt meteen in Home Assistant, niet pas bij „Opslaan”. Schuine wanden alleen in de plattegrond, geen dakschuinten, één vaste kijkrichting. Bij vrij getekende ruimtes richt „Passend inrichten” in volgens de omsluitende rechthoek. Posities uit 0.2.0 worden niet overgenomen. Nederlandse teksten zijn niet door moedertaalsprekers gecontroleerd.
 
 ## Versiegeschiedenis
 
 | Versie | Wijzigingen |
 |---|---|
+| **0.5.0** | Ruimtes vrij tekenen (veelhoeken met schuine wanden, tot 32 hoeken), hoeken slepen, toevoegen en verwijderen, wandlengtes en oppervlakte in de editor; de kaart tekent schuine wanden met ramen en deuren. Opgelost: „Opslaan” na alleen slepen. Experimenteel. |
 | **0.4.0** | Maten van ruimtes achteraf wijzigen (velden en grepen aan elke rand, maten in de ruimte), maten van de hele verdieping wijzigen, ruimtes in de editor koppelen aan de ruimtes van Home Assistant (hernoemen, koppelen, verdieping wisselen, openen, bestaande ruimte ophalen). Experimenteel. |
 | **0.3.0** | De kaart tekent de verdiepingen zelf isometrisch; plattegrond-editor; automatische indeling en inrichting; open ramen oranje, ledstrips aan de wand. Ruimtefoto's, galerij en upload verwijderd. Experimenteel. |
 | **0.2.0** | Verdiepingen en ruimtes aanmaken, hernoemen, verplaatsen en verwijderen in de kaart en de kaarteditor; ruimtefoto uit galerij of uploaden. Experimenteel. |

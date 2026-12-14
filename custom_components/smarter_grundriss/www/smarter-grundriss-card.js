@@ -1,9 +1,9 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): c5cd1aab59b6c74df6e77c9e50e0d2b4b6c78f40bb2ba1f4dc7aeabfb7ce94c4
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 97d97d41f026e266d53e9acd2e8d1ad17c1eb8d646a949be988f3ad6e7f6d3b4
 /* Smarter Grundriss – Grundriss-Karte für Home Assistant von „Meine smarte Welt“.
    Geschosse als Reiter, Räume als isometrische Bilder, live mit Licht, Fenstern, Wetter und Warnungen.
    Etagen, Bereiche und Entitäten kommen aus Home Assistant; Positionen und Raumbilder speichert die Integration. */
 
-const CARD_VERSION = "0.4.0";
+const CARD_VERSION = "0.5.0";
 const DOMAIN = "smarter_grundriss";
 const PROJEKT = "smarter_grundriss";
 const BASE = "/smarter_grundriss_files";
@@ -743,12 +743,104 @@ function autoDevicePositions(r, ids) {
   const cols = Math.max(1, Math.ceil(Math.sqrt(n * r.w / Math.max(0.5, r.d)))), rows = Math.ceil(n / cols);
   ids.forEach((id, i) => {
     const c = i % cols, rw = Math.floor(i / cols);
-    out[id] = [rnd(r.x + r.w * (c + 0.5) / cols), rnd(r.y + r.d * (rw + 0.5) / rows)];
+    let p = [r.x + r.w * (c + 0.5) / cols, r.y + r.d * (rw + 0.5) / rows];
+    if (r.pts && !inRoom(r, ...p)) {
+      const m = roomCenter(r);
+      for (let k = 1; k <= 10 && !inRoom(r, ...p); k++) p = [p[0] + (m[0] - p[0]) * k / 10, p[1] + (m[1] - p[1]) * k / 10];
+    }
+    out[id] = [rnd(p[0]), rnd(p[1])];
   });
   return out;
 }
 
 const inRect = (r, x, y) => x >= r.x - 0.01 && x <= r.x + r.w + 0.01 && y >= r.y - 0.01 && y <= r.y + r.d + 0.01;
+
+/* ---------- Frei gezeichnete Räume (Vieleck). Rechtecke haben die Ecken NW, NO, SO, SW = Wände 0 n, 1 e, 2 s, 3 w. */
+const SIDE_IDX = { n: 0, e: 1, s: 2, w: 3 };
+const IDX_SIDE = ["n", "e", "s", "w"];
+const MAX_ROOM_POINTS = 32;
+function signedArea(p) {
+  let a = 0;
+  for (let i = 0; i < p.length; i++) { const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length]; a += x0 * y1 - x1 * y0; }
+  return a / 2;
+}
+function roomPts(r) {
+  if (Array.isArray(r.pts) && r.pts.length >= 3) return signedArea(r.pts) < 0 ? [...r.pts].reverse() : r.pts;
+  return [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.d], [r.x, r.y + r.d]];
+}
+/** Umschließendes Rechteck eines frei gezeichneten Raums nachführen. */
+function syncBox(r) {
+  if (!r.pts) return r;
+  const xs = r.pts.map(p => p[0]), ys = r.pts.map(p => p[1]);
+  r.x = rnd(Math.min(...xs)); r.y = rnd(Math.min(...ys));
+  r.w = rnd(Math.max(...xs) - r.x); r.d = rnd(Math.max(...ys) - r.y);
+  return r;
+}
+/** Wände eines Raums: Anfang a, Ende b, Länge, Richtung u, Außennormale n. */
+function roomEdges(r) {
+  const p = roomPts(r);
+  return p.map((a, i) => {
+    const b = p[(i + 1) % p.length], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1e-9;
+    const ux = dx / len, uy = dy / len;
+    return { i, a, b, len, ux, uy, nx: uy, ny: -ux, ax: Math.abs(ux) < 1e-6 || Math.abs(uy) < 1e-6 };
+  });
+}
+function inPoly(p, x, y) {
+  let c = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [xi, yi] = p[i], [xj, yj] = p[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+/** Abstand eines Punkts zur Strecke a–b und Lage t (0..1) darauf. */
+function distSeg(x, y, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1e-9;
+  const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2));
+  return [Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy), t];
+}
+function inRoom(r, x, y) {
+  if (!r.pts) return inRect(r, x, y);
+  const p = roomPts(r);
+  return inPoly(p, x, y) || p.some((a, i) => distSeg(x, y, a, p[(i + 1) % p.length])[0] < 0.011);
+}
+const roomArea = r => Math.abs(signedArea(roomPts(r)));
+/** Ein Punkt sicher im Raum (Schwerpunkt, bei L-Formen die Mitte des breitesten Abschnitts). */
+function roomCenter(r) {
+  if (!r.pts) return [r.x + r.w / 2, r.y + r.d / 2];
+  const p = roomPts(r);
+  let A = 0, cx = 0, cy = 0;
+  for (let i = 0; i < p.length; i++) {
+    const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length], f = x0 * y1 - x1 * y0;
+    A += f; cx += (x0 + x1) * f; cy += (y0 + y1) * f;
+  }
+  if (Math.abs(A) > 1e-6) { cx /= 3 * A; cy /= 3 * A; if (inPoly(p, cx, cy)) return [cx, cy]; }
+  let best = null;
+  for (const fy of [0.5, 0.35, 0.65, 0.2, 0.8]) {
+    const y = r.y + r.d * fy, xs = [];
+    for (let i = 0; i < p.length; i++) {
+      const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length];
+      if ((y0 > y) !== (y1 > y)) xs.push(x0 + (y - y0) * (x1 - x0) / (y1 - y0));
+    }
+    xs.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < xs.length; i += 2) if (!best || xs[i + 1] - xs[i] > best[0]) best = [xs[i + 1] - xs[i], (xs[i] + xs[i + 1]) / 2, y];
+  }
+  return best ? [best[1], best[2]] : [r.x + r.w / 2, r.y + r.d / 2];
+}
+/** Wand einer Tür oder eines Fensters (Nummer). */
+function openingEdge(o, r) {
+  const n = roomPts(r).length;
+  const i = Number.isInteger(o.edge) ? o.edge : SIDE_IDX[o.side] ?? 0;
+  return Math.max(0, Math.min(n - 1, i));
+}
+/** Lage einer Tür oder eines Fensters: Wand, Abschnitt t0..t1, Endpunkte p, q. Bei Rechtecken zählt pos auf Süd- und Westwand wie früher von links bzw. hinten. */
+function openingSeg(o, r) {
+  const e = roomEdges(r)[openingEdge(o, r)];
+  const flip = !Number.isInteger(o.edge) && (o.side === "s" || o.side === "w");
+  const w = Math.min(o.w, e.len), c = (flip ? 1 - o.pos : o.pos) * e.len;
+  const t0 = Math.max(0, c - w / 2), t1 = Math.min(e.len, c + w / 2);
+  return { e, t0, t1, p: [e.a[0] + e.ux * t0, e.a[1] + e.uy * t0], q: [e.a[0] + e.ux * t1, e.a[1] + e.uy * t1] };
+}
 
 /** Gespeicherten Grundriss mit dem aktuellen Stand der Bereiche zusammenführen. */
 function effectivePlan(floor, saved) {
@@ -776,7 +868,7 @@ function effectivePlan(floor, saved) {
   for (const pr of plan.rooms) {
     const room = byId.get(pr.area);
     const ids = room.entities.filter(e => MARKER_KINDS.includes(e.kind)).map(e => e.id);
-    const free = ids.filter(id => !(plan.devices[id] && inRect(pr, ...plan.devices[id])));
+    const free = ids.filter(id => !(plan.devices[id] && inRoom(pr, ...plan.devices[id])));
     const auto = autoDevicePositions(pr, free);
     for (const id of ids) devices[id] = auto[id] || plan.devices[id];
   }
@@ -818,7 +910,27 @@ function itemBoxes(it) {
   return boxes;
 }
 
+/** Senkrechtes Prisma über einer beliebigen Grundfläche q (Wandstück schräg, Bodenplatte frei gezeichnet). */
+function prismSvg(b, cls) {
+  const q = signedArea(b.q) < 0 ? [...b.q].reverse() : b.q;
+  const o = b.o ? ` fill-opacity="${b.o}"` : "";
+  const k = cls ? ` class="${cls}"` : "";
+  const s = b.o ? "" : ` stroke-width="0.6" stroke-linejoin="round"`;
+  const face = (p, c) => `<polygon points="${pts(p)}" fill="${c}"${b.o ? "" : ` stroke="${c}"`}${s}${o}/>`;
+  const sides = [];
+  q.forEach((a, i) => {
+    const c = q[(i + 1) % q.length], dx = c[0] - a[0], dy = c[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    const nx = dy / len, ny = -dx / len;
+    if (nx + ny <= 0.001) return;
+    sides.push({ d: a[0] + c[0] + a[1] + c[1], p: [[a[0], a[1], b.z0], [c[0], c[1], b.z0], [c[0], c[1], b.z1], [a[0], a[1], b.z1]],
+      f: -0.13 * Math.max(0, ny) ** 2 - 0.26 * Math.max(0, nx) ** 2 });
+  });
+  sides.sort((u, v) => u.d - v.d);
+  return `<g${k}>` + sides.map(sd => face(sd.p, shade(b.c, sd.f))).join("") + face(q.map(([x, y]) => [x, y, b.z1]), b.top || b.c) + "</g>";
+}
+
 function boxSvg(b, cls) {
+  if (b.q) return prismSvg(b, cls);
   const { x0, y0, x1, y1, z0, z1 } = b;
   const o = b.o ? ` fill-opacity="${b.o}"` : "";
   const k = cls ? ` class="${cls}"` : "";
@@ -904,59 +1016,86 @@ function isoSvg(plan, opts = {}) {
   for (const o of plan.openings || []) {
     const r = rooms.find(x => x.area === o.area);
     if (!r) continue;
-    const e = edgeOf(r, o.side), len = e.b - e.a, c = e.a + o.pos * len, w = Math.min(o.w, len);
-    opens.push({ ...o, ori: e.ori, c: e.c, a: Math.max(e.a, c - w / 2), b: Math.min(e.b, c + w / 2) });
+    const sg = openingSeg(o, r);
+    opens.push({ ...o, p: sg.p, q: sg.q });
   }
-  const wall = (ori, c, a, b, z0, z1, cls, col = "#f1eee8", extra = {}) => {
-    const t = WALL_T / 2;
-    const box = ori === "h" ? { x0: a, x1: b, y0: c - t, y1: c + t } : { x0: c - t, x1: c + t, y0: a, y1: b };
-    prisms.push({ ...box, z0, z1, c: col, cls, ...extra });
+  const T = WALL_T / 2;
+  const onLine = (e, pt) => Math.abs((pt[0] - e.a[0]) * e.uy - (pt[1] - e.a[1]) * e.ux) < 0.02;
+  const proj = (e, pt) => (pt[0] - e.a[0]) * e.ux + (pt[1] - e.a[1]) * e.uy;
+  // Wandstück auf Kante e von a bis b (Meter ab Kantenanfang). Gerade Kanten als Quader, schräge in kurzen Stücken.
+  const wall = (e, a, b, z0, z1, cls, col = "#f1eee8", extra = {}) => {
+    if (b - a < 0.005) return;
+    const at = t => [e.a[0] + e.ux * t, e.a[1] + e.uy * t];
+    if (e.ax) {
+      const [x0, y0] = at(a), [x1, y1] = at(b);
+      const box = Math.abs(e.uy) < 1e-6 ? { x0: Math.min(x0, x1), x1: Math.max(x0, x1), y0: y0 - T, y1: y0 + T } : { x0: x0 - T, x1: x0 + T, y0: Math.min(y0, y1), y1: Math.max(y0, y1) };
+      prisms.push({ ...box, z0, z1, c: col, cls, ...extra });
+      return;
+    }
+    const n = Math.max(1, Math.ceil((b - a) / 0.3));
+    for (let k = 0; k < n; k++) {
+      const [px, py] = at(a + (b - a) * k / n), [qx, qy] = at(a + (b - a) * (k + 1) / n);
+      const q = [[px + e.nx * T, py + e.ny * T], [qx + e.nx * T, qy + e.ny * T], [qx - e.nx * T, qy - e.ny * T], [px - e.nx * T, py - e.ny * T]];
+      const xs = q.map(v => v[0]), ys = q.map(v => v[1]);
+      prisms.push({ q, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), z0, z1, c: col, cls, ...extra });
+    }
   };
+  const edgesOf = new Map(rooms.map(r => [r, roomEdges(r)]));
+  // Hohe Außenwand, wenn die Wand vom Betrachter weg zeigt (hinten); gemeinsame Wände zeichnet der Raum, für den sie hinten liegt.
+  const tallSide = e => e.nx + e.ny < 0.05;
+  const owns = e => e.nx + e.ny < -1e-6 || (Math.abs(e.nx + e.ny) <= 1e-6 && e.nx < 0);
   for (const r of rooms) {
     const cls = `ri r-${r.area}`;
-    for (const side of ["n", "w", "s", "e"]) {
-      const shared = sharedParts(r, side, rooms);
-      const e = edgeOf(r, side);
-      const back = side === "n" || side === "w";
-      const pieces = [];
-      for (const [a, b] of subtract(e.a, e.b, shared)) pieces.push({ a, b, outer: true });
-      if (back) for (const p of shared) if (!(r.aussen && p.other.aussen)) pieces.push({ a: p.a, b: p.b, outer: false });
+    for (const e of edgesOf.get(r)) {
+      const shared = [];
+      for (const o of rooms) {
+        if (o === r) continue;
+        for (const f of edgesOf.get(o)) {
+          if (f.ux * e.ux + f.uy * e.uy > -0.999 || !onLine(e, f.a) || !onLine(e, f.b)) continue;
+          const ta = proj(e, f.a), tb = proj(e, f.b), a = Math.max(0, Math.min(ta, tb)), b = Math.min(e.len, Math.max(ta, tb));
+          if (b - a > 0.02) shared.push({ a, b, other: o });
+        }
+      }
+      shared.sort((p, q) => p.a - q.a);
+      const pieces = subtract(0, e.len, shared).map(([a, b]) => ({ a, b, outer: true }));
+      if (owns(e)) for (const p of shared) if (!(r.aussen && p.other.aussen)) pieces.push({ a: p.a, b: p.b, outer: false });
       for (const pc of pieces) {
         let kind = "low";
-        if (pc.outer) kind = r.aussen ? "rail" : back ? "tall" : "low";
+        if (pc.outer) kind = r.aussen ? "rail" : tallSide(e) ? "tall" : "low";
         const H = kind === "tall" ? WALL_H : kind === "rail" ? RAIL_H : WALL_LOW;
-        const ext = WALL_T / 2;
-        const a = pc.a - (Math.abs(pc.a - e.a) < 0.01 ? ext : 0), b = pc.b + (Math.abs(pc.b - e.b) < 0.01 ? ext : 0);
-        const cuts = opens.filter(o => o.ori === e.ori && Math.abs(o.c - e.c) < 0.02 && o.b > a && o.a < b).sort((p, q) => p.a - q.a);
+        const a = pc.a - (pc.a < 0.01 ? T : 0), b = pc.b + (pc.b > e.len - 0.01 ? T : 0);
+        const cuts = opens.filter(o => onLine(e, o.p) && onLine(e, o.q))
+          .map(o => { const ta = proj(e, o.p), tb = proj(e, o.q); return { ...o, a: Math.min(ta, tb), b: Math.max(ta, tb) }; })
+          .filter(o => o.b > a && o.a < b).sort((p, q) => p.a - q.a);
         for (const [s0, s1] of subtract(a, b, cuts)) {
-          if (kind === "rail") wall(e.ori, e.c, s0, s1, 0, H, cls, FC.glas, { o: 0.28, rail: true });
-          else wall(e.ori, e.c, s0, s1, 0, H, cls);
+          if (kind === "rail") wall(e, s0, s1, 0, H, cls, FC.glas, { o: 0.28, rail: true });
+          else wall(e, s0, s1, 0, H, cls);
         }
         if (kind === "rail") continue;
         for (const o of cuts) {
           const s0 = Math.max(a, o.a), s1 = Math.min(b, o.b);
           if (o.t === "window") {
             if (kind === "tall") {
-              wall(e.ori, e.c, s0, s1, 0, 0.9, cls);
-              wall(e.ori, e.c, s0, s1, 2.2, H, cls);
-              wall(e.ori, e.c, s0, s1, 0.9, 2.2, `${cls} gl`, FC.glas, { o: 0.45, ent: o.entity });
+              wall(e, s0, s1, 0, 0.9, cls);
+              wall(e, s0, s1, 2.2, H, cls);
+              wall(e, s0, s1, 0.9, 2.2, `${cls} gl`, FC.glas, { o: 0.45, ent: o.entity });
             } else {
-              wall(e.ori, e.c, s0, s1, 0, H, cls);
-              wall(e.ori, e.c, s0, s1, H, H + 0.05, `${cls} gl`, FC.glas, { o: 0.8, ent: o.entity });
+              wall(e, s0, s1, 0, H, cls);
+              wall(e, s0, s1, H, H + 0.05, `${cls} gl`, FC.glas, { o: 0.8, ent: o.entity });
             }
-          } else if (kind === "tall") wall(e.ori, e.c, s0, s1, 2.1, H, cls);
-          else if (o.entity) wall(e.ori, e.c, s0, s1, 0, 0.02, `${cls} gl`, "#8e8a84", { ent: o.entity });
+          } else if (kind === "tall") wall(e, s0, s1, 2.1, H, cls);
+          else if (o.entity) wall(e, s0, s1, 0, 0.02, `${cls} gl`, "#8e8a84", { ent: o.entity });
         }
       }
     }
     // Bodenplatte mit Belag
     const look = FLOOR_LOOK[r.boden] || FLOOR_LOOK.holz;
-    slabs.push({ x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y + r.d, z0: -SLAB, z1: 0, c: "#d9d4cb", top: look.c, cls, room: r, look });
+    slabs.push({ x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y + r.d, z0: -SLAB, z1: 0, c: "#d9d4cb", top: look.c, cls, room: r, look, ...(r.pts ? { q: roomPts(r) } : {}) });
   }
   // Möbel: Zugehörigkeit nach Mittelpunkt
   for (const it of plan.items || []) {
     const cx = it.x + it.w / 2, cy = it.y + it.d / 2;
-    const r = rooms.find(x => inRect(x, cx, cy));
+    const r = rooms.find(x => inRoom(x, cx, cy));
     if (opts.only && !r) continue;
     for (const b of itemBoxes(it)) prisms.push({ ...b, cls: r ? `ri r-${r.area}` : "" });
   }
@@ -971,7 +1110,7 @@ function isoSvg(plan, opts = {}) {
 
   const out = [];
   out.push(`<defs><filter id="${uid}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>`);
-  for (const r of rooms) out.push(`<clipPath id="${uid}c${r.area}"><polygon points="${pts([[r.x, r.y, 0], [r.x + r.w, r.y, 0], [r.x + r.w, r.y + r.d, 0], [r.x, r.y + r.d, 0]])}"/></clipPath>`);
+  for (const r of rooms) out.push(`<clipPath id="${uid}c${r.area}"><polygon points="${pts(roomPts(r).map(([x, y]) => [x, y, 0]))}"/></clipPath>`);
   const lights = opts.lights || [];
   lights.forEach((l, i) => out.push(`<radialGradient id="${uid}g${i}"><stop offset="0" class="gs" stop-opacity=".95"/><stop offset=".45" class="gs" stop-opacity=".38"/><stop offset="1" class="gs" stop-opacity="0"/></radialGradient>`));
   out.push(`</defs>`);
@@ -990,7 +1129,7 @@ function isoSvg(plan, opts = {}) {
         let k = 0;
         for (let y = r.y; y < r.y + r.d - 0.01; y += look.step, k++) for (let x = r.x + 0.4 + (k % 3) * 0.45; x < r.x + r.w - 0.05; x += 1.35) ln.push([[x, y, 0], [x, Math.min(y + look.step, r.y + r.d), 0]]);
       }
-      out.push(`<path class="${s.cls}" d="${ln.map(([p, q]) => { const [a, b] = P(...p), [c, d] = P(...q); return `M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}`; }).join("")}" stroke="${look.line}" stroke-width=".6" stroke-opacity=".55" fill="none"/>`);
+      out.push(`<path class="${s.cls}" d="${ln.map(([p, q]) => { const [a, b] = P(...p), [c, d] = P(...q); return `M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}`; }).join("")}" stroke="${look.line}" stroke-width=".6" stroke-opacity=".55" fill="none"${r.pts ? ` clip-path="url(#${uid}c${r.area})"` : ""}/>`);
     }
   }
   // Lichtschein auf dem Boden
@@ -999,6 +1138,17 @@ function isoSvg(plan, opts = {}) {
     if (!r) return;
     if (l.led && !r.aussen) {
       const z = 0.04, m = 0.12;
+      if (r.pts) {
+        // LED-Streifen an den hinteren Wänden, leicht nach innen versetzt
+        const [cx, cy] = roomCenter(r), rp = roomPts(r);
+        const inner = rp.map(([x, y]) => { const dx = cx - x, dy = cy - y, L = Math.hypot(dx, dy) || 1; return [x + dx / L * m, y + dy / L * m]; });
+        const d = roomEdges(r).filter(e => e.nx + e.ny < 0.05).map(e => {
+          const [a, b] = P(...inner[e.i], z), [c, dd] = P(...inner[(e.i + 1) % inner.length], z);
+          return `M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${dd.toFixed(1)}`;
+        }).join("");
+        if (d) out.push(`<path class="gl-l" data-l="${i}" d="${d}" fill="none" stroke-width="7" stroke-linecap="round" filter="url(#${uid}b)" opacity="0" clip-path="url(#${uid}c${r.area})"/>`);
+        return;
+      }
       const line = pts([[r.x + m, r.y + r.d - m, z], [r.x + m, r.y + m, z], [r.x + r.w - m, r.y + m, z]]);
       out.push(`<polyline class="gl-l" data-l="${i}" points="${line}" fill="none" stroke-width="7" stroke-linecap="round" filter="url(#${uid}b)" opacity="0" clip-path="url(#${uid}c${r.area})"/>`);
       return;
@@ -1008,14 +1158,14 @@ function isoSvg(plan, opts = {}) {
     out.push(`<ellipse class="gl-l" data-l="${i}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(Math.SQRT2 * ISO_C * R * ISO_S).toFixed(1)}" ry="${(Math.SQRT2 * 0.5 * R * ISO_S).toFixed(1)}" fill="url(#${uid}g${i})" opacity="0" clip-path="url(#${uid}c${r.area})" style="mix-blend-mode:screen"/>`);
   });
   // Warnung je Raum
-  for (const r of rooms) out.push(`<polygon class="al" fill="transparent" data-room="${r.area}" points="${pts([[r.x, r.y, 0], [r.x + r.w, r.y, 0], [r.x + r.w, r.y + r.d, 0], [r.x, r.y + r.d, 0]])}"/>`);
+  for (const r of rooms) out.push(`<polygon class="al" fill="transparent" data-room="${r.area}" points="${pts(roomPts(r).map(([x, y]) => [x, y, 0]))}"/>`);
   // Wände, Fenster, Möbel
   for (const b of depthSort(prisms)) {
     let cls = b.cls || "";
     out.push(b.ent ? boxSvg(b, cls).replace("<g ", `<g data-e="${b.ent}" `) : boxSvg(b, cls));
   }
   // Klickflächen
-  if (opts.hit) for (const r of rooms) out.push(`<polygon class="hit" fill="transparent" data-room="${r.area}" points="${pts([[r.x, r.y, 0], [r.x + r.w, r.y, 0], [r.x + r.w, r.y + r.d, 0], [r.x, r.y + r.d, 0]])}"/>`);
+  if (opts.hit) for (const r of rooms) out.push(`<polygon class="hit" fill="transparent" data-room="${r.area}" points="${pts(roomPts(r).map(([x, y]) => [x, y, 0]))}"/>`);
   return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(n => n.toFixed(1)).join(" ")}" preserveAspectRatio="xMidYMid meet">${out.join("")}</svg>`, vb };
 }
 
@@ -1031,8 +1181,8 @@ function roomSubPlan(plan, area) {
   if (!r) return null;
   return {
     rooms: [r], openings: plan.openings.filter(o => o.area === area),
-    items: plan.items.filter(it => inRect(r, it.x + it.w / 2, it.y + it.d / 2)),
-    devices: Object.fromEntries(Object.entries(plan.devices).filter(([, p]) => inRect(r, ...p))),
+    items: plan.items.filter(it => inRoom(r, it.x + it.w / 2, it.y + it.d / 2)),
+    devices: Object.fromEntries(Object.entries(plan.devices).filter(([, p]) => inRoom(r, ...p))),
   };
 }
 
@@ -1481,6 +1631,8 @@ class GrundrissVerwaltung {
 
 const PLAN_TEXTE = {
   de: {
+    pe_draw: "Form frei zeichnen", pe_draw_title: "Raum frei zeichnen", pe_draw_hint: "Tippe die Ecken des Raums nacheinander in den Plan. Zum Schließen tippst du auf den ersten Punkt, tippst den letzten Punkt doppelt oder nimmst „Fertig“. Wände rasten waagerecht und senkrecht ein und an Ecken anderer Räume. Schräge Wände entstehen, wenn du schräg weiterklickst.", pe_draw_done: "Fertig", pe_draw_undo: "Letzten Punkt entfernen", pe_draw_cancel: "Abbrechen", pe_draw_min: "Ein Raum braucht mindestens drei Ecken.", pe_draw_points: "Ecken: {n}",
+    pe_edit_corners: "Ecken frei bearbeiten", pe_to_rect: "Zurück zum Rechteck", pe_area_size: "Fläche", pe_corner: "Ecke {n}", pe_corner_delete: "Ecke löschen", pe_poly_hint: "Ecken ziehen verschiebt sie. Die Punkte in der Mitte der Wände fügen eine Ecke hinzu. Eine gewählte Ecke löschst du mit Entf.", pe_wall: "Wand", pe_dirs: "N,NO,O,SO,S,SW,W,NW",
     pe_plans: "Gespeicherte Grundrisse", pe_link: "Bereich in Home Assistant", pe_link_hint: "Jeder Raum im Grundriss ist ein Bereich in Home Assistant. Name und Etage änderst du hier direkt dort.", pe_area_name: "Name des Bereichs", pe_area: "Verknüpfter Bereich (tauscht die Fläche)", pe_area_floor: "Etage des Bereichs", pe_pos_x: "Abstand links (m)", pe_pos_y: "Abstand hinten (m)", pe_size_hint: "Maße in Metern eintippen und mit Enter bestätigen, oder im Plan an den orangefarbenen Griffen ziehen.", pe_floor_size: "Maße der Etage", pe_floor_size_hint: "Außenmaße aller Räume zusammen. Neue Werte vergrößern oder verkleinern alle Räume anteilig, Möbel und Geräte wandern mit.", pe_help: "Bedienung", pe_fetch_area: "Vorhandenen Bereich hierher holen …", pe_fetch_hint: "Bereich aus Home Assistant auf diese Etage holen", pe_overlap: "Rot markierte Räume überschneiden sich. Schiebe sie auseinander, damit die Wände sauber gezeichnet werden.", pe_title: "Grundriss bearbeiten", pe_open: "Grundriss-Editor öffnen", pe_edit: "Bearbeiten",
     pe_hint: "Ordne die Räume jeder Etage an, setze Türen, Fenster und Möbel und lege fest, wo die Geräte im Raum stehen. Die Karte zeichnet daraus die isometrische Ansicht.",
     pe_local: "Die Integration ist nicht eingerichtet. Der Grundriss wird nur in diesem Browser gespeichert.",
@@ -1488,7 +1640,7 @@ const PLAN_TEXTE = {
     pe_floor: "Etage", pe_rooms: "Räume", pe_furniture: "Möbel", pe_openings: "Türen und Fenster", pe_preview: "Vorschau",
     pe_auto: "Automatisch anordnen", pe_discard: "Verwerfen", pe_save: "Speichern", pe_close: "Schließen",
     pe_unsaved: "Ungespeicherte Änderungen. Nochmal tippen zum Verwerfen.", pe_save_first: "Erst speichern oder verwerfen.",
-    pe_saved: "Grundriss gespeichert", pe_none: "Tippe einen Raum, ein Möbelstück, eine Tür, ein Fenster oder ein Gerät an. Ziehen verschiebt, die Ecke unten rechts eines Raums ändert die Größe. Tasten: Entf löscht, R dreht, Pfeile verschieben.",
+    pe_saved: "Grundriss gespeichert", pe_none: "Tippe einen Raum, ein Möbelstück, eine Tür, ein Fenster oder ein Gerät an. Ziehen verschiebt, die Ecke unten rechts eines Raums ändert die Größe. Schräge Wände: Raum wählen, dann „Form frei zeichnen“ oder „Ecken frei bearbeiten“. Tasten: Entf löscht, R dreht, Pfeile verschieben.",
     pe_room: "Raum", pe_floor_type: "Boden", pe_outdoor: "Außenbereich (Geländer, Wetter)", pe_width: "Breite (m)", pe_depth: "Tiefe (m)",
     pe_add_door: "Tür", pe_add_window: "Fenster", pe_side: "Wand", pe_side_n: "hinten rechts (Nord)", pe_side_e: "vorne rechts (Ost)", pe_side_s: "vorne links (Süd)", pe_side_w: "hinten links (West)",
     pe_furnish: "Passend einrichten", pe_clear: "Möbel entfernen", pe_devices: "Geräte in diesem Raum", pe_no_devices: "Diesem Bereich sind keine Geräte zugeordnet.",
@@ -1500,6 +1652,8 @@ const PLAN_TEXTE = {
     fl_holz: "Holz", fl_fliese: "Fliesen", fl_beton: "Beton", fl_terrasse: "Terrassendielen", fl_teppich: "Teppich",
   },
   en: {
+    pe_draw: "Draw shape freely", pe_draw_title: "Draw room freely", pe_draw_hint: "Tap the corners of the room one after another in the plan. To close it, tap the first point, tap the last point twice or use “Done”. Walls snap horizontally and vertically and to corners of other rooms. Tap at an angle for sloped walls.", pe_draw_done: "Done", pe_draw_undo: "Remove last point", pe_draw_cancel: "Cancel", pe_draw_min: "A room needs at least three corners.", pe_draw_points: "Corners: {n}",
+    pe_edit_corners: "Edit corners freely", pe_to_rect: "Back to rectangle", pe_area_size: "Area", pe_corner: "Corner {n}", pe_corner_delete: "Delete corner", pe_poly_hint: "Drag corners to move them. The dots in the middle of the walls add a corner. Delete a selected corner with Del.", pe_wall: "Wall", pe_dirs: "N,NE,E,SE,S,SW,W,NW",
     pe_plans: "Saved floor plans", pe_link: "Area in Home Assistant", pe_link_hint: "Every room in the floor plan is an area in Home Assistant. Name and floor changed here are changed there directly.", pe_area_name: "Area name", pe_area: "Linked area (swaps the space)", pe_area_floor: "Floor of the area", pe_pos_x: "Distance left (m)", pe_pos_y: "Distance back (m)", pe_size_hint: "Type the size in metres and press Enter, or drag the orange handles in the plan.", pe_floor_size: "Floor size", pe_floor_size_hint: "Outer size of all rooms together. New values enlarge or shrink all rooms proportionally, furniture and devices move along.", pe_help: "How to use", pe_fetch_area: "Bring an existing area here …", pe_fetch_hint: "Move an area from Home Assistant to this floor", pe_overlap: "Rooms marked red overlap. Move them apart so the walls are drawn cleanly.", pe_title: "Edit floor plan", pe_open: "Open floor plan editor", pe_edit: "Edit",
     pe_hint: "Arrange the rooms of each floor, place doors, windows and furniture and set where the devices sit in the room. The card draws the isometric view from it.",
     pe_local: "The integration is not set up. The floor plan is only saved in this browser.",
@@ -1507,7 +1661,7 @@ const PLAN_TEXTE = {
     pe_floor: "Floor", pe_rooms: "Rooms", pe_furniture: "Furniture", pe_openings: "Doors and windows", pe_preview: "Preview",
     pe_auto: "Arrange automatically", pe_discard: "Discard", pe_save: "Save", pe_close: "Close",
     pe_unsaved: "Unsaved changes. Tap again to discard.", pe_save_first: "Save or discard first.",
-    pe_saved: "Floor plan saved", pe_none: "Tap a room, a piece of furniture, a door, a window or a device. Dragging moves it, the bottom right corner of a room changes its size. Keys: Del deletes, R rotates, arrows move.",
+    pe_saved: "Floor plan saved", pe_none: "Tap a room, a piece of furniture, a door, a window or a device. Dragging moves it, the bottom right corner of a room changes its size. Sloped walls: select a room, then “Draw shape freely” or “Edit corners freely”. Keys: Del deletes, R rotates, arrows move.",
     pe_room: "Room", pe_floor_type: "Floor", pe_outdoor: "Outdoor area (railing, weather)", pe_width: "Width (m)", pe_depth: "Depth (m)",
     pe_add_door: "Door", pe_add_window: "Window", pe_side: "Wall", pe_side_n: "back right (north)", pe_side_e: "front right (east)", pe_side_s: "front left (south)", pe_side_w: "back left (west)",
     pe_furnish: "Furnish to match", pe_clear: "Remove furniture", pe_devices: "Devices in this room", pe_no_devices: "No devices are assigned to this area.",
@@ -1519,6 +1673,8 @@ const PLAN_TEXTE = {
     fl_holz: "Wood", fl_fliese: "Tiles", fl_beton: "Concrete", fl_terrasse: "Decking", fl_teppich: "Carpet",
   },
   nl: {
+    pe_draw: "Vorm vrij tekenen", pe_draw_title: "Ruimte vrij tekenen", pe_draw_hint: "Tik de hoeken van de ruimte na elkaar in de plattegrond. Sluiten: tik op het eerste punt, tik het laatste punt twee keer of kies „Klaar”. Wanden klikken horizontaal en verticaal vast en aan hoeken van andere ruimtes. Tik schuin verder voor schuine wanden.", pe_draw_done: "Klaar", pe_draw_undo: "Laatste punt verwijderen", pe_draw_cancel: "Annuleren", pe_draw_min: "Een ruimte heeft minstens drie hoeken nodig.", pe_draw_points: "Hoeken: {n}",
+    pe_edit_corners: "Hoeken vrij bewerken", pe_to_rect: "Terug naar rechthoek", pe_area_size: "Oppervlakte", pe_corner: "Hoek {n}", pe_corner_delete: "Hoek verwijderen", pe_poly_hint: "Sleep hoeken om ze te verplaatsen. De punten midden op de wanden voegen een hoek toe. Een gekozen hoek verwijder je met Del.", pe_wall: "Wand", pe_dirs: "N,NO,O,ZO,Z,ZW,W,NW",
     pe_plans: "Opgeslagen plattegronden", pe_link: "Ruimte in Home Assistant", pe_link_hint: "Elke ruimte in de plattegrond is een ruimte in Home Assistant. Naam en verdieping wijzig je hier direct daar.", pe_area_name: "Naam van de ruimte", pe_area: "Gekoppelde ruimte (wisselt het vlak)", pe_area_floor: "Verdieping van de ruimte", pe_pos_x: "Afstand links (m)", pe_pos_y: "Afstand achter (m)", pe_size_hint: "Typ de maten in meters en druk op Enter, of sleep aan de oranje grepen in de plattegrond.", pe_floor_size: "Maten van de verdieping", pe_floor_size_hint: "Buitenmaten van alle ruimtes samen. Nieuwe waarden vergroten of verkleinen alle ruimtes naar verhouding, meubels en apparaten schuiven mee.", pe_help: "Bediening", pe_fetch_area: "Bestaande ruimte hierheen halen …", pe_fetch_hint: "Ruimte uit Home Assistant naar deze verdieping halen", pe_overlap: "Rood gemarkeerde ruimtes overlappen. Schuif ze uit elkaar zodat de wanden netjes worden getekend.", pe_title: "Plattegrond bewerken", pe_open: "Plattegrond-editor openen", pe_edit: "Bewerken",
     pe_hint: "Rangschik de ruimtes van elke verdieping, plaats deuren, ramen en meubels en bepaal waar de apparaten in de ruimte staan. De kaart tekent daaruit de isometrische weergave.",
     pe_local: "De integratie is niet ingesteld. De plattegrond wordt alleen in deze browser opgeslagen.",
@@ -1526,7 +1682,7 @@ const PLAN_TEXTE = {
     pe_floor: "Verdieping", pe_rooms: "Ruimtes", pe_furniture: "Meubels", pe_openings: "Deuren en ramen", pe_preview: "Voorbeeld",
     pe_auto: "Automatisch rangschikken", pe_discard: "Verwerpen", pe_save: "Opslaan", pe_close: "Sluiten",
     pe_unsaved: "Niet-opgeslagen wijzigingen. Tik nogmaals om te verwerpen.", pe_save_first: "Eerst opslaan of verwerpen.",
-    pe_saved: "Plattegrond opgeslagen", pe_none: "Tik op een ruimte, een meubelstuk, een deur, een raam of een apparaat. Slepen verplaatst, de hoek rechtsonder van een ruimte wijzigt de grootte. Toetsen: Del verwijdert, R draait, pijlen verplaatsen.",
+    pe_saved: "Plattegrond opgeslagen", pe_none: "Tik op een ruimte, een meubelstuk, een deur, een raam of een apparaat. Slepen verplaatst, de hoek rechtsonder van een ruimte wijzigt de grootte. Schuine wanden: kies een ruimte, dan „Vorm vrij tekenen” of „Hoeken vrij bewerken”. Toetsen: Del verwijdert, R draait, pijlen verplaatsen.",
     pe_room: "Ruimte", pe_floor_type: "Vloer", pe_outdoor: "Buitenruimte (reling, weer)", pe_width: "Breedte (m)", pe_depth: "Diepte (m)",
     pe_add_door: "Deur", pe_add_window: "Raam", pe_side: "Wand", pe_side_n: "achter rechts (noord)", pe_side_e: "voor rechts (oost)", pe_side_s: "voor links (zuid)", pe_side_w: "achter links (west)",
     pe_furnish: "Passend inrichten", pe_clear: "Meubels verwijderen", pe_devices: "Apparaten in deze ruimte", pe_no_devices: "Aan deze ruimte zijn geen apparaten toegewezen.",
@@ -1599,18 +1755,26 @@ label.haken{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
 .vorschau svg{display:block;width:100%;height:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 16px;border-radius:8px;z-index:20;max-width:90vw}
 .toast.err{background:var(--error-color,#db4437)}
-.r rect.boden{stroke:#5f554a;stroke-width:.06;cursor:move}
-.r.aus rect.boden{stroke-dasharray:.2 .12}
+.r .boden{stroke:#5f554a;stroke-width:.06;cursor:move;stroke-linejoin:round}
+.r.aus .boden{stroke-dasharray:.2 .12}
 .r.versteckt{opacity:.45}
-.r.ueber rect.boden{stroke:#db4437;stroke-width:.1;fill-opacity:.75}
+.r.ueber .boden{stroke:#db4437;stroke-width:.1;fill-opacity:.75}
 .warn{color:var(--error-color,#db4437);font-size:13px;line-height:1.4;margin-bottom:8px}
 .r text{font-size:.36px;fill:#3a332c;pointer-events:none;font-weight:600}
-.sel rect.boden,.sel>rect,.sel>line,.sel>circle{stroke:#ed8c2a!important;stroke-width:.1!important}
+.sel .boden,.sel>rect,.sel>line,.sel>circle{stroke:#ed8c2a!important;stroke-width:.1!important}
 .griff{fill:#ed8c2a;cursor:nwse-resize}
 .kante{fill:#ed8c2a;fill-opacity:.85}
 .kante.e,.kante.w{cursor:ew-resize}
 .kante.n,.kante.s{cursor:ns-resize}
 .r text.mass{font-size:.26px;font-weight:400;fill:#5f554a}
+.r text.kl{font-size:.22px;font-weight:600;fill:#8a4d10}
+.ecke{fill:#fff;stroke:#ed8c2a;stroke-width:.06;cursor:move}
+.ecke.an{fill:#ed8c2a}
+.neu{fill:#ed8c2a;fill-opacity:.5;cursor:copy}
+.zeichnen polyline{fill:rgba(237,140,42,.15);stroke:#ed8c2a;stroke-width:.06;stroke-dasharray:.15 .1;pointer-events:none}
+.zeichnen circle{fill:#ed8c2a;pointer-events:none}
+.zeichnen circle.start{fill:#fff;stroke:#ed8c2a;stroke-width:.07}
+.flaeche.zeichnet svg{cursor:crosshair}
 .etagenmass rect{fill:none;stroke:#3b6642;stroke-width:.04;stroke-dasharray:.25 .15;pointer-events:none}
 .etagenmass text{font-size:.3px;fill:#3b6642;font-weight:600;pointer-events:none}
 .it rect{fill:rgba(80,86,96,.22);stroke:#505660;stroke-width:.03;cursor:move}
@@ -1624,6 +1788,22 @@ label.haken{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
 .raster line{stroke:#dfe2dd;stroke-width:.02}
 .raster line.m{stroke:#cfd3cd;stroke-width:.03}
 `;
+
+/** Überschneiden sich zwei Räume (Vielecke) wirklich? Gemeinsame Wände zählen nicht. */
+function polyOverlap(A, B) {
+  const pa = roomPts(A), pb = roomPts(B);
+  const deep = (p, q) => p.some(([x, y]) => inPoly(q, x, y) && q.every((a, i) => distSeg(x, y, a, q[(i + 1) % q.length])[0] > 0.05));
+  if (deep(pa, pb) || deep(pb, pa)) return true;
+  const ca = roomCenter(A), cb = roomCenter(B);
+  if (inPoly(pb, ...ca) || inPoly(pa, ...cb)) return true;
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  for (let i = 0; i < pa.length; i++) for (let j = 0; j < pb.length; j++) {
+    const a = pa[i], b = pa[(i + 1) % pa.length], c = pb[j], d = pb[(j + 1) % pb.length];
+    const d1 = cr(c, d, a), d2 = cr(c, d, b), d3 = cr(a, b, c), d4 = cr(a, b, d);
+    if (((d1 > 0.01 && d2 < -0.01) || (d1 < -0.01 && d2 > 0.01)) && ((d3 > 0.01 && d4 < -0.01) || (d3 < -0.01 && d4 > 0.01))) return true;
+  }
+  return false;
+}
 
 class GrundrissEditor {
   /** host: { hass(), lang(), layout(), model(), integration(), savePlan(floorId, plan), saveRoom(areaId, room), marke(key), toast? } */
@@ -1676,6 +1856,8 @@ class GrundrissEditor {
     this.sel = null;
     this.dirty = false;
     this.plan = f ? JSON.parse(JSON.stringify(effectivePlan({ rooms: f.rooms }, this.host.layout()?.plans?.[f.id]))) : null;
+    this.drawMode = null;
+    for (const r of this.plan?.rooms || []) if (r.pts) { r.pts = roomPts(r).map(p => [...p]); syncBox(r); }
   }
 
   /** Vom Host aufgerufen, wenn sich Register oder Zustände ändern. */
@@ -1709,7 +1891,7 @@ class GrundrissEditor {
     for (const pr of this.plan.rooms) {
       const room = f.rooms.find(r => r.id === pr.area);
       const ids = (room?.entities || []).filter(e => MARKER_KINDS.includes(e.kind)).map(e => e.id);
-      const free = ids.filter(id => !(this.plan.devices[id] && inRect(pr, ...this.plan.devices[id])));
+      const free = ids.filter(id => !(this.plan.devices[id] && inRoom(pr, ...this.plan.devices[id])));
       Object.assign(this.plan.devices, autoDevicePositions(pr, free));
     }
   }
@@ -1717,7 +1899,7 @@ class GrundrissEditor {
   changed(full = true) {
     this.dirty = true;
     this.sure = null;
-    if (full) this.render(); else { this.drawPlan(); this.renderProps(); }
+    if (full) this.render(); else { this.drawPlan(); this.renderProps(); if (this.btnSave) this.btnSave.disabled = this.btnDiscard.disabled = false; }
     clearTimeout(this._pv);
     this._pv = setTimeout(() => this.drawPreview(), 250);
   }
@@ -1751,8 +1933,8 @@ class GrundrissEditor {
     });
     const head = h("header", {}, icon("mdi:floor-plan"), h("b", {}, this.t("pe_title")), floors.length ? sel : null, this.host.marke("grundriss_editor"), h("span", { class: "grow" }),
       h("button", { class: "btn", disabled: !f || !f.rooms.length, onclick: () => { this.plan = autoPlan(f.rooms); this.fillDevices(); this.sel = null; this.changed(); } }, icon("mdi:auto-fix"), this.t("pe_auto")),
-      h("button", { class: "btn", disabled: !this.dirty, onclick: () => { this.load(); this.render(); } }, icon("mdi:undo"), this.t("pe_discard")),
-      h("button", { class: "btn primary", disabled: !this.dirty, onclick: () => this.save() }, icon("mdi:content-save-outline"), this.t("pe_save")),
+      this.btnDiscard = h("button", { class: "btn", disabled: !this.dirty, onclick: () => { this.load(); this.render(); } }, icon("mdi:undo"), this.t("pe_discard")),
+      this.btnSave = h("button", { class: "btn primary", disabled: !this.dirty, onclick: () => this.save() }, icon("mdi:content-save-outline"), this.t("pe_save")),
       h("button", { class: `btn icon ${this.sure === "close" ? "danger" : ""}`, title: this.t("pe_close"), "aria-label": this.t("pe_close"), onclick: () => this.close() }, icon("mdi:close")));
     const ed = h("div", { class: "ed", role: "dialog", "aria-modal": "true", "aria-label": this.t("pe_title") }, head);
     if (!f) {
@@ -1830,8 +2012,8 @@ class GrundrissEditor {
     if (!this.sel) return null;
     if (this.sel.k === "room") return this.plan.rooms[this.sel.i];
     if (this.sel.k === "opening") return this.plan.rooms.find(r => r.area === this.plan.openings[this.sel.i]?.area);
-    if (this.sel.k === "item") { const it = this.plan.items[this.sel.i]; return it && this.plan.rooms.find(r => inRect(r, it.x + it.w / 2, it.y + it.d / 2)); }
-    if (this.sel.k === "device") { const p = this.plan.devices[this.sel.id]; return p && this.plan.rooms.find(r => inRect(r, ...p)); }
+    if (this.sel.k === "item") { const it = this.plan.items[this.sel.i]; return it && this.plan.rooms.find(r => inRoom(r, it.x + it.w / 2, it.y + it.d / 2)); }
+    if (this.sel.k === "device") { const p = this.plan.devices[this.sel.id]; return p && this.plan.rooms.find(r => inRoom(r, ...p)); }
     return null;
   }
 
@@ -1839,7 +2021,7 @@ class GrundrissEditor {
     if (this.plan.items.length >= PLAN_LIMITS.items) return this.toast(this.t("pe_limit"), true);
     const f = FURNITURE[t];
     const r = this.selRoom() || this.plan.rooms[0];
-    const cx = r ? r.x + r.w / 2 : 2, cy = r ? r.y + r.d / 2 : 2;
+    const [cx, cy] = r ? roomCenter(r) : [2, 2];
     this.plan.items.push({ t, x: rnd(Math.max(0, cx - f.w / 2)), y: rnd(Math.max(0, cy - f.d / 2)), w: f.w, d: f.d, r: 0 });
     this.sel = { k: "item", i: this.plan.items.length - 1 };
     this.changed();
@@ -1849,9 +2031,16 @@ class GrundrissEditor {
     const r = this.selRoom();
     if (!r) return this.toast(this.t("pe_pick_room"), true);
     if (this.plan.openings.length >= PLAN_LIMITS.openings) return this.toast(this.t("pe_limit"), true);
-    const s = side || (t === "window" ? "n" : "s");
-    const len = s === "n" || s === "s" ? r.w : r.d;
-    this.plan.openings.push({ t, area: r.area, side: s, pos: 0.5, w: rnd(Math.min(t === "window" ? 1.4 : 0.9, len)) });
+    if (r.pts) {
+      const E = roomEdges(r);
+      let e = side !== undefined && side !== "" && E[Number(side)] ? E[Number(side)] : null;
+      if (!e) e = [...E].sort((a, b) => b.len - a.len).find(x => (t === "window" ? x.nx + x.ny < 0 : x.nx + x.ny > 0)) || E[0];
+      this.plan.openings.push({ t, area: r.area, edge: e.i, pos: 0.5, w: rnd(Math.min(t === "window" ? 1.4 : 0.9, e.len)) });
+    } else {
+      const s = side || (t === "window" ? "n" : "s");
+      const len = s === "n" || s === "s" ? r.w : r.d;
+      this.plan.openings.push({ t, area: r.area, side: s, pos: 0.5, w: rnd(Math.min(t === "window" ? 1.4 : 0.9, len)) });
+    }
     this.sel = { k: "opening", i: this.plan.openings.length - 1 };
     this.changed();
   }
@@ -1891,11 +2080,30 @@ class GrundrissEditor {
     s.push(`</g>`);
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const over = this.overlaps();
+    this.flaeche.classList.toggle("zeichnet", !!this.drawMode);
     this.plan.rooms.forEach((r, i) => {
       const room = this.roomOf(r.area);
-      const on = this.sel?.k === "room" && this.sel.i === i;
-      s.push(`<g class="r ${r.aussen ? "aus" : ""} ${room?.hidden ? "versteckt" : ""} ${over.has(i) ? "ueber" : ""} ${on ? "sel" : ""}" data-k="room" data-i="${i}">`
-        + `<rect class="boden" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.d}" fill="${ED_FLOOR_FILL[r.boden] || ED_FLOOR_FILL.holz}"/>`
+      const on = this.sel?.k === "room" && this.sel.i === i && !this.drawMode;
+      const fill = ED_FLOOR_FILL[r.boden] || ED_FLOOR_FILL.holz;
+      const cls = `r ${r.aussen ? "aus" : ""} ${room?.hidden ? "versteckt" : ""} ${over.has(i) ? "ueber" : ""} ${on ? "sel" : ""}`;
+      if (r.pts) {
+        const [lx, ly] = roomCenter(r);
+        let g = `<g class="${cls}" data-k="room" data-i="${i}"><polygon class="boden" points="${r.pts.map(p => p.join(",")).join(" ")}" fill="${fill}"/>`
+          + `<text x="${lx}" y="${ly - 0.05}" text-anchor="middle">${esc(room?.name || r.area)}</text>`
+          + `<text class="mass" x="${lx}" y="${ly + 0.28}" text-anchor="middle">${esc(`${this.fmt(rnd(roomArea(r)))} m²`)}</text>`;
+        if (on) {
+          for (const e of roomEdges(r)) {
+            const mx = e.a[0] + e.ux * e.len / 2, my = e.a[1] + e.uy * e.len / 2;
+            g += `<text class="kl" x="${mx - e.nx * 0.38}" y="${my - e.ny * 0.38 + 0.07}" text-anchor="middle">${esc(`${this.fmt(rnd(e.len))} m`)}</text>`;
+            if (e.len > 0.6 && r.pts.length < MAX_ROOM_POINTS) g += `<circle class="neu" data-k="mid" data-i="${i}" data-v="${e.i}" cx="${mx}" cy="${my}" r="0.12"/>`;
+          }
+          r.pts.forEach(([x, y], j) => { g += `<circle class="ecke ${this.sel.v === j ? "an" : ""}" data-k="vertex" data-i="${i}" data-v="${j}" cx="${x}" cy="${y}" r="0.17"/>`; });
+        }
+        s.push(g + `</g>`);
+        return;
+      }
+      s.push(`<g class="${cls}" data-k="room" data-i="${i}">`
+        + `<rect class="boden" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.d}" fill="${fill}"/>`
         + `<text x="${r.x + 0.15}" y="${r.y + 0.45}">${esc(room?.name || r.area)}</text>`
         + `<text class="mass" x="${r.x + 0.15}" y="${r.y + 0.78}">${esc(`${this.fmt(r.w)} × ${this.fmt(r.d)} m`)}</text>`
         + (on ? [["e", r.x + r.w, r.y + r.d / 2], ["s", r.x + r.w / 2, r.y + r.d], ["w", r.x, r.y + r.d / 2], ["n", r.x + r.w / 2, r.y]]
@@ -1921,8 +2129,8 @@ class GrundrissEditor {
     this.plan.openings.forEach((o, i) => {
       const r = this.plan.rooms.find(x => x.area === o.area);
       if (!r) return;
-      const e = edgeOf(r, o.side), len = e.b - e.a, c = e.a + o.pos * len, w = Math.min(o.w, len);
-      const [x1, y1, x2, y2] = e.ori === "h" ? [c - w / 2, e.c, c + w / 2, e.c] : [e.c, c - w / 2, e.c, c + w / 2];
+      const sg = openingSeg(o, r);
+      const [x1, y1, x2, y2] = [...sg.p, ...sg.q];
       const on = this.sel?.k === "opening" && this.sel.i === i;
       s.push(`<g class="op ${o.t} ${on ? "sel" : ""}" data-k="opening" data-i="${i}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/></g>`);
     });
@@ -1937,6 +2145,11 @@ class GrundrissEditor {
         s.push(`<g class="dv ${on ? "sel" : ""}" data-k="device" data-id="${esc(e.id)}"><title>${esc(name)}</title><circle cx="${p[0]}" cy="${p[1]}" r="0.2" fill="${KIND_FILL[e.kind] || "#999"}"/>`
           + `<text x="${p[0]}" y="${p[1] + 0.07}" text-anchor="middle">${esc(name.slice(0, 1).toUpperCase())}</text></g>`);
       }
+    }
+    if (this.drawMode) {
+      const dm = this.drawMode, line = [...dm.pts, ...(dm.hover ? [dm.hover] : [])];
+      s.push(`<g class="zeichnen"><polyline points="${line.map(p => p.join(",")).join(" ")}"/>`
+        + dm.pts.map((p, j) => `<circle class="${j === 0 ? "start" : ""}" cx="${p[0]}" cy="${p[1]}" r="${j === 0 ? 0.2 : 0.11}"/>`).join("") + `</g>`);
     }
     svg.innerHTML = s.join("");
   }
@@ -1961,6 +2174,7 @@ class GrundrissEditor {
     }
     for (const [id, p] of Object.entries(this.plan.devices)) this.plan.devices[id] = [rnd(fx(p[0])), rnd(fy(p[1]))];
     for (const r of this.plan.rooms) {
+      if (r.pts) { r.pts = r.pts.map(([x, y]) => [rnd(fx(x)), rnd(fy(y))]); syncBox(r); continue; }
       const x1 = fx(r.x + r.w), y1 = fy(r.y + r.d);
       r.x = rnd(fx(r.x)); r.y = rnd(fy(r.y)); r.w = rnd(Math.max(1, x1 - r.x)); r.d = rnd(Math.max(1, y1 - r.y));
     }
@@ -1969,13 +2183,21 @@ class GrundrissEditor {
 
   /** Raumgröße ändern; Möbel und Geräte, die dann außerhalb lägen, rücken in den Raum. */
   resizeRoom(r, w, d) {
-    const old = { ...r };
-    r.w = rnd(w); r.d = rnd(d);
+    const old = { ...r, pts: r.pts?.map(p => [...p]) };
+    if (r.pts) {
+      const sx = old.w > 0 ? w / old.w : 1, sy = old.d > 0 ? d / old.d : 1;
+      r.pts = r.pts.map(([x, y]) => [rnd(old.x + (x - old.x) * sx), rnd(old.y + (y - old.y) * sy)]);
+      syncBox(r);
+    } else { r.w = rnd(w); r.d = rnd(d); }
     for (const it of this.plan.items) {
-      if (!inRect(old, it.x + it.w / 2, it.y + it.d / 2)) continue;
+      if (!inRoom(old, it.x + it.w / 2, it.y + it.d / 2)) continue;
       it.x = rnd(Math.max(r.x, Math.min(r.x + r.w - it.w, it.x))); it.y = rnd(Math.max(r.y, Math.min(r.y + r.d - it.d, it.y)));
     }
-    for (const [id, p] of Object.entries(this.plan.devices)) if (inRect(old, ...p)) this.plan.devices[id] = [rnd(Math.min(r.x + r.w - 0.2, p[0])), rnd(Math.min(r.y + r.d - 0.2, p[1]))];
+    for (const [id, p] of Object.entries(this.plan.devices)) if (inRoom(old, ...p)) {
+      let q = [rnd(Math.min(r.x + r.w - 0.2, p[0])), rnd(Math.min(r.y + r.d - 0.2, p[1]))];
+      if (!inRoom(r, ...q)) q = roomCenter(r).map(rnd);
+      this.plan.devices[id] = q;
+    }
     this.changed(false);
   }
 
@@ -1989,9 +2211,73 @@ class GrundrissEditor {
     const out = new Set(), R = this.plan.rooms;
     for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
       const a = R[i], b = R[j];
-      if (Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 0.05 && Math.min(a.y + a.d, b.y + b.d) - Math.max(a.y, b.y) > 0.05) { out.add(i); out.add(j); }
+      if (!(Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 0.05 && Math.min(a.y + a.d, b.y + b.d) - Math.max(a.y, b.y) > 0.05)) continue;
+      if ((!a.pts && !b.pts) || polyOverlap(a, b)) { out.add(i); out.add(j); }
     }
     return out;
+  }
+
+  /** Ecke mit Raster und Einrasten (Ecken anderer Räume, gerade Wände zu den Nachbarecken). */
+  snapPt(x, y, r, near = []) {
+    let nx = Math.round(x / 0.05) * 0.05, ny = Math.round(y / 0.05) * 0.05, best = 0.25;
+    for (const o of this.plan.rooms) {
+      if (o === r) continue;
+      for (const [vx, vy] of roomPts(o)) { const dd = Math.hypot(vx - x, vy - y); if (dd < best) { best = dd; nx = vx; ny = vy; } }
+    }
+    if (best === 0.25) for (const [vx, vy] of near) { if (Math.abs(vx - x) < 0.15) nx = vx; if (Math.abs(vy - y) < 0.15) ny = vy; }
+    return [rnd(Math.max(0, Math.min(PLAN_LIMITS.size, nx))), rnd(Math.max(0, Math.min(PLAN_LIMITS.size, ny)))];
+  }
+
+  /** Form eines Raums ändern; Türen und Fenster bleiben an ihrer Stelle und wandern zur nächsten Wand. */
+  reshape(r, fn) {
+    const ops = this.plan.openings.filter(o => o.area === r.area).map(o => { const sg = openingSeg(o, r); return [o, (sg.p[0] + sg.q[0]) / 2, (sg.p[1] + sg.q[1]) / 2]; });
+    fn();
+    if (r.pts) { if (signedArea(r.pts) < 0) r.pts.reverse(); syncBox(r); }
+    const E = roomEdges(r);
+    for (const [o, x, y] of ops) {
+      let best = null;
+      for (const e of E) { const [dd, t] = distSeg(x, y, e.a, e.b); if (!best || dd < best.dd) best = { dd, t, e }; }
+      if (!best) continue;
+      let pos = rnd(best.t);
+      if (r.pts) { o.edge = best.e.i; delete o.side; }
+      else { o.side = IDX_SIDE[best.e.i]; delete o.edge; if (o.side === "s" || o.side === "w") pos = rnd(1 - pos); }
+      o.pos = pos;
+    }
+  }
+
+  startDraw(i) {
+    this.drawMode = { i, pts: [], hover: null };
+    this.sel = { k: "room", i };
+    this.render();
+  }
+
+  drawClick(x, y) {
+    const dm = this.drawMode, r = this.plan.rooms[dm.i];
+    const last = dm.pts[dm.pts.length - 1];
+    const p = this.snapPt(x, y, r, [last, dm.pts[0]].filter(Boolean));
+    if (dm.pts.length >= 3 && Math.hypot(p[0] - dm.pts[0][0], p[1] - dm.pts[0][1]) < 0.3) return this.finishDraw();
+    if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < 0.05) { if (dm.pts.length >= 3) this.finishDraw(); return; }
+    if (dm.pts.length >= MAX_ROOM_POINTS) return this.toast(this.t("pe_limit"), true);
+    dm.pts.push(p);
+    this.drawPlan(); this.renderProps();
+  }
+
+  finishDraw() {
+    const dm = this.drawMode;
+    if (!dm || dm.pts.length < 3 || Math.abs(signedArea(dm.pts)) < 0.25) return this.toast(this.t("pe_draw_min"), true);
+    const r = this.plan.rooms[dm.i];
+    this.reshape(r, () => { r.pts = dm.pts.map(p => [...p]); });
+    this.drawMode = null;
+    this.sel = { k: "room", i: dm.i };
+    this.fillDevices();
+    this.changed();
+  }
+
+  deleteCorner(r, j) {
+    if (!r.pts || r.pts.length <= 3) return;
+    this.reshape(r, () => { r.pts.splice(j, 1); });
+    this.sel = { k: "room", i: this.plan.rooms.indexOf(r) };
+    this.changed();
   }
 
   toPlan(ev) {
@@ -2005,25 +2291,42 @@ class GrundrissEditor {
     const svg = this.svg;
     const snap = (v, s) => Math.round(v / s) * s;
     svg.addEventListener("pointerdown", ev => {
+      if (this.drawMode) { ev.preventDefault(); this.drawClick(...this.toPlan(ev)); return; }
       const g = ev.target.closest("[data-k]");
       if (!g) { if (this.sel) { this.sel = null; this.drawPlan(); this.renderProps(); this.renderPalette(); } return; }
       ev.preventDefault();
-      const k = g.dataset.k, i = Number(g.dataset.i), id = g.dataset.id;
+      let k = g.dataset.k, v = Number(g.dataset.v);
+      const i = Number(g.dataset.i), id = g.dataset.id;
       const start = this.toPlan(ev);
       let orig = null;
-      if (k === "room" || k === "size" || k === "edge") {
+      if (k === "mid") {
+        // Neue Ecke in der Mitte der Wand, dann wie eine Ecke ziehen
+        const r = this.plan.rooms[i], a = r.pts[v], b = r.pts[(v + 1) % r.pts.length];
+        this.reshape(r, () => { r.pts.splice(v + 1, 0, [rnd((a[0] + b[0]) / 2), rnd((a[1] + b[1]) / 2)]); });
+        k = "vertex"; v += 1; this.dirty = true;
+      }
+      if (k === "vertex") {
+        orig = this.plan.rooms[i].pts[v].slice();
+        this.sel = { k: "room", i, v };
+      } else if (k === "room" || k === "size" || k === "edge") {
         const r = this.plan.rooms[i];
-        orig = { r: { ...r }, items: this.plan.items.map((it, j) => inRect(r, it.x + it.w / 2, it.y + it.d / 2) ? [j, it.x, it.y] : null).filter(Boolean),
-          dev: Object.entries(this.plan.devices).filter(([, p]) => inRect(r, ...p)).map(([d, p]) => [d, ...p]) };
+        orig = { r: { ...r, pts: r.pts?.map(p => [...p]) }, items: this.plan.items.map((it, j) => inRoom(r, it.x + it.w / 2, it.y + it.d / 2) ? [j, it.x, it.y] : null).filter(Boolean),
+          dev: Object.entries(this.plan.devices).filter(([, p]) => inRoom(r, ...p)).map(([d, p]) => [d, ...p]) };
         this.sel = { k: "room", i };
       } else if (k === "item") { orig = { ...this.plan.items[i] }; this.sel = { k, i }; }
       else if (k === "opening") { orig = { ...this.plan.openings[i] }; this.sel = { k, i }; }
       else if (k === "device") { orig = [...this.plan.devices[id]]; this.sel = { k, id }; }
       svg.setPointerCapture(ev.pointerId);
-      this.drag = { k, i, id, e: g.dataset.e, start, orig, moved: false, pid: ev.pointerId };
+      this.drag = { k, i, v, id, e: g.dataset.e, start, orig, moved: false, pid: ev.pointerId };
       this.drawPlan(); this.renderProps(); this.renderPalette();
     });
     svg.addEventListener("pointermove", ev => {
+      if (this.drawMode && ev.pointerType === "mouse") {
+        const dm = this.drawMode, [px, py] = this.toPlan(ev);
+        dm.hover = this.snapPt(px, py, this.plan.rooms[dm.i], [dm.pts[dm.pts.length - 1], dm.pts[0]].filter(Boolean));
+        this.drawPlan();
+        return;
+      }
       const d = this.drag;
       if (!d || d.pid !== ev.pointerId) return;
       const [px, py] = this.toPlan(ev);
@@ -2031,7 +2334,11 @@ class GrundrissEditor {
       if (!d.moved && Math.hypot(dx, dy) < 0.08) return;
       d.moved = true;
       const [W, D] = [PLAN_LIMITS.size, PLAN_LIMITS.size];
-      if (d.k === "room") {
+      if (d.k === "vertex") {
+        const r = this.plan.rooms[d.i], n = r.pts.length;
+        r.pts[d.v] = this.snapPt(d.orig[0] + dx, d.orig[1] + dy, r, [r.pts[(d.v + n - 1) % n], r.pts[(d.v + 1) % n]]);
+        syncBox(r);
+      } else if (d.k === "room") {
         const r = this.plan.rooms[d.i];
         let nx = snap(d.orig.r.x + dx, 0.25), ny = snap(d.orig.r.y + dy, 0.25);
         // An Kanten anderer Räume einrasten
@@ -2045,6 +2352,7 @@ class GrundrissEditor {
         nx = Math.max(0, Math.min(W - r.w, nx)); ny = Math.max(0, Math.min(D - r.d, ny));
         const mx = nx - d.orig.r.x, my = ny - d.orig.r.y;
         r.x = rnd(nx); r.y = rnd(ny);
+        if (r.pts) r.pts = d.orig.r.pts.map(([x, y]) => [rnd(x + mx), rnd(y + my)]);
         for (const [j, x, y] of d.orig.items) { this.plan.items[j].x = rnd(x + mx); this.plan.items[j].y = rnd(y + my); }
         for (const [id, x, y] of d.orig.dev) this.plan.devices[id] = [rnd(x + mx), rnd(y + my)];
       } else if (d.k === "edge") {
@@ -2064,9 +2372,10 @@ class GrundrissEditor {
       } else if (d.k === "opening") {
         const o = this.plan.openings[d.i];
         const r = this.plan.rooms.find(x => x.area === o.area);
-        const e = edgeOf(r, o.side), len = e.b - e.a, half = Math.min(o.w, len) / 2 / len;
-        const along = e.ori === "h" ? px : py;
-        o.pos = rnd(Math.max(half, Math.min(1 - half, (along - e.a) / len)));
+        const e = openingSeg(o, r).e, half = Math.min(o.w, e.len) / 2 / e.len;
+        let t = Math.max(half, Math.min(1 - half, distSeg(px, py, e.a, e.b)[1]));
+        if (!Number.isInteger(o.edge) && (o.side === "s" || o.side === "w")) t = 1 - t;
+        o.pos = rnd(t);
       } else if (d.k === "device") {
         this.plan.devices[d.id] = [rnd(Math.max(0, Math.min(W, snap(d.orig[0] + dx, 0.05)))), rnd(Math.max(0, Math.min(D, snap(d.orig[1] + dy, 0.05))))];
       }
@@ -2076,6 +2385,12 @@ class GrundrissEditor {
       const d = this.drag;
       if (!d || d.pid !== ev.pointerId) return;
       this.drag = null;
+      if (d.k === "vertex") {
+        const r = this.plan.rooms[d.i];
+        if (signedArea(r.pts) < 0) this.reshape(r, () => {});
+        if (d.moved || this.dirty) this.changed(false);
+        return;
+      }
       if (d.moved) this.changed(false);
     };
     svg.addEventListener("pointerup", end);
@@ -2083,10 +2398,20 @@ class GrundrissEditor {
   }
 
   key(e) {
-    if (!this.el || !this.sel) return;
+    if (!this.el) return;
     const path = e.composedPath();
     if (path.some(n => n.localName === "input" || n.localName === "select" || n.localName === "textarea")) return;
+    if (this.drawMode) {
+      if (e.key === "Escape") { this.drawMode = null; this.render(); e.stopPropagation(); }
+      else if (e.key === "Enter") { this.finishDraw(); e.preventDefault(); }
+      else if (e.key === "Backspace" || e.key === "Delete") { this.drawMode.pts.pop(); this.drawPlan(); this.renderProps(); e.preventDefault(); }
+      return;
+    }
+    if (!this.sel) return;
     const s = this.sel;
+    if ((e.key === "Delete" || e.key === "Backspace") && s.k === "room" && Number.isInteger(s.v)) {
+      this.deleteCorner(this.plan.rooms[s.i], s.v); e.preventDefault(); return;
+    }
     if (e.key === "Delete" || e.key === "Backspace") {
       if (s.k === "item") { this.plan.items.splice(s.i, 1); this.sel = null; this.changed(); e.preventDefault(); }
       else if (s.k === "opening") { this.plan.openings.splice(s.i, 1); this.sel = null; this.changed(); e.preventDefault(); }
@@ -2105,9 +2430,10 @@ class GrundrissEditor {
 
   moveRoom(r, dx, dy) {
     const nx = Math.max(0, r.x + dx), ny = Math.max(0, r.y + dy), mx = nx - r.x, my = ny - r.y;
-    for (const it of this.plan.items) if (inRect(r, it.x + it.w / 2, it.y + it.d / 2)) { it.x = rnd(it.x + mx); it.y = rnd(it.y + my); }
-    for (const [id, p] of Object.entries(this.plan.devices)) if (inRect(r, ...p)) this.plan.devices[id] = [rnd(p[0] + mx), rnd(p[1] + my)];
+    for (const it of this.plan.items) if (inRoom(r, it.x + it.w / 2, it.y + it.d / 2)) { it.x = rnd(it.x + mx); it.y = rnd(it.y + my); }
+    for (const [id, p] of Object.entries(this.plan.devices)) if (inRoom(r, ...p)) this.plan.devices[id] = [rnd(p[0] + mx), rnd(p[1] + my)];
     r.x = rnd(nx); r.y = rnd(ny);
+    if (r.pts) r.pts = r.pts.map(([x, y]) => [rnd(x + mx), rnd(y + my)]);
   }
 
   rotate(it) {
@@ -2141,6 +2467,20 @@ class GrundrissEditor {
     const lang = this.host.lang();
     const sides = ["n", "e", "s", "w"].map(x => [x, this.t(`pe_side_${x}`)]);
     if (this.overlaps().size) R.append(h("div", { class: "warn" }, this.t("pe_overlap")));
+    if (this.drawMode) {
+      const dm = this.drawMode;
+      R.append(h("h4", {}, this.t("pe_draw_title")), h("div", { class: "reihe" }, h("b", {}, this.roomOf(this.plan.rooms[dm.i]?.area)?.name || "")),
+        h("div", { class: "hinweis" }, this.t("pe_draw_hint")), h("div", { class: "hinweis" }, this.t("pe_draw_points", { n: dm.pts.length })),
+        h("div", { class: "reihe" },
+          h("button", { class: "btn small primary", disabled: dm.pts.length < 3, onclick: () => this.finishDraw() }, icon("mdi:check"), this.t("pe_draw_done")),
+          h("button", { class: "btn small", disabled: !dm.pts.length, onclick: () => { dm.pts.pop(); this.drawPlan(); this.renderProps(); } }, icon("mdi:undo"), this.t("pe_draw_undo")),
+          h("button", { class: "btn small", onclick: () => { this.drawMode = null; this.render(); } }, icon("mdi:close"), this.t("pe_draw_cancel"))));
+      return;
+    }
+    const wallName = (r, e) => {
+      const dirs = this.t("pe_dirs").split(","), ang = (Math.atan2(e.nx, -e.ny) * 180 / Math.PI + 360) % 360;
+      return `${this.t("pe_wall")} ${e.i + 1} · ${dirs[Math.round(ang / 45) % 8]} · ${this.fmt(rnd(e.len))} m`;
+    };
     if (!s) {
       const bb = this.floorBox();
       R.append(h("h4", {}, this.t("pe_floor_size")));
@@ -2197,18 +2537,34 @@ class GrundrissEditor {
         h("div", { class: "reihe" }, this.num(this.t("pe_pos_x"), r.x, v => { this.moveRoom(r, v - r.x, 0); this.changed(false); }, 0.05, 0),
           this.num(this.t("pe_pos_y"), r.y, v => { this.moveRoom(r, 0, v - r.y); this.changed(false); }, 0.05, 0)),
         h("div", { class: "hinweis" }, this.t("pe_size_hint")));
-      const side = h("select", { "aria-label": this.t("pe_side") }, ...sides.map(([v, l]) => h("option", { value: v }, l)));
-      side.value = "s";
+      // Freie Form: zeichnen, Ecken bearbeiten, zurück zum Rechteck
+      if (r.pts) {
+        R.append(h("div", { class: "hinweis" }, `${this.t("pe_area_size")}: ${this.fmt(rnd(roomArea(r)))} m²`), h("div", { class: "hinweis" }, this.t("pe_poly_hint")));
+        if (Number.isInteger(s.v) && r.pts[s.v]) {
+          const j = s.v, pt = r.pts[j];
+          const setPt = (x, y) => { r.pts[j] = [rnd(x), rnd(y)]; syncBox(r); if (signedArea(r.pts) < 0) this.reshape(r, () => {}); this.changed(false); };
+          R.append(h("h4", {}, this.t("pe_corner", { n: j + 1 })),
+            h("div", { class: "reihe" }, this.num(this.t("pe_pos_x"), pt[0], v => setPt(v, pt[1]), 0.05, 0), this.num(this.t("pe_pos_y"), pt[1], v => setPt(pt[0], v), 0.05, 0)),
+            h("div", { class: "reihe" }, h("button", { class: "btn small danger", disabled: r.pts.length <= 3, onclick: () => this.deleteCorner(r, j) }, icon("mdi:vector-point-minus"), this.t("pe_corner_delete"))));
+        }
+      }
+      R.append(h("div", { class: "reihe" },
+        h("button", { class: "btn small", onclick: () => this.startDraw(s.i) }, icon("mdi:draw"), this.t("pe_draw")),
+        r.pts ? h("button", { class: "btn small", onclick: () => { this.reshape(r, () => { delete r.pts; }); this.changed(); } }, icon("mdi:rectangle-outline"), this.t("pe_to_rect"))
+          : h("button", { class: "btn small", onclick: () => { this.reshape(r, () => { r.pts = roomPts(r).map(p => [...p]); }); this.changed(); } }, icon("mdi:vector-polygon"), this.t("pe_edit_corners"))));
+      const wallOpts = r.pts ? roomEdges(r).map(e => [String(e.i), wallName(r, e)]) : sides;
+      const side = h("select", { "aria-label": this.t("pe_side") }, ...wallOpts.map(([v, l]) => h("option", { value: v }, l)));
+      side.value = r.pts ? String((roomEdges(r).find(e => e.nx + e.ny > 0) || { i: 0 }).i) : "s";
       R.append(h("label", { class: "feld" }, this.t("pe_side"), side), h("div", { class: "reihe" },
         h("button", { class: "btn small", onclick: () => this.addOpening("door", side.value) }, icon("mdi:door"), this.t("pe_add_door")),
         h("button", { class: "btn small", onclick: () => this.addOpening("window", side.value) }, icon("mdi:window-closed-variant"), this.t("pe_add_window"))),
       h("div", { class: "reihe" },
         h("button", { class: "btn small", onclick: () => {
-          this.plan.items = this.plan.items.filter(it => !inRect(r, it.x + it.w / 2, it.y + it.d / 2));
+          this.plan.items = this.plan.items.filter(it => !inRoom(r, it.x + it.w / 2, it.y + it.d / 2));
           this.plan.items.push(...furniturePreset(r.aussen ? "aussen" : roomType(room?.name), r));
           this.changed();
         } }, icon("mdi:sofa-outline"), this.t("pe_furnish")),
-        h("button", { class: "btn small", onclick: () => { this.plan.items = this.plan.items.filter(it => !inRect(r, it.x + it.w / 2, it.y + it.d / 2)); this.changed(); } }, icon("mdi:broom"), this.t("pe_clear"))));
+        h("button", { class: "btn small", onclick: () => { this.plan.items = this.plan.items.filter(it => !inRoom(r, it.x + it.w / 2, it.y + it.d / 2)); this.changed(); } }, icon("mdi:broom"), this.t("pe_clear"))));
       R.append(h("h4", {}, this.t("pe_devices")));
       const devs = (room?.entities || []).filter(e => MARKER_KINDS.includes(e.kind));
       if (!devs.length) R.append(h("div", { class: "hinweis" }, this.t("pe_no_devices")));
@@ -2239,7 +2595,11 @@ class GrundrissEditor {
       pos.addEventListener("change", () => this.changed(false));
       R.append(h("h4", {}, o.t === "door" ? this.t("pe_door") : this.t("pe_window")), h("div", { class: "reihe" }, icon(room?.icon || "mdi:texture-box"), h("b", {}, room?.name || o.area)),
         this.selectField(this.t("pe_type"), [["door", this.t("pe_door")], ["window", this.t("pe_window")]], o.t, v => { o.t = v; this.changed(false); }),
-        this.selectField(this.t("pe_side"), sides, o.side, v => { o.side = v; this.changed(false); }),
+        (() => {
+          const r = this.plan.rooms.find(x => x.area === o.area);
+          if (r?.pts) return this.selectField(this.t("pe_side"), roomEdges(r).map(e => [String(e.i), wallName(r, e)]), String(openingEdge(o, r)), v => { o.edge = Number(v); delete o.side; this.changed(false); });
+          return this.selectField(this.t("pe_side"), sides, o.side, v => { o.side = v; this.changed(false); });
+        })(),
         h("label", { class: "feld" }, this.t("pe_pos"), pos),
         h("div", { class: "reihe" }, this.num(this.t("pe_width"), o.w, v => { o.w = rnd(v); this.changed(false); }, 0.1, 0.3, 12)),
         this.selectField(this.t("pe_sensor"), [["", this.t("pe_no_sensor")], ...sensors.map(e => [e.id, this.host.hass().states[e.id]?.attributes?.friendly_name || e.id])], o.entity || "",
@@ -2275,9 +2635,13 @@ class GrundrissEditor {
     const f = this.floor();
     if (!f) return;
     const plan = {
-      rooms: this.plan.rooms.map(r => ({ area: r.area, x: r.x, y: r.y, w: r.w, d: r.d, boden: r.boden, ...(r.aussen ? { aussen: true } : {}) })),
+      rooms: this.plan.rooms.map(r => ({ area: r.area, x: r.x, y: r.y, w: r.w, d: r.d, boden: r.boden, ...(r.aussen ? { aussen: true } : {}), ...(r.pts ? { pts: roomPts(r).map(([x, y]) => [rnd(x), rnd(y)]) } : {}) })),
       items: this.plan.items.slice(0, PLAN_LIMITS.items).map(it => ({ t: it.t, x: it.x, y: it.y, w: it.w, d: it.d, r: it.r })),
-      openings: this.plan.openings.slice(0, PLAN_LIMITS.openings).map(o => ({ t: o.t, area: o.area, side: o.side, pos: o.pos, w: o.w, ...(o.entity ? { entity: o.entity } : {}) })),
+      openings: this.plan.openings.slice(0, PLAN_LIMITS.openings).map(o => {
+        const r = this.plan.rooms.find(x => x.area === o.area);
+        const where = r?.pts ? { edge: openingEdge(o, r) } : { side: o.side || IDX_SIDE[o.edge] || "n" };
+        return { t: o.t, area: o.area, ...where, pos: o.pos, w: o.w, ...(o.entity ? { entity: o.entity } : {}) };
+      }),
       devices: Object.fromEntries(Object.entries(this.plan.devices).filter(([id]) => f.rooms.some(r => r.entities.some(e => e.id === id))).slice(0, PLAN_LIMITS.devices)),
     };
     const ok = await this.host.savePlan(f.id, plan);
@@ -2867,7 +3231,7 @@ class SmarterGrundrissCard extends HTMLElement {
       const room = model.rooms.get(pr.area);
       for (const e of room?.entities || []) {
         if (e.kind !== "light") continue;
-        const pos = plan.devices[e.id] || [pr.x + pr.w / 2, pr.y + pr.d / 2];
+        const pos = plan.devices[e.id] || roomCenter(pr);
         lights.push({ id: e.id, area: pr.area, x: pos[0], y: pos[1], led: LED_RE.test(`${e.id} ${this._entityName(e.id)}`.toLowerCase()) });
       }
     }
@@ -2896,7 +3260,7 @@ class SmarterGrundrissCard extends HTMLElement {
       if (!room) continue;
       const rr = { room, alarm: svg.querySelector(`.al[data-room="${pr.area}"]`), label: null, werte: null, wetter: null };
       if (opts.labels) {
-        const [lx, ly] = isoPct(iso.vb, pr.x + pr.w / 2, pr.y + pr.d - Math.min(0.6, pr.d * 0.25), 0);
+        const [lx, ly] = pr.pts ? isoPct(iso.vb, ...roomCenter(pr), 0) : isoPct(iso.vb, pr.x + pr.w / 2, pr.y + pr.d - Math.min(0.6, pr.d * 0.25), 0);
         rr.werte = h("span", { class: "werte-reihe", style: { display: "contents" } });
         rr.label = h("button", { class: "rl", style: { left: `${lx}%`, top: `${ly}%` }, title: room.name, onclick: () => this._openPopup(room.id) },
           icon(room.icon), h("span", { class: "n" }, room.name), rr.werte);

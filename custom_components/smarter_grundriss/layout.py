@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 06541e8b5cb08c0e913b58ab3bb8ddf29149e12fe82695bd50d78db0033c5857
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 66eab77ebe8bb81fff8489160667232fb03ae6326142bf60be0150b8ea2bda02
 """Pruefung und Ablage des Grundrisses (Raeume, Moebel, Tueren, Fenster, Geraete je Etage).
 
 Ohne Home-Assistant-Importe, damit die Pruefung ohne laufendes Home Assistant
@@ -19,6 +19,7 @@ from .const import (
     MAX_OPENINGS_PER_PLAN,
     MAX_PLAN_SIZE,
     MAX_PLANS,
+    MAX_ROOM_POINTS,
     MAX_ROOMS,
     MAX_ROOMS_PER_PLAN,
 )
@@ -61,9 +62,51 @@ def clean_room(data: Any) -> dict[str, Any]:
     return room
 
 
+def _clean_points(data: Any) -> list[list[float]]:
+    """Ecken eines frei gezeichneten Raums (Vieleck, 3 bis MAX_ROOM_POINTS Ecken, Flaeche > 0)."""
+    if not isinstance(data, list) or not 3 <= len(data) <= MAX_ROOM_POINTS:
+        raise LayoutError("points")
+    points: list[list[float]] = []
+    for point in data:
+        if not isinstance(point, (list, tuple)) or len(point) != 2:
+            raise LayoutError("points")
+        points.append([
+            _num(point[0], 0, MAX_PLAN_SIZE, "position"),
+            _num(point[1], 0, MAX_PLAN_SIZE, "position"),
+        ])
+    area = 0.0
+    for i, (x0, y0) in enumerate(points):
+        x1, y1 = points[(i + 1) % len(points)]
+        area += x0 * y1 - x1 * y0
+    if abs(area) / 2 < 0.25:
+        raise LayoutError("points")
+    return points
+
+
 def _clean_plan_room(data: Any) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise LayoutError("plan_room")
+    if data.get("pts") is not None:
+        points = _clean_points(data.get("pts"))
+        xs = [p[0] for p in points]
+        ys = [p[1] for p in points]
+        room = {
+            "area": _area(data.get("area")),
+            "x": min(xs),
+            "y": min(ys),
+            "w": round(max(xs) - min(xs), 3),
+            "d": round(max(ys) - min(ys), 3),
+            "pts": points,
+        }
+        if room["w"] < 0.5 or room["d"] < 0.5:
+            raise LayoutError("size")
+        floor = data.get("boden", "holz")
+        if floor not in FLOORS:
+            raise LayoutError("boden")
+        room["boden"] = floor
+        if data.get("aussen"):
+            room["aussen"] = True
+        return room
     room = {
         "area": _area(data.get("area")),
         "x": _num(data.get("x"), 0, MAX_PLAN_SIZE, "position"),
@@ -99,12 +142,18 @@ def _clean_item(data: Any) -> dict[str, Any]:
 def _clean_opening(data: Any) -> dict[str, Any]:
     if not isinstance(data, dict) or data.get("t") not in OPENING_TYPES:
         raise LayoutError("opening")
-    if data.get("side") not in SIDES:
+    opening: dict[str, Any] = {"t": data["t"], "area": _area(data.get("area"))}
+    edge = data.get("edge")
+    if edge is not None:
+        # Wand eines frei gezeichneten Raums (Nummer der Kante)
+        if isinstance(edge, bool) or not isinstance(edge, int) or not 0 <= edge < MAX_ROOM_POINTS:
+            raise LayoutError("edge")
+        opening["edge"] = edge
+    elif data.get("side") in SIDES:
+        opening["side"] = data["side"]
+    else:
         raise LayoutError("side")
-    opening: dict[str, Any] = {
-        "t": data["t"],
-        "area": _area(data.get("area")),
-        "side": data["side"],
+    opening |= {
         "pos": _num(data.get("pos", 0.5), 0, 1, "position"),
         "w": _num(data.get("w", 0.9), 0.3, 12, "size"),
     }

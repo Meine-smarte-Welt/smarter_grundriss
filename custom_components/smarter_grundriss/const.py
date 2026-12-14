@@ -1,11 +1,11 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): c1b4b0bd94dd65de6ab31d7ae4483e45220885ec9f41238d6144d64793cc4e6c
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): f60d4564cb2beabcc222db78e135b59b0073684c9cd0cd533352b89b6f781c7a
 """Konstanten fuer Smarter Grundriss."""
 
 from __future__ import annotations
 
 DOMAIN = "smarter_grundriss"
 NAME = "Smarter Grundriss"
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 GITHUB_REPO = "Meine-smarte-Welt/smarter_grundriss"
 RELEASES_URL = f"https://github.com/{GITHUB_REPO}/releases"
 
@@ -43,6 +43,7 @@ MAX_ROOMS_PER_PLAN = 60
 MAX_ITEMS_PER_PLAN = 400
 MAX_OPENINGS_PER_PLAN = 200
 MAX_DEVICES_PER_PLAN = 500
+MAX_ROOM_POINTS = 32
 
 # Registry der experimentellen Funktionen. Gleich zu EXPERIMENTAL in der Karte
 # und zu EXPERIMENTELL.md (Regelwerk 0.10).
