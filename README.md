@@ -22,17 +22,18 @@ Du musst nichts zeichnen: Etagen, Bereiche und Geräte kommen direkt aus Home As
   <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Meine-smarte-Welt&amp;repository=smarter_grundriss&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Repository in Home Assistant öffnen" height="32"></a>
 </p>
 
-![Version](https://img.shields.io/badge/Version-0.3.0-blue)
+![Version](https://img.shields.io/badge/Version-0.4.0-blue)
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange)
 ![Status](https://img.shields.io/badge/Status-experimentell-ed8c2a)
 
-> **Alles experimentell.** 0.3.0 wurde mit Testdaten im Browser und mit der Testumgebung von Home Assistant geprüft, noch nicht in einer echten Installation. Rückmeldungen helfen sehr: In der Karte auf „Experimentell“ fahren oder tippen, dann ✓ oder ✕.
+> **Alles experimentell.** 0.4.0 wurde mit Testdaten im Browser und mit der Testumgebung von Home Assistant geprüft, noch nicht in einer echten Installation. Rückmeldungen helfen sehr: In der Karte auf „Experimentell“ fahren oder tippen, dann ✓ oder ✕.
 
 ---
 
 ## Inhalt
 
 - [Funktionsumfang](#funktionsumfang)
+- [Neu in 0.4.0](#neu-in-040)
 - [Neu in 0.3.0](#neu-in-030)
 - [Grundriss-Editor](#grundriss-editor)
 - [Etagen und Räume anlegen](#etagen-und-räume-anlegen)
@@ -72,6 +73,12 @@ Du musst nichts zeichnen: Etagen, Bereiche und Geräte kommen direkt aus Home As
 
 Alles ist kostenlos und läuft lokal. Es gibt keine Bezahlfunktionen, kein Konto und keine Cloud.
 
+## Neu in 0.4.0
+
+- **Maße eines Raums ändern, auch nachträglich:** Raum im Editor antippen, dann Breite, Tiefe und Position in Metern eintragen (auf 5 cm genau) oder an den Griffen ziehen: jede Kante einzeln, die Ecke unten rechts für beides. Die Maße stehen direkt im Raum. Möbel und Geräte bleiben im Raum.
+- **Maße der ganzen Etage ändern:** Nichts auswählen (auf eine freie Stelle tippen). Rechts stehen dann „Maße der Etage“ mit Breite und Tiefe. Alle Räume wachsen oder schrumpfen im gleichen Verhältnis mit. Der Umriss der Etage ist gestrichelt mit Maßen eingezeichnet.
+- **Mit den Bereichen von Home Assistant verknüpft:** Jeder Raum im Plan ist ein Bereich in Home Assistant. Im Editor kannst du den Bereich direkt umbenennen, einem Rechteck einen anderen Bereich zuordnen, ihn auf eine andere Etage verschieben, ihn in Home Assistant öffnen und einen vorhandenen Bereich von einer anderen Etage (oder ohne Etage) in den Plan holen.
+
 ## Neu in 0.3.0
 
 - **Die Karte zeichnet die Etagen selbst** in isometrischer Ansicht. Die eingebauten Raumfotos, die Bildergalerie und das Hochladen von Raumbildern sind entfallen.
@@ -86,8 +93,9 @@ Alle Funktionen sind experimentell, siehe [EXPERIMENTELL.md](EXPERIMENTELL.md).
 Am Etagen-Reiter auf „Bearbeiten“, unter Einstellungen → „Grundriss bearbeiten“ oder im Karten-Editor. Nur für Administratoren.
 
 - **Links:** die Räume der Etage, „Neuer Raum“ (legt den Bereich direkt in Home Assistant an), die Möbel und „Tür“ / „Fenster“ für den gewählten Raum.
-- **Mitte:** der Grundriss von oben im Meterraster. Raum ziehen verschiebt ihn mitsamt Möbeln und Geräten und lässt ihn an den Kanten der Nachbarräume einrasten. Die Ecke unten rechts ändert die Größe. Türen und Fenster ziehst du an der Wand entlang, Möbel und Geräte frei. Sich überschneidende Räume werden rot markiert.
-- **Rechts:** die Eigenschaften der Auswahl (Boden, Außenbereich, Maße, Wand, Sensor, Drehen, Kopieren, Löschen) und die isometrische Vorschau.
+- **Links unten:** „Vorhandenen Bereich hierher holen“ verschiebt einen Bereich von einer anderen Etage (oder ohne Etage) auf diese Etage.
+- **Mitte:** der Grundriss von oben im Meterraster, mit den Maßen in jedem Raum und dem gestrichelten Umriss der Etage. Raum ziehen verschiebt ihn mitsamt Möbeln und Geräten und lässt ihn an den Kanten der Nachbarräume einrasten. Beim gewählten Raum ändern die Griffe an den Kanten die jeweilige Seite, die Ecke unten rechts Breite und Tiefe zugleich. Türen und Fenster ziehst du an der Wand entlang, Möbel und Geräte frei. Sich überschneidende Räume werden rot markiert.
+- **Rechts:** die Eigenschaften der Auswahl (Boden, Außenbereich, Breite, Tiefe, Position, Wand, Sensor, Drehen, Kopieren, Löschen) und die isometrische Vorschau. Bei einem Raum zusätzlich „Bereich in Home Assistant“: Name, verknüpfter Bereich, Etage des Bereichs und „Bereich öffnen“. Ist nichts gewählt: „Maße der Etage“.
 - **Tasten:** Entf löscht, R dreht, Pfeile verschieben, Escape hebt die Auswahl auf.
 - **Oben:** Etage wählen, „Automatisch anordnen“, „Verwerfen“, „Speichern“. Erst „Speichern“ übernimmt die Änderungen.
 
@@ -111,7 +119,7 @@ Alles hier sind die normalen Etagen und Bereiche von Home Assistant. Was du anle
 
 ## Bilder
 
-Die Bilder zeigen 0.3.0 mit erfundenen Testdaten.
+Die Bilder zeigen 0.3.0 und den Editor aus 0.4.0 mit erfundenen Testdaten.
 
 | Übersicht | Erdgeschoss mit Warnung |
 |---|---|
@@ -236,7 +244,9 @@ Alle Funktionen bleiben ohne Abo, Folgen oder Spende nutzbar.
 
 ## Bekannte Einschränkungen
 
-- **Ungeprüft an echter Installation:** 0.3.0 lief nur gegen Testdaten (Browser) und die Home-Assistant-Testumgebung. Darstellung, Bedienung und Leistung auf echten Dashboards und älteren Wandtablets sind noch nicht bestätigt.
+- **Ungeprüft an echter Installation:** 0.4.0 lief nur gegen Testdaten (Browser) und die Home-Assistant-Testumgebung. Darstellung, Bedienung und Leistung auf echten Dashboards und älteren Wandtablets sind noch nicht bestätigt.
+- Ändern sich die Maße der Etage, wachsen alle Räume im gleichen Verhältnis; Möbel behalten ihre Größe und rücken nur mit.
+- Umbenennen, Verschieben auf eine andere Etage und „Bereich hierher holen“ wirken sofort in Home Assistant, nicht erst mit „Speichern“.
 - Räume sind Rechtecke. L-förmige Räume setzt du aus zwei Bereichen zusammen oder lässt eine Ecke leer. Keine Dachschrägen, keine Treppenlöcher, eine feste Blickrichtung (kein Drehen der Ansicht).
 - Überschneiden sich Räume, sehen die Wände dort unsauber aus; der Editor markiert das rot.
 - Große Etagen mit vielen Möbeln brauchen mehr Rechenzeit beim Zeichnen. Auf älteren Wandtablets noch nicht gemessen.
@@ -256,6 +266,7 @@ Alle Funktionen bleiben ohne Abo, Folgen oder Spende nutzbar.
 
 | Version | Änderungen |
 |---|---|
+| **0.4.0** | Raummaße nachträglich ändern (Felder und Griffe an jeder Kante, Maße im Raum), Maße der ganzen Etage ändern, Räume im Editor mit den Bereichen von Home Assistant verknüpfen (umbenennen, zuordnen, Etage wechseln, öffnen, vorhandenen Bereich holen). Experimentell. |
 | **0.3.0** | Die Karte zeichnet die Etagen selbst isometrisch (Wände, Böden, Möbel, Türen, Fenster, Glasgeländer); Grundriss-Editor; automatische Anordnung und Einrichtung; offene Fenster orange, LED-Streifen an der Wand. Raumfotos, Galerie und Bild-Upload entfernt. Experimentell. |
 | **0.2.0** | Etagen und Räume in der Karte und im Karten-Editor anlegen, umbenennen, verschieben und löschen; Raumbild per Galerie oder Hochladen. Experimentell. |
 | **0.1.0** | Erste Version (nicht veröffentlicht): Etagen als Reiter, Übersicht, Raumbilder, Licht live, Symbole mit Tippen/Halten, Positionen per Ziehen, Raum-Fenster, Wetter, Warnungen, Status-Filter, Deutsch/Englisch/Niederländisch. Alles experimentell. |
@@ -266,7 +277,7 @@ Jede `.py`-, `.js`- und `.yaml`-Datei trägt in Zeile 1 die SHA256-Prüfsumme ih
 
 | Datei | SHA256 |
 |---|---|
-| `custom_components/smarter_grundriss/manifest.json` | `d440ecc1b61935c5cb29d41233b56a39f12b3a179d08293eee2f6ec0355462b7` |
+| `custom_components/smarter_grundriss/manifest.json` | `5868666250d01956998f2c4bce05a28e5ce01b894571214de8b8f4233dc75c5a` |
 | `custom_components/smarter_grundriss/strings.json` | `8bb3369f84d713b9445d737c7f4af9909c0051aa278b6770a4dc0e802a39255a` |
 | `custom_components/smarter_grundriss/translations/de.json` | `8bb3369f84d713b9445d737c7f4af9909c0051aa278b6770a4dc0e802a39255a` |
 | `custom_components/smarter_grundriss/translations/en.json` | `b47f8efdaa96e7af3d4d6b6c8213b7113d280f4a99165e1d1f6d9e7974c82d2d` |

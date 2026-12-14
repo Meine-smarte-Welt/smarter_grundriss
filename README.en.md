@@ -18,12 +18,14 @@
 
 Smarter Grundriss shows your home as a living floor plan on the dashboard. Every floor from Home Assistant becomes a tab, and the card draws it itself in an isometric view: white walls, wooden floors, furniture, doors and windows, cut-away front walls. Lights glow in their colour, rooms without light go dark, open windows turn orange, smoke and water detectors make the room pulse red, and the current weather drifts over terraces and balconies. Nothing to draw: the card arranges and furnishes the rooms automatically, and the floor plan editor lets you arrange them yourself.
 
-> **Everything experimental.** 0.3.0 was tested with invented test data in a browser and in the Home Assistant test environment, not yet on a real installation. Feedback helps: hover or tap “Experimental” in the card, then ✓ or ✕.
+> **Everything experimental.** 0.4.0 was tested with invented test data in a browser and in the Home Assistant test environment, not yet on a real installation. Feedback helps: hover or tap “Experimental” in the card, then ✓ or ✕.
 
 ## Features
 
 - **Isometric floors drawn by the card**: rooms side by side to scale, tall back walls with windows, low cut-away front walls, doors as openings, wood, tile, concrete, decking or carpet floors and 28 pieces of furniture. Outdoor areas get a glass railing. No photos, no image files.
 - **Floor plan editor** (“Edit” on a floor tab, Settings → “Edit floor plan” or the card editor): drag rooms (they snap to neighbours), resize them, set the floor type, add doors and windows and link them to sensors, add, rotate and copy furniture, place devices. Isometric preview next to it. Stored in Home Assistant.
+- **Room and floor dimensions** (new in 0.4.0): change a room's width, depth and position in metres (5 cm steps) or drag the handle on any edge; the size is shown inside the room. With nothing selected, “Floor size” scales the whole floor.
+- **Linked to Home Assistant areas** (new in 0.4.0): in the editor, rename the area, link the rectangle to another area, move the area to another floor, open it in Home Assistant, or pull an existing area from another floor into the plan.
 - **Automatic layout**: without a saved plan, rooms are placed in rows, outdoor areas at the front, and furnished to match their name.
 - **Create floors and rooms in the card** (Settings → “Floors and rooms”, also in the visual card editor). These are Home Assistant's own floors and areas.
 - **Floors as tabs**, sorted by level; areas without a floor under “Other rooms”. Each tab can be hidden in the card editor.
@@ -38,7 +40,7 @@ Smarter Grundriss shows your home as a living floor plan on the dashboard. Every
 
 ## Pictures
 
-Pictures show 0.3.0 with invented test data.
+Pictures show 0.3.0 and the 0.4.0 editor with invented test data.
 
 | Overview | Ground floor with alert |
 |---|---|
@@ -64,12 +66,13 @@ Everything stays in your Home Assistant except the version check at `api.github.
 
 ## Known limitations
 
-Not yet tested on a real installation. Rooms are rectangles, one fixed viewing direction, no sloped roofs. Overlapping rooms look untidy (the editor marks them red). Positions from 0.2.0 (percent on the photos) are not carried over. Devices are still assigned to rooms in Home Assistant itself. Dutch texts are not reviewed by native speakers.
+Not yet tested on a real installation. Changing the floor size scales all rooms proportionally; furniture keeps its size. Renaming or moving an area takes effect in Home Assistant immediately, not only on “Save”. Rooms are rectangles, one fixed viewing direction, no sloped roofs. Overlapping rooms look untidy (the editor marks them red). Positions from 0.2.0 (percent on the photos) are not carried over. Devices are still assigned to rooms in Home Assistant itself. Dutch texts are not reviewed by native speakers.
 
 ## Version history
 
 | Version | Changes |
 |---|---|
+| **0.4.0** | Change room dimensions afterwards (fields and handles on every edge, size shown in the room), change the size of the whole floor, link rooms in the editor with Home Assistant areas (rename, link, change floor, open, pull in an existing area). Experimental. |
 | **0.3.0** | The card draws the floors itself in isometric view; floor plan editor; automatic layout and furniture; open windows in orange, LED strips on the wall. Room photos, gallery and picture upload removed. Experimental. |
 | **0.2.0** | Create, rename, move and delete floors and rooms in the card and the card editor; room picture from a gallery or upload (removed in 0.3.0). Experimental. |
 | **0.1.0** | First version (not released). |

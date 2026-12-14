@@ -1,9 +1,9 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): b54639d3b3ce8902eee249980c42c3e2c2d43e352ec9e7c24f71d540c8b61332
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): c5cd1aab59b6c74df6e77c9e50e0d2b4b6c78f40bb2ba1f4dc7aeabfb7ce94c4
 /* Smarter Grundriss – Grundriss-Karte für Home Assistant von „Meine smarte Welt“.
    Geschosse als Reiter, Räume als isometrische Bilder, live mit Licht, Fenstern, Wetter und Warnungen.
    Etagen, Bereiche und Entitäten kommen aus Home Assistant; Positionen und Raumbilder speichert die Integration. */
 
-const CARD_VERSION = "0.3.0";
+const CARD_VERSION = "0.4.0";
 const DOMAIN = "smarter_grundriss";
 const PROJEKT = "smarter_grundriss";
 const BASE = "/smarter_grundriss_files";
@@ -1481,7 +1481,7 @@ class GrundrissVerwaltung {
 
 const PLAN_TEXTE = {
   de: {
-    pe_plans: "Gespeicherte Grundrisse", pe_overlap: "Rot markierte Räume überschneiden sich. Schiebe sie auseinander, damit die Wände sauber gezeichnet werden.", pe_title: "Grundriss bearbeiten", pe_open: "Grundriss-Editor öffnen", pe_edit: "Bearbeiten",
+    pe_plans: "Gespeicherte Grundrisse", pe_link: "Bereich in Home Assistant", pe_link_hint: "Jeder Raum im Grundriss ist ein Bereich in Home Assistant. Name und Etage änderst du hier direkt dort.", pe_area_name: "Name des Bereichs", pe_area: "Verknüpfter Bereich (tauscht die Fläche)", pe_area_floor: "Etage des Bereichs", pe_pos_x: "Abstand links (m)", pe_pos_y: "Abstand hinten (m)", pe_size_hint: "Maße in Metern eintippen und mit Enter bestätigen, oder im Plan an den orangefarbenen Griffen ziehen.", pe_floor_size: "Maße der Etage", pe_floor_size_hint: "Außenmaße aller Räume zusammen. Neue Werte vergrößern oder verkleinern alle Räume anteilig, Möbel und Geräte wandern mit.", pe_help: "Bedienung", pe_fetch_area: "Vorhandenen Bereich hierher holen …", pe_fetch_hint: "Bereich aus Home Assistant auf diese Etage holen", pe_overlap: "Rot markierte Räume überschneiden sich. Schiebe sie auseinander, damit die Wände sauber gezeichnet werden.", pe_title: "Grundriss bearbeiten", pe_open: "Grundriss-Editor öffnen", pe_edit: "Bearbeiten",
     pe_hint: "Ordne die Räume jeder Etage an, setze Türen, Fenster und Möbel und lege fest, wo die Geräte im Raum stehen. Die Karte zeichnet daraus die isometrische Ansicht.",
     pe_local: "Die Integration ist nicht eingerichtet. Der Grundriss wird nur in diesem Browser gespeichert.",
     pe_auto_hint: "Die Räume sind automatisch angeordnet. Im Grundriss-Editor ordnest du sie selbst an.",
@@ -1500,7 +1500,7 @@ const PLAN_TEXTE = {
     fl_holz: "Holz", fl_fliese: "Fliesen", fl_beton: "Beton", fl_terrasse: "Terrassendielen", fl_teppich: "Teppich",
   },
   en: {
-    pe_plans: "Saved floor plans", pe_overlap: "Rooms marked red overlap. Move them apart so the walls are drawn cleanly.", pe_title: "Edit floor plan", pe_open: "Open floor plan editor", pe_edit: "Edit",
+    pe_plans: "Saved floor plans", pe_link: "Area in Home Assistant", pe_link_hint: "Every room in the floor plan is an area in Home Assistant. Name and floor changed here are changed there directly.", pe_area_name: "Area name", pe_area: "Linked area (swaps the space)", pe_area_floor: "Floor of the area", pe_pos_x: "Distance left (m)", pe_pos_y: "Distance back (m)", pe_size_hint: "Type the size in metres and press Enter, or drag the orange handles in the plan.", pe_floor_size: "Floor size", pe_floor_size_hint: "Outer size of all rooms together. New values enlarge or shrink all rooms proportionally, furniture and devices move along.", pe_help: "How to use", pe_fetch_area: "Bring an existing area here …", pe_fetch_hint: "Move an area from Home Assistant to this floor", pe_overlap: "Rooms marked red overlap. Move them apart so the walls are drawn cleanly.", pe_title: "Edit floor plan", pe_open: "Open floor plan editor", pe_edit: "Edit",
     pe_hint: "Arrange the rooms of each floor, place doors, windows and furniture and set where the devices sit in the room. The card draws the isometric view from it.",
     pe_local: "The integration is not set up. The floor plan is only saved in this browser.",
     pe_auto_hint: "The rooms are arranged automatically. Arrange them yourself in the floor plan editor.",
@@ -1519,7 +1519,7 @@ const PLAN_TEXTE = {
     fl_holz: "Wood", fl_fliese: "Tiles", fl_beton: "Concrete", fl_terrasse: "Decking", fl_teppich: "Carpet",
   },
   nl: {
-    pe_plans: "Opgeslagen plattegronden", pe_overlap: "Rood gemarkeerde ruimtes overlappen. Schuif ze uit elkaar zodat de wanden netjes worden getekend.", pe_title: "Plattegrond bewerken", pe_open: "Plattegrond-editor openen", pe_edit: "Bewerken",
+    pe_plans: "Opgeslagen plattegronden", pe_link: "Ruimte in Home Assistant", pe_link_hint: "Elke ruimte in de plattegrond is een ruimte in Home Assistant. Naam en verdieping wijzig je hier direct daar.", pe_area_name: "Naam van de ruimte", pe_area: "Gekoppelde ruimte (wisselt het vlak)", pe_area_floor: "Verdieping van de ruimte", pe_pos_x: "Afstand links (m)", pe_pos_y: "Afstand achter (m)", pe_size_hint: "Typ de maten in meters en druk op Enter, of sleep aan de oranje grepen in de plattegrond.", pe_floor_size: "Maten van de verdieping", pe_floor_size_hint: "Buitenmaten van alle ruimtes samen. Nieuwe waarden vergroten of verkleinen alle ruimtes naar verhouding, meubels en apparaten schuiven mee.", pe_help: "Bediening", pe_fetch_area: "Bestaande ruimte hierheen halen …", pe_fetch_hint: "Ruimte uit Home Assistant naar deze verdieping halen", pe_overlap: "Rood gemarkeerde ruimtes overlappen. Schuif ze uit elkaar zodat de wanden netjes worden getekend.", pe_title: "Plattegrond bewerken", pe_open: "Plattegrond-editor openen", pe_edit: "Bewerken",
     pe_hint: "Rangschik de ruimtes van elke verdieping, plaats deuren, ramen en meubels en bepaal waar de apparaten in de ruimte staan. De kaart tekent daaruit de isometrische weergave.",
     pe_local: "De integratie is niet ingesteld. De plattegrond wordt alleen in deze browser opgeslagen.",
     pe_auto_hint: "De ruimtes zijn automatisch gerangschikt. In de plattegrond-editor rangschik je ze zelf.",
@@ -1607,6 +1607,12 @@ label.haken{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
 .r text{font-size:.36px;fill:#3a332c;pointer-events:none;font-weight:600}
 .sel rect.boden,.sel>rect,.sel>line,.sel>circle{stroke:#ed8c2a!important;stroke-width:.1!important}
 .griff{fill:#ed8c2a;cursor:nwse-resize}
+.kante{fill:#ed8c2a;fill-opacity:.85}
+.kante.e,.kante.w{cursor:ew-resize}
+.kante.n,.kante.s{cursor:ns-resize}
+.r text.mass{font-size:.26px;font-weight:400;fill:#5f554a}
+.etagenmass rect{fill:none;stroke:#3b6642;stroke-width:.04;stroke-dasharray:.25 .15;pointer-events:none}
+.etagenmass text{font-size:.3px;fill:#3b6642;font-weight:600;pointer-events:none}
 .it rect{fill:rgba(80,86,96,.22);stroke:#505660;stroke-width:.03;cursor:move}
 .it line{stroke:#505660;stroke-width:.08}
 .it text{font-size:.22px;fill:#2f3338;pointer-events:none}
@@ -1796,6 +1802,16 @@ class GrundrissEditor {
       inp.addEventListener("keydown", e => { if (e.key === "Enter") add.click(); });
       L.append(h("div", { class: "reihe" }, inp, add));
     }
+    if (!f.rest) {
+      const others = Object.values(this.host.hass().areas || {}).filter(a => a.floor_id !== f.id)
+        .sort((a, b) => String(a.name).localeCompare(String(b.name), lang));
+      if (others.length) {
+        const pick = h("select", { "aria-label": this.t("pe_fetch_area") }, h("option", { value: "" }, this.t("pe_fetch_area")),
+          ...others.map(a => h("option", { value: a.area_id }, `${a.name}${a.floor_id && this.host.hass().floors?.[a.floor_id] ? ` (${this.host.hass().floors[a.floor_id].name})` : ""}`)));
+        pick.addEventListener("change", () => { if (pick.value) this.ws({ type: "config/area_registry/update", area_id: pick.value, floor_id: f.id }); });
+        L.append(h("label", { class: "feld" }, this.t("pe_fetch_hint"), pick));
+      }
+    }
     L.append(h("h4", {}, this.t("pe_furniture")));
     const grid = h("div", { class: "moebel" });
     for (const t of Object.keys(FURNITURE)) {
@@ -1881,9 +1897,17 @@ class GrundrissEditor {
       s.push(`<g class="r ${r.aussen ? "aus" : ""} ${room?.hidden ? "versteckt" : ""} ${over.has(i) ? "ueber" : ""} ${on ? "sel" : ""}" data-k="room" data-i="${i}">`
         + `<rect class="boden" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.d}" fill="${ED_FLOOR_FILL[r.boden] || ED_FLOOR_FILL.holz}"/>`
         + `<text x="${r.x + 0.15}" y="${r.y + 0.45}">${esc(room?.name || r.area)}</text>`
-        + (on ? `<rect class="griff" data-k="size" data-i="${i}" x="${r.x + r.w - 0.22}" y="${r.y + r.d - 0.22}" width="0.44" height="0.44" rx="0.08"/>` : "")
+        + `<text class="mass" x="${r.x + 0.15}" y="${r.y + 0.78}">${esc(`${this.fmt(r.w)} × ${this.fmt(r.d)} m`)}</text>`
+        + (on ? [["e", r.x + r.w, r.y + r.d / 2], ["s", r.x + r.w / 2, r.y + r.d], ["w", r.x, r.y + r.d / 2], ["n", r.x + r.w / 2, r.y]]
+          .map(([e, x, y]) => `<rect class="kante ${e}" data-k="edge" data-e="${e}" data-i="${i}" x="${x - (e === "e" || e === "w" ? 0.12 : 0.4)}" y="${y - (e === "n" || e === "s" ? 0.12 : 0.4)}" width="${e === "e" || e === "w" ? 0.24 : 0.8}" height="${e === "n" || e === "s" ? 0.24 : 0.8}" rx="0.06"/>`).join("")
+          + `<rect class="griff" data-k="size" data-i="${i}" x="${r.x + r.w - 0.22}" y="${r.y + r.d - 0.22}" width="0.44" height="0.44" rx="0.08"/>` : "")
         + `</g>`);
     });
+    // Außenmaße der Etage
+    const bb = this.floorBox();
+    if (bb) s.push(`<g class="etagenmass"><rect x="${bb.x}" y="${bb.y}" width="${bb.w}" height="${bb.d}"/>`
+      + `<text x="${bb.x + bb.w / 2}" y="${bb.y - 0.12}" text-anchor="middle">${esc(`${this.fmt(bb.w)} m`)}</text>`
+      + `<text transform="translate(${bb.x - 0.12} ${bb.y + bb.d / 2}) rotate(-90)" text-anchor="middle">${esc(`${this.fmt(bb.d)} m`)}</text></g>`);
     const lang = this.host.lang();
     this.plan.items.forEach((it, i) => {
       const on = this.sel?.k === "item" && this.sel.i === i;
@@ -1917,6 +1941,49 @@ class GrundrissEditor {
     svg.innerHTML = s.join("");
   }
 
+  /** Außenmaße der Etage (umschließendes Rechteck aller Räume). */
+  floorBox() {
+    const R = this.plan?.rooms || [];
+    if (!R.length) return null;
+    const x = Math.min(...R.map(r => r.x)), y = Math.min(...R.map(r => r.y));
+    return { x, y, w: rnd(Math.max(...R.map(r => r.x + r.w)) - x), d: rnd(Math.max(...R.map(r => r.y + r.d)) - y) };
+  }
+
+  /** Ganze Etage auf neue Außenmaße bringen: Räume wachsen oder schrumpfen anteilig, Möbel und Geräte wandern mit. */
+  scaleFloor(w, d) {
+    const bb = this.floorBox();
+    if (!bb || bb.w <= 0 || bb.d <= 0) return;
+    const sx = w / bb.w, sy = d / bb.d;
+    const fx = x => bb.x + (x - bb.x) * sx, fy = y => bb.y + (y - bb.y) * sy;
+    for (const it of this.plan.items) {
+      const cx = it.x + it.w / 2, cy = it.y + it.d / 2;
+      it.x = rnd(Math.max(0, fx(cx) - it.w / 2)); it.y = rnd(Math.max(0, fy(cy) - it.d / 2));
+    }
+    for (const [id, p] of Object.entries(this.plan.devices)) this.plan.devices[id] = [rnd(fx(p[0])), rnd(fy(p[1]))];
+    for (const r of this.plan.rooms) {
+      const x1 = fx(r.x + r.w), y1 = fy(r.y + r.d);
+      r.x = rnd(fx(r.x)); r.y = rnd(fy(r.y)); r.w = rnd(Math.max(1, x1 - r.x)); r.d = rnd(Math.max(1, y1 - r.y));
+    }
+    this.changed();
+  }
+
+  /** Raumgröße ändern; Möbel und Geräte, die dann außerhalb lägen, rücken in den Raum. */
+  resizeRoom(r, w, d) {
+    const old = { ...r };
+    r.w = rnd(w); r.d = rnd(d);
+    for (const it of this.plan.items) {
+      if (!inRect(old, it.x + it.w / 2, it.y + it.d / 2)) continue;
+      it.x = rnd(Math.max(r.x, Math.min(r.x + r.w - it.w, it.x))); it.y = rnd(Math.max(r.y, Math.min(r.y + r.d - it.d, it.y)));
+    }
+    for (const [id, p] of Object.entries(this.plan.devices)) if (inRect(old, ...p)) this.plan.devices[id] = [rnd(Math.min(r.x + r.w - 0.2, p[0])), rnd(Math.min(r.y + r.d - 0.2, p[1]))];
+    this.changed(false);
+  }
+
+  async ws(msg) {
+    try { await this.host.hass().callWS(msg); this.toast(this.t("v_done")); return true; }
+    catch (e) { this.toast(this.t("v_failed", { e: e?.message || e }), true); return false; }
+  }
+
   /** Räume, die sich überschneiden (Index). */
   overlaps() {
     const out = new Set(), R = this.plan.rooms;
@@ -1944,7 +2011,7 @@ class GrundrissEditor {
       const k = g.dataset.k, i = Number(g.dataset.i), id = g.dataset.id;
       const start = this.toPlan(ev);
       let orig = null;
-      if (k === "room" || k === "size") {
+      if (k === "room" || k === "size" || k === "edge") {
         const r = this.plan.rooms[i];
         orig = { r: { ...r }, items: this.plan.items.map((it, j) => inRect(r, it.x + it.w / 2, it.y + it.d / 2) ? [j, it.x, it.y] : null).filter(Boolean),
           dev: Object.entries(this.plan.devices).filter(([, p]) => inRect(r, ...p)).map(([d, p]) => [d, ...p]) };
@@ -1953,7 +2020,7 @@ class GrundrissEditor {
       else if (k === "opening") { orig = { ...this.plan.openings[i] }; this.sel = { k, i }; }
       else if (k === "device") { orig = [...this.plan.devices[id]]; this.sel = { k, id }; }
       svg.setPointerCapture(ev.pointerId);
-      this.drag = { k, i, id, start, orig, moved: false, pid: ev.pointerId };
+      this.drag = { k, i, id, e: g.dataset.e, start, orig, moved: false, pid: ev.pointerId };
       this.drawPlan(); this.renderProps(); this.renderPalette();
     });
     svg.addEventListener("pointermove", ev => {
@@ -1980,6 +2047,12 @@ class GrundrissEditor {
         r.x = rnd(nx); r.y = rnd(ny);
         for (const [j, x, y] of d.orig.items) { this.plan.items[j].x = rnd(x + mx); this.plan.items[j].y = rnd(y + my); }
         for (const [id, x, y] of d.orig.dev) this.plan.devices[id] = [rnd(x + mx), rnd(y + my)];
+      } else if (d.k === "edge") {
+        const r = this.plan.rooms[d.i], o = d.orig.r;
+        if (d.e === "e") r.w = rnd(Math.max(1, Math.min(W - r.x, snap(o.w + dx, 0.05))));
+        else if (d.e === "s") r.d = rnd(Math.max(1, Math.min(D - r.y, snap(o.d + dy, 0.05))));
+        else if (d.e === "w") { const nx = Math.max(0, Math.min(o.x + o.w - 1, snap(o.x + dx, 0.05))); r.x = rnd(nx); r.w = rnd(o.x + o.w - nx); }
+        else { const ny = Math.max(0, Math.min(o.y + o.d - 1, snap(o.y + dy, 0.05))); r.y = rnd(ny); r.d = rnd(o.y + o.d - ny); }
       } else if (d.k === "size") {
         const r = this.plan.rooms[d.i];
         r.w = rnd(Math.max(1, Math.min(W - r.x, snap(d.orig.r.w + dx, 0.25))));
@@ -2068,20 +2141,62 @@ class GrundrissEditor {
     const lang = this.host.lang();
     const sides = ["n", "e", "s", "w"].map(x => [x, this.t(`pe_side_${x}`)]);
     if (this.overlaps().size) R.append(h("div", { class: "warn" }, this.t("pe_overlap")));
-    if (!s) R.append(h("div", { class: "hinweis" }, this.t("pe_none")));
+    if (!s) {
+      const bb = this.floorBox();
+      R.append(h("h4", {}, this.t("pe_floor_size")));
+      if (bb) {
+        R.append(h("div", { class: "hinweis" }, this.t("pe_floor_size_hint")),
+          h("div", { class: "reihe" }, this.num(this.t("pe_width"), bb.w, v => this.scaleFloor(v, bb.d), 0.05, 1),
+            this.num(this.t("pe_depth"), bb.d, v => this.scaleFloor(bb.w, v), 0.05, 1)));
+      }
+      R.append(h("h4", {}, this.t("pe_help")), h("div", { class: "hinweis" }, this.t("pe_none")));
+    }
     else if (s.k === "room") {
       const r = this.plan.rooms[s.i];
       if (!r) { this.sel = null; return this.renderProps(); }
       const room = this.roomOf(r.area);
-      R.append(h("h4", {}, this.t("pe_room")), h("div", { class: "reihe" }, icon(room?.icon || "mdi:texture-box"), h("b", {}, room?.name || r.area)),
+      const f = this.floor();
+      // Verknüpfung mit dem Bereich in Home Assistant
+      const name = h("input", { type: "text", ".value": room?.name || "", "aria-label": this.t("pe_area_name") });
+      const saveName = () => { const n = name.value.trim(); if (n && n !== room?.name) this.ws({ type: "config/area_registry/update", area_id: r.area, name: n }); };
+      name.addEventListener("change", saveName);
+      name.addEventListener("keydown", e => { if (e.key === "Enter") name.blur(); });
+      R.append(h("h4", {}, this.t("pe_link")), h("div", { class: "hinweis" }, this.t("pe_link_hint")),
+        h("label", { class: "feld" }, this.t("pe_area_name"), name),
+        this.selectField(this.t("pe_area"), this.plan.rooms.map(x => [x.area, this.roomOf(x.area)?.name || x.area]), r.area, v => {
+          // Fläche mit einem anderen Bereich dieser Etage tauschen
+          const other = this.plan.rooms.find(x => x.area === v);
+          if (!other || other === r) return;
+          const geo = k => ({ x: k.x, y: k.y, w: k.w, d: k.d, boden: k.boden, aussen: k.aussen });
+          const a = geo(r), b = geo(other);
+          Object.assign(r, b); Object.assign(other, a);
+          if (!r.aussen) delete r.aussen; if (!other.aussen) delete other.aussen;
+          [r.area, other.area] = [other.area, r.area];
+          [r.x, r.y, r.w, r.d, r.boden] = [a.x, a.y, a.w, a.d, a.boden]; [other.x, other.y, other.w, other.d, other.boden] = [b.x, b.y, b.w, b.d, b.boden];
+          r.aussen = a.aussen; other.aussen = b.aussen;
+          if (!r.aussen) delete r.aussen; if (!other.aussen) delete other.aussen;
+          for (const o of this.plan.openings) { if (o.area === r.area) o.area = other.area; else if (o.area === other.area) o.area = r.area; }
+          this.sel = { k: "room", i: this.plan.rooms.indexOf(other) };
+          this.changed();
+        }),
+        f.rest ? null : this.selectField(this.t("pe_area_floor"), Object.values(this.host.hass().floors || {}).map(x => [x.floor_id, x.name]), f.id, v => {
+          if (v !== f.id) this.ws({ type: "config/area_registry/update", area_id: r.area, floor_id: v });
+        }),
+        h("div", { class: "reihe" }, h("a", { class: "btn small", href: `/config/areas/area/${encodeURIComponent(r.area)}`, onclick: e => {
+          e.preventDefault(); this.close(); history.pushState(null, "", `/config/areas/area/${encodeURIComponent(r.area)}`); window.dispatchEvent(new CustomEvent("location-changed"));
+        } }, icon("mdi:open-in-new"), this.t("open_area"))),
+        h("h4", {}, this.t("pe_room")),
         this.selectField(this.t("pe_floor_type"), PLAN_FLOORS.map(x => [x, this.t(`fl_${x}`)]), r.boden, v => { r.boden = v; this.changed(false); }));
       const out = h("input", { type: "checkbox", ".checked": !!r.aussen });
       out.addEventListener("change", () => { r.aussen = out.checked; if (out.checked && r.boden === "holz") r.boden = "terrasse"; this.changed(false); });
       const hid = h("input", { type: "checkbox", ".checked": !!room?.hidden });
       hid.addEventListener("change", () => { this.host.saveRoom(r.area, { ...(this.host.layout()?.rooms?.[r.area] || {}), hidden: hid.checked }); });
       R.append(h("label", { class: "haken" }, out, this.t("pe_outdoor")), h("label", { class: "haken" }, hid, this.t("hidden_room")),
-        h("div", { class: "reihe" }, this.num(this.t("pe_width"), r.w, v => { r.w = rnd(v); this.changed(false); }, 0.25, 1),
-          this.num(this.t("pe_depth"), r.d, v => { r.d = rnd(v); this.changed(false); }, 0.25, 1)));
+        h("div", { class: "reihe" }, this.num(this.t("pe_width"), r.w, v => this.resizeRoom(r, v, r.d), 0.05, 1),
+          this.num(this.t("pe_depth"), r.d, v => this.resizeRoom(r, r.w, v), 0.05, 1)),
+        h("div", { class: "reihe" }, this.num(this.t("pe_pos_x"), r.x, v => { this.moveRoom(r, v - r.x, 0); this.changed(false); }, 0.05, 0),
+          this.num(this.t("pe_pos_y"), r.y, v => { this.moveRoom(r, 0, v - r.y); this.changed(false); }, 0.05, 0)),
+        h("div", { class: "hinweis" }, this.t("pe_size_hint")));
       const side = h("select", { "aria-label": this.t("pe_side") }, ...sides.map(([v, l]) => h("option", { value: v }, l)));
       side.value = "s";
       R.append(h("label", { class: "feld" }, this.t("pe_side"), side), h("div", { class: "reihe" },

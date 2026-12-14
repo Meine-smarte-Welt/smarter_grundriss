@@ -1,11 +1,11 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): b7328a50713a1d3742f1104f04e446531a0ba953c8ec4750accde1cef5c63d3d
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): c1b4b0bd94dd65de6ab31d7ae4483e45220885ec9f41238d6144d64793cc4e6c
 """Konstanten fuer Smarter Grundriss."""
 
 from __future__ import annotations
 
 DOMAIN = "smarter_grundriss"
 NAME = "Smarter Grundriss"
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 GITHUB_REPO = "Meine-smarte-Welt/smarter_grundriss"
 RELEASES_URL = f"https://github.com/{GITHUB_REPO}/releases"
 
