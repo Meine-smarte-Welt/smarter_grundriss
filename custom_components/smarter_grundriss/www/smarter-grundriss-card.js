@@ -1,9 +1,9 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): fe91bcee6dc5684d0b7bc202b4641eaf4f4a20635bfbd9a6367e31a1bf45577c
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 2753424efba8572ba5e668fb44a1c9ab7f7fd3de41827abd70e2900530f34d1a
 /* Smarter Grundriss – Grundriss-Karte für Home Assistant von „Meine smarte Welt“.
    Geschosse als Reiter, Räume als isometrische Bilder, live mit Licht, Fenstern, Wetter und Warnungen.
    Etagen, Bereiche und Entitäten kommen aus Home Assistant; Positionen und Raumbilder speichert die Integration. */
 
-const CARD_VERSION = "0.1.0";
+const CARD_VERSION = "0.2.0";
 const DOMAIN = "smarter_grundriss";
 const PROJEKT = "smarter_grundriss";
 const BASE = "/smarter_grundriss_files";
@@ -17,9 +17,9 @@ const LOCAL_LAYOUT_KEY = "smarter_grundriss_layout";
 const I18N = {
   de: {
     title: "Grundriss", overview: "Übersicht", settings: "Einstellungen", unassigned: "Weitere Räume",
-    rooms: "{n} Räume", room1: "1 Raum", no_rooms: "Auf dieser Etage gibt es noch keine Bereiche.",
-    no_floors: "Lege in Home Assistant unter Einstellungen → Bereiche, Etiketten & Zonen Etagen an und ordne ihnen Bereiche zu. Bis dahin stehen alle Bereiche unter „Weitere Räume“.",
-    no_areas: "Es gibt noch keine Bereiche in Home Assistant.",
+    rooms: "{n} Räume", room1: "1 Raum", no_rooms: "Auf dieser Etage gibt es noch keine Räume. Lege sie unter Einstellungen → „Etagen und Räume“ an.",
+    no_floors: "Es gibt noch keine Etagen. Lege sie hier unter Einstellungen → „Etagen und Räume“ an und ordne ihnen die Räume zu. Bis dahin stehen alle Räume unter „Weitere Räume“.",
+    no_areas: "Es gibt noch keine Räume. Lege sie unter Einstellungen → „Etagen und Räume“ an.",
     lights_on: "Lichter an", open: "offen", motion: "Bewegung", alarms: "Warnungen", temp_avg: "Ø Temperatur",
     filter_none: "Keine Räume passen zum Filter „{f}“.", filter_hits: "Räume mit „{f}“",
     alarm_title: "{what} – {room}", show: "Zeigen", rain_open: "Fenster offen bei {w}: {rooms}",
@@ -53,9 +53,9 @@ const I18N = {
   },
   en: {
     title: "Floor plan", overview: "Overview", settings: "Settings", unassigned: "Other rooms",
-    rooms: "{n} rooms", room1: "1 room", no_rooms: "There are no areas on this floor yet.",
-    no_floors: "Create floors in Home Assistant under Settings → Areas, labels & zones and assign areas to them. Until then all areas are listed under “Other rooms”.",
-    no_areas: "There are no areas in Home Assistant yet.",
+    rooms: "{n} rooms", room1: "1 room", no_rooms: "There are no rooms on this floor yet. Add them under Settings → “Floors and rooms”.",
+    no_floors: "There are no floors yet. Create them here under Settings → “Floors and rooms” and assign the rooms. Until then all rooms are listed under “Other rooms”.",
+    no_areas: "There are no rooms yet. Create them under Settings → “Floors and rooms”.",
     lights_on: "Lights on", open: "open", motion: "Motion", alarms: "Alerts", temp_avg: "Avg. temperature",
     filter_none: "No rooms match the filter “{f}”.", filter_hits: "Rooms with “{f}”",
     alarm_title: "{what} – {room}", show: "Show", rain_open: "Window open during {w}: {rooms}",
@@ -89,9 +89,9 @@ const I18N = {
   },
   nl: {
     title: "Plattegrond", overview: "Overzicht", settings: "Instellingen", unassigned: "Overige ruimtes",
-    rooms: "{n} ruimtes", room1: "1 ruimte", no_rooms: "Op deze verdieping zijn nog geen ruimtes.",
-    no_floors: "Maak in Home Assistant onder Instellingen → Ruimtes, labels & zones verdiepingen aan en wijs er ruimtes aan toe. Tot dan staan alle ruimtes onder „Overige ruimtes”.",
-    no_areas: "Er zijn nog geen ruimtes in Home Assistant.",
+    rooms: "{n} ruimtes", room1: "1 ruimte", no_rooms: "Op deze verdieping zijn nog geen ruimtes. Maak ze aan onder Instellingen → „Verdiepingen en ruimtes”.",
+    no_floors: "Er zijn nog geen verdiepingen. Maak ze hier aan onder Instellingen → „Verdiepingen en ruimtes” en wijs de ruimtes toe. Tot dan staan alle ruimtes onder „Overige ruimtes”.",
+    no_areas: "Er zijn nog geen ruimtes. Maak ze aan onder Instellingen → „Verdiepingen en ruimtes”.",
     lights_on: "Lampen aan", open: "open", motion: "Beweging", alarms: "Waarschuwingen", temp_avg: "Gem. temperatuur",
     filter_none: "Geen ruimtes passen bij het filter „{f}”.", filter_hits: "Ruimtes met „{f}”",
     alarm_title: "{what} – {room}", show: "Tonen", rain_open: "Raam open bij {w}: {rooms}",
@@ -380,6 +380,8 @@ const EXPERIMENTAL = [
     label: { de: "Lichtschein in Lampenfarbe, dunkle Räume bei Licht aus", en: "Light glow in the lamp colour, dark rooms when lights are off", nl: "Lichtschijn in lampkleur, donkere ruimtes bij licht uit" } },
   { key: "symbole_tippen", since: "0.1.0", kurz: { de: "Symbole tippen/halten", en: "Tap/hold icons", nl: "Symbolen tikken/vasthouden" }, gruppe: G_BEDIENUNG, w: "w_tiles",
     label: { de: "Symbole im Raum: Tippen schaltet, Halten öffnet Details", en: "Icons in the room: tap toggles, hold opens details", nl: "Symbolen in de ruimte: tikken schakelt, vasthouden opent details" } },
+  { key: "etagen_raeume", since: "0.2.0", gruppe: G_BEDIENUNG, w: "w_settings",
+    label: { de: "Etagen und Räume anlegen, umbenennen, verschieben und löschen; Raumbild aus Galerie oder hochladen", en: "Create, rename, move and delete floors and rooms; room picture from gallery or upload", nl: "Verdiepingen en ruimtes aanmaken, hernoemen, verplaatsen en verwijderen; ruimtefoto uit galerij of uploaden" } },
   { key: "positionen_bearbeiten", since: "0.1.0", gruppe: G_BEDIENUNG, w: "w_settings",
     label: { de: "Positionen der Symbole per Ziehen bearbeiten", en: "Edit icon positions by dragging", nl: "Posities van symbolen bewerken door slepen" } },
   { key: "raum_popup", since: "0.1.0", gruppe: G_BEDIENUNG, w: "w_popup",
@@ -710,6 +712,296 @@ details[open]>.settings-accordion-summary::after{transform:rotate(-135deg)}
 .hinweis{color:var(--secondary-text-color);font-size:13px;line-height:1.4}
 `;
 
+/* ------------------------------------------------------------------ Etagen und Räume verwalten
+   Legt Etagen und Bereiche direkt in Home Assistant an (Etagen- und Bereichsregister), ordnet Räume Etagen zu
+   und wählt das Raumbild aus der Galerie oder lädt ein eigenes hoch (Bild am Bereich). Nur für Administratoren;
+   die Befehle selbst prüft Home Assistant ebenfalls. Eingesetzt im Reiter „Einstellungen“ und im Karten-Editor. */
+
+const VERWALTUNG_TEXTE = {
+  de: {
+    v_title: "Etagen und Räume", v_hint: "Das sind die Etagen und Bereiche von Home Assistant. Was du hier anlegst oder änderst, gilt überall in Home Assistant.",
+    v_floor_new: "Neue Etage", v_floor_name: "Name der Etage", v_level: "Ebene", v_level_hint: "0 = Erdgeschoss, 1 = 1. OG, -1 = Keller",
+    v_add_floor: "Etage anlegen", v_room_new: "Neuer Raum", v_add_room: "Raum anlegen", v_no_floor: "Ohne Etage",
+    v_edit: "Bearbeiten", v_save: "Speichern", v_cancel: "Abbrechen", v_delete: "Löschen", v_sure: "Wirklich löschen?",
+    v_floor_del_hint: "Die Räume dieser Etage bleiben erhalten und stehen danach unter „Ohne Etage“.",
+    v_move: "Etage", v_picture: "Raumbild", v_auto: "Automatisch", v_upload: "Bild hochladen", v_uploading: "Wird hochgeladen …",
+    v_area_pic: "Bild am Bereich", v_remove_pic: "Bild am Bereich entfernen", v_name_missing: "Bitte einen Namen eingeben.",
+    v_done: "Gespeichert", v_failed: "Fehlgeschlagen: {e}", v_rooms_none: "Noch keine Räume auf dieser Etage.",
+    v_devices: "Geräte ordnest du in Home Assistant dem Bereich zu (Gerät öffnen → Bereich). Sie erscheinen dann automatisch im Raum.",
+    v_admin: "Nur Administratoren können Etagen und Räume ändern.", v_too_big: "Das Bild ist zu groß (höchstens 10 MB).",
+    v_choose: "Bild wählen", v_close: "Fertig",
+  },
+  en: {
+    v_title: "Floors and rooms", v_hint: "These are Home Assistant's floors and areas. Whatever you create or change here applies everywhere in Home Assistant.",
+    v_floor_new: "New floor", v_floor_name: "Floor name", v_level: "Level", v_level_hint: "0 = ground floor, 1 = first floor, -1 = basement",
+    v_add_floor: "Add floor", v_room_new: "New room", v_add_room: "Add room", v_no_floor: "No floor",
+    v_edit: "Edit", v_save: "Save", v_cancel: "Cancel", v_delete: "Delete", v_sure: "Really delete?",
+    v_floor_del_hint: "The rooms of this floor are kept and then appear under “No floor”.",
+    v_move: "Floor", v_picture: "Room picture", v_auto: "Automatic", v_upload: "Upload picture", v_uploading: "Uploading …",
+    v_area_pic: "Area picture", v_remove_pic: "Remove area picture", v_name_missing: "Please enter a name.",
+    v_done: "Saved", v_failed: "Failed: {e}", v_rooms_none: "No rooms on this floor yet.",
+    v_devices: "Assign devices to the area in Home Assistant (open the device → area). They then appear in the room automatically.",
+    v_admin: "Only administrators can change floors and rooms.", v_too_big: "The picture is too large (10 MB at most).",
+    v_choose: "Choose picture", v_close: "Done",
+  },
+  nl: {
+    v_title: "Verdiepingen en ruimtes", v_hint: "Dit zijn de verdiepingen en ruimtes van Home Assistant. Wat je hier aanmaakt of wijzigt, geldt overal in Home Assistant.",
+    v_floor_new: "Nieuwe verdieping", v_floor_name: "Naam van de verdieping", v_level: "Niveau", v_level_hint: "0 = begane grond, 1 = eerste verdieping, -1 = kelder",
+    v_add_floor: "Verdieping aanmaken", v_room_new: "Nieuwe ruimte", v_add_room: "Ruimte aanmaken", v_no_floor: "Zonder verdieping",
+    v_edit: "Bewerken", v_save: "Opslaan", v_cancel: "Annuleren", v_delete: "Verwijderen", v_sure: "Echt verwijderen?",
+    v_floor_del_hint: "De ruimtes van deze verdieping blijven bestaan en staan daarna onder „Zonder verdieping”.",
+    v_move: "Verdieping", v_picture: "Ruimtefoto", v_auto: "Automatisch", v_upload: "Afbeelding uploaden", v_uploading: "Bezig met uploaden …",
+    v_area_pic: "Foto van de ruimte", v_remove_pic: "Foto van de ruimte verwijderen", v_name_missing: "Vul een naam in.",
+    v_done: "Opgeslagen", v_failed: "Mislukt: {e}", v_rooms_none: "Nog geen ruimtes op deze verdieping.",
+    v_devices: "Wijs apparaten in Home Assistant toe aan de ruimte (apparaat openen → ruimte). Ze verschijnen dan automatisch in de ruimte.",
+    v_admin: "Alleen beheerders kunnen verdiepingen en ruimtes wijzigen.", v_too_big: "De afbeelding is te groot (maximaal 10 MB).",
+    v_choose: "Afbeelding kiezen", v_close: "Klaar",
+  },
+};
+for (const l of Object.keys(VERWALTUNG_TEXTE)) Object.assign(I18N[l], VERWALTUNG_TEXTE[l]);
+
+const VERWALTUNG_STYLE = `
+.vw{display:flex;flex-direction:column;gap:10px}
+.vw .hinweis{color:var(--secondary-text-color);font-size:13px;line-height:1.4;padding:0}
+.vw-etage{border:1px solid var(--divider-color,#ddd);border-radius:10px;padding:8px 10px}
+.vw-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vw-kopf ha-icon{--mdc-icon-size:20px}
+.vw-kopf b{flex:1;min-width:0}
+.vw-kopf small{color:var(--secondary-text-color)}
+.vw-raum{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--divider-color,#eee);flex-wrap:wrap}
+.vw-raum .daumen{width:64px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:${STAGE_BG};cursor:pointer;border:2px solid transparent;padding:0}
+.vw-raum .daumen:hover{border-color:var(--primary-color,#3b6642)}
+.vw-raum .nm{flex:1 1 120px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw select,.vw input[type=text],.vw input[type=number]{font:inherit;font-size:14px;padding:5px 8px;border-radius:6px;border:1px solid var(--divider-color,#ccc);background:var(--card-background-color,#fff);color:var(--primary-text-color,#212121);min-width:0}
+.vw input[type=number]{width:70px}
+.vw .neu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.vw .neu input[type=text]{flex:1 1 140px}
+.vw .btn{font:inherit;font-size:13px;border-radius:6px;border:1px solid var(--divider-color,#ccc);background:none;color:var(--primary-text-color,#212121);padding:5px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.vw .btn ha-icon{--mdc-icon-size:16px}
+.vw .btn.primary{background:#3b6642;border-color:#3b6642;color:#fff}
+.vw .btn.danger{border-color:var(--error-color,#db4437);color:var(--error-color,#db4437)}
+.vw .btn.danger.sicher{background:var(--error-color,#db4437);color:#fff}
+.vw .btn[disabled]{opacity:.5;cursor:default}
+.vw-galerie{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:8px 0 4px}
+.vw-galerie button{border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;color:inherit;font:inherit;font-size:12px;text-align:center}
+.vw-galerie button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:${STAGE_BG}}
+.vw-galerie button.gewaehlt{border-color:#ed8c2a}
+.vw-galerie .leer{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border:1px dashed var(--divider-color,#ccc);border-radius:6px}
+.vw-galerie .leer ha-icon{--mdc-icon-size:28px}
+.vw-optionen{flex-basis:100%;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center}
+.vw-optionen label{display:inline-flex;gap:6px;align-items:center}
+`;
+
+class GrundrissVerwaltung {
+  /** host: { hass(), lang(), layout(), saveRoom(areaId, room), toast(text, err), refresh() } */
+  constructor(host) {
+    this.host = host;
+    this.edit = null;        // "floor:<id>" oder "room:<id>" beim Umbenennen
+    this.gallery = null;     // area_id mit offener Galerie
+    this.sure = null;        // Schlüssel, der gerade auf die zweite Bestätigung wartet
+    this.drafts = {};        // Eingaben, die ein Neuzeichnen überstehen
+    this.busy = false;
+  }
+
+  t(key, params) { return translate(this.host.lang(), key, params); }
+
+  async ws(msg) {
+    this.busy = true;
+    try { return await this.host.hass().callWS(msg); }
+    catch (e) { this.host.toast(this.t("v_failed", { e: e?.message || e?.code || e }), true); throw e; }
+    finally { this.busy = false; }
+  }
+
+  input(key, attrs) {
+    const el = h("input", { ...attrs, "data-fk": key, ".value": this.drafts[key] ?? attrs.value ?? "" });
+    el.addEventListener("input", () => { this.drafts[key] = el.value; });
+    el.addEventListener("keydown", e => { if (e.key === "Enter") el.closest(".neu, .vw-kopf, .vw-raum")?.querySelector(".primary")?.click(); });
+    return el;
+  }
+
+  deleteButton(key, onConfirm) {
+    const sure = this.sure === key;
+    return h("button", { class: `btn danger ${sure ? "sicher" : ""}`, "data-fk": `del-${key}`, title: this.t("v_delete"), onclick: async () => {
+      if (this.sure !== key) {
+        this.sure = key;
+        this.host.refresh();
+        clearTimeout(this._sureTimer);
+        this._sureTimer = setTimeout(() => { if (this.sure === key) { this.sure = null; this.host.refresh(); } }, 4000);
+        return;
+      }
+      this.sure = null;
+      try { await onConfirm(); } catch (e) { /* Meldung kam schon */ }
+      this.host.refresh();
+    } }, icon("mdi:delete-outline"), sure ? this.t("v_sure") : null);
+  }
+
+  imageOf(area) {
+    const cfg = this.host.layout()?.rooms?.[area.area_id] || {};
+    if (cfg.image && BUILTIN_IMAGES.includes(cfg.image)) return `${BASE}/raeume/${cfg.image}.webp?v=${CARD_VERSION}`;
+    if (cfg.image && IMAGE_RE.test(cfg.image)) return cfg.image;
+    if (area.picture && IMAGE_RE.test(area.picture)) return area.picture;
+    return `${BASE}/raeume/${autoImage(area.name)}.webp?v=${CARD_VERSION}`;
+  }
+
+  render() {
+    const hass = this.host.hass();
+    const wrap = h("div", { class: "vw" }, h("style", {}, VERWALTUNG_STYLE));
+    if (!hass?.user?.is_admin) { wrap.append(h("div", { class: "hinweis" }, this.t("v_admin"))); return wrap; }
+    wrap.append(h("div", { class: "hinweis" }, this.t("v_hint")));
+    const lang = this.host.lang();
+    const floors = Object.values(hass.floors || {}).sort((a, b) => (b.level ?? -99) - (a.level ?? -99) || String(a.name).localeCompare(String(b.name), lang));
+    const areas = Object.values(hass.areas || {}).sort((a, b) => String(a.name).localeCompare(String(b.name), lang));
+    for (const f of floors) wrap.append(this.renderFloor(f, areas.filter(a => a.floor_id === f.floor_id), floors));
+    const rest = areas.filter(a => !a.floor_id || !hass.floors?.[a.floor_id]);
+    if (rest.length) wrap.append(this.renderFloor(null, rest, floors));
+    // Neue Etage
+    const name = this.input("new-floor", { type: "text", placeholder: this.t("v_floor_name"), "aria-label": this.t("v_floor_name") });
+    const level = this.input("new-level", { type: "number", step: "1", placeholder: "0", "aria-label": this.t("v_level"), title: this.t("v_level_hint"),
+      value: String(floors.length ? Math.max(...floors.map(f => f.level ?? 0)) + 1 : 0) });
+    wrap.append(h("div", { class: "vw-etage" }, h("div", { class: "vw-kopf" }, icon("mdi:home-plus-outline"), h("b", {}, this.t("v_floor_new"))),
+      h("div", { class: "neu" }, name, h("label", { class: "hinweis", title: this.t("v_level_hint") }, this.t("v_level")), level,
+        h("button", { class: "btn primary", "data-fk": "add-floor", onclick: async () => {
+          const n = (this.drafts["new-floor"] ?? "").trim();
+          if (!n) return this.host.toast(this.t("v_name_missing"), true);
+          const lv = parseInt(this.drafts["new-level"] ?? level.value, 10);
+          await this.ws({ type: "config/floor_registry/create", name: n, ...(isNaN(lv) ? {} : { level: lv }) }).catch(() => null);
+          delete this.drafts["new-floor"]; delete this.drafts["new-level"];
+          this.host.toast(this.t("v_done"));
+          this.host.refresh();
+        } }, icon("mdi:plus"), this.t("v_add_floor"))),
+      h("div", { class: "hinweis" }, this.t("v_level_hint"))));
+    wrap.append(h("div", { class: "hinweis" }, this.t("v_devices")));
+    return wrap;
+  }
+
+  renderFloor(floor, areas, floors) {
+    const key = floor ? `floor:${floor.floor_id}` : "floor:_ohne";
+    const box = h("div", { class: "vw-etage" });
+    if (floor && this.edit === key) {
+      const name = this.input(`fname-${floor.floor_id}`, { type: "text", value: floor.name, "aria-label": this.t("v_floor_name") });
+      const level = this.input(`flevel-${floor.floor_id}`, { type: "number", step: "1", value: floor.level ?? "", "aria-label": this.t("v_level") });
+      box.append(h("div", { class: "vw-kopf" }, name, level,
+        h("button", { class: "btn primary", "data-fk": `fsave-${floor.floor_id}`, onclick: async () => {
+          const n = (this.drafts[`fname-${floor.floor_id}`] ?? floor.name).trim();
+          if (!n) return this.host.toast(this.t("v_name_missing"), true);
+          const lv = parseInt(this.drafts[`flevel-${floor.floor_id}`] ?? floor.level, 10);
+          await this.ws({ type: "config/floor_registry/update", floor_id: floor.floor_id, name: n, level: isNaN(lv) ? null : lv }).catch(() => null);
+          this.edit = null; delete this.drafts[`fname-${floor.floor_id}`]; delete this.drafts[`flevel-${floor.floor_id}`];
+          this.host.refresh();
+        } }, this.t("v_save")),
+        h("button", { class: "btn", onclick: () => { this.edit = null; this.host.refresh(); } }, this.t("v_cancel"))));
+    } else {
+      box.append(h("div", { class: "vw-kopf" }, icon(floor?.icon || (floor ? "mdi:layers" : "mdi:floor-plan")),
+        h("b", {}, floor ? floor.name : this.t("v_no_floor")),
+        floor && floor.level !== null && floor.level !== undefined ? h("small", {}, `${this.t("v_level")} ${floor.level}`) : null,
+        floor ? h("button", { class: "btn", "data-fk": `fedit-${floor.floor_id}`, title: this.t("v_edit"), "aria-label": this.t("v_edit"), onclick: () => { this.edit = key; this.host.refresh(); } }, icon("mdi:pencil")) : null,
+        floor ? this.deleteButton(key, () => this.ws({ type: "config/floor_registry/delete", floor_id: floor.floor_id })) : null));
+      if (floor && this.sure === key) box.append(h("div", { class: "hinweis" }, this.t("v_floor_del_hint")));
+    }
+    if (!areas.length) box.append(h("div", { class: "hinweis", style: { padding: "6px 0" } }, this.t("v_rooms_none")));
+    for (const a of areas) box.append(this.renderRoom(a, floors));
+    // Neuer Raum auf dieser Etage
+    const fk = `new-room-${floor ? floor.floor_id : "_ohne"}`;
+    const name = this.input(fk, { type: "text", placeholder: this.t("v_room_new"), "aria-label": this.t("v_room_new") });
+    box.append(h("div", { class: "neu" }, name, h("button", { class: "btn primary", "data-fk": `add-${fk}`, onclick: async () => {
+      const n = (this.drafts[fk] ?? "").trim();
+      if (!n) return this.host.toast(this.t("v_name_missing"), true);
+      await this.ws({ type: "config/area_registry/create", name: n, ...(floor ? { floor_id: floor.floor_id } : {}) }).catch(() => null);
+      delete this.drafts[fk];
+      this.host.toast(this.t("v_done"));
+      this.host.refresh();
+    } }, icon("mdi:plus"), this.t("v_add_room"))));
+    return box;
+  }
+
+  renderRoom(area, floors) {
+    const key = `room:${area.area_id}`;
+    const row = h("div", { class: "vw-raum" });
+    row.append(h("button", { class: "daumen", "data-fk": `pic-${area.area_id}`, title: this.t("v_choose"), "aria-label": this.t("v_choose"),
+      onclick: () => { this.gallery = this.gallery === area.area_id ? null : area.area_id; this.host.refresh(); } },
+    h("img", { src: this.imageOf(area), alt: "", style: { width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px", display: "block" } })));
+    if (this.edit === key) {
+      row.append(this.input(`rname-${area.area_id}`, { type: "text", value: area.name, "aria-label": this.t("v_room_new") }),
+        h("button", { class: "btn primary", "data-fk": `rsave-${area.area_id}`, onclick: async () => {
+          const n = (this.drafts[`rname-${area.area_id}`] ?? area.name).trim();
+          if (!n) return this.host.toast(this.t("v_name_missing"), true);
+          await this.ws({ type: "config/area_registry/update", area_id: area.area_id, name: n }).catch(() => null);
+          this.edit = null; delete this.drafts[`rname-${area.area_id}`];
+          this.host.refresh();
+        } }, this.t("v_save")),
+        h("button", { class: "btn", onclick: () => { this.edit = null; this.host.refresh(); } }, this.t("v_cancel")));
+    } else {
+      const sel = h("select", { "data-fk": `rfloor-${area.area_id}`, "aria-label": this.t("v_move"), title: this.t("v_move") },
+        h("option", { value: "" }, this.t("v_no_floor")), ...floors.map(f => h("option", { value: f.floor_id }, f.name)));
+      sel.value = area.floor_id && floors.some(f => f.floor_id === area.floor_id) ? area.floor_id : "";
+      sel.addEventListener("change", async () => {
+        await this.ws({ type: "config/area_registry/update", area_id: area.area_id, floor_id: sel.value || null }).catch(() => null);
+        this.host.refresh();
+      });
+      row.append(h("span", { class: "nm", title: area.name }, area.name), sel,
+        h("button", { class: "btn", "data-fk": `redit-${area.area_id}`, title: this.t("v_edit"), "aria-label": this.t("v_edit"), onclick: () => { this.edit = key; this.host.refresh(); } }, icon("mdi:pencil")),
+        this.deleteButton(key, () => this.ws({ type: "config/area_registry/delete", area_id: area.area_id })));
+    }
+    if (this.gallery === area.area_id) row.append(...this.renderGallery(area));
+    return row;
+  }
+
+  renderGallery(area) {
+    const cfg = { ...(this.host.layout()?.rooms?.[area.area_id] || {}) };
+    const current = cfg.image || "";
+    const choose = async image => {
+      const next = { ...cfg };
+      if (image) next.image = image; else delete next.image;
+      await this.host.saveRoom(area.area_id, next);
+      this.host.refresh();
+    };
+    const tile = (value, label, src, extraClass = "") => h("button", { class: `${current === value ? "gewaehlt" : ""} ${extraClass}`, "data-fk": `g-${area.area_id}-${value || "auto"}`,
+      onclick: () => choose(value) }, src ? h("img", { src, alt: "" }) : h("span", { class: "leer" }, icon("mdi:auto-fix")), label);
+    const grid = h("div", { class: "vw-galerie" },
+      tile("", this.t("v_auto"), area.picture && IMAGE_RE.test(area.picture) ? area.picture : `${BASE}/raeume/${autoImage(area.name)}.webp?v=${CARD_VERSION}`),
+      ...BUILTIN_IMAGES.map(n => tile(n, this.t(`img_${n}`), `${BASE}/raeume/${n}.webp?v=${CARD_VERSION}`)));
+    // Eigenes Bild hochladen: wird als Bild am Bereich in Home Assistant gespeichert
+    const file = h("input", { type: "file", accept: "image/*", style: { display: "none" } });
+    const up = h("button", { "data-fk": `g-${area.area_id}-upload`, onclick: () => file.click() }, h("span", { class: "leer" }, icon("mdi:upload")), this.t("v_upload"));
+    file.addEventListener("change", async () => {
+      const f = file.files?.[0];
+      if (!f) return;
+      if (f.size > 10 * 1024 * 1024) { this.host.toast(this.t("v_too_big"), true); return; }
+      up.lastChild.textContent = this.t("v_uploading");
+      try {
+        const fd = new FormData();
+        fd.append("file", f);
+        const r = await this.host.hass().fetchWithAuth("/api/image/upload", { method: "POST", body: fd });
+        if (!r.ok) throw new Error(String(r.status));
+        const data = await r.json();
+        const picture = `/api/image/serve/${encodeURIComponent(data.id)}/512x512`;
+        await this.ws({ type: "config/area_registry/update", area_id: area.area_id, picture });
+        const next = { ...cfg }; delete next.image;
+        await this.host.saveRoom(area.area_id, next);
+        this.host.toast(this.t("v_done"));
+      } catch (e) {
+        this.host.toast(this.t("v_failed", { e: e?.message || e }), true);
+      }
+      this.host.refresh();
+    });
+    grid.append(up, file);
+    const opts = h("div", { class: "vw-optionen" });
+    const check = (k, label, val) => {
+      const box = h("input", { type: "checkbox", ".checked": !!val, "data-fk": `o-${area.area_id}-${k}` });
+      box.addEventListener("change", async () => { await this.host.saveRoom(area.area_id, { ...cfg, [k]: box.checked }); this.host.refresh(); });
+      return h("label", {}, box, label);
+    };
+    opts.append(check("outdoor", this.t("outdoor"), cfg.outdoor ?? OUTDOOR_RE.test(String(area.name).toLowerCase())),
+      check("hidden", this.t("hidden_room"), cfg.hidden));
+    if (area.picture) opts.append(h("button", { class: "btn", "data-fk": `rmpic-${area.area_id}`, onclick: async () => {
+      await this.ws({ type: "config/area_registry/update", area_id: area.area_id, picture: null }).catch(() => null);
+      this.host.refresh();
+    } }, icon("mdi:image-remove"), this.t("v_remove_pic")));
+    opts.append(h("button", { class: "btn primary", onclick: () => { this.gallery = null; this.host.refresh(); } }, this.t("v_close")));
+    return [grid, opts];
+  }
+}
+
 /* ------------------------------------------------------------------ Karte */
 
 const DEFAULTS = {
@@ -731,7 +1023,7 @@ class SmarterGrundrissCard extends HTMLElement {
     this._layoutRev = 0;
     this._integration = null; // null = unbekannt, true/false nach dem Abo
     this._version = null;
-    this._acc = { app_version: true, status: true, edit: true, look: false, msw: true };
+    this._acc = { app_version: true, status: true, rooms: true, edit: true, look: false, msw: true };
     this._signature = "";
     this._model = null;
     this._modelKey = null;
@@ -741,6 +1033,11 @@ class SmarterGrundrissCard extends HTMLElement {
     this._popupSig = "";
     this._fbGiven = null;
     this._mswEl = null;
+    this._vw = new GrundrissVerwaltung({
+      hass: () => this._hass, lang: () => resolveLang(this._config, this._hass), layout: () => this._layout,
+      saveRoom: (a, r) => this._saveRoom(a, r), toast: (t, e) => this._toast(t, e),
+      refresh: () => { this._signature = ""; this._modelKey = null; this._update(); },
+    });
   }
 
   static getConfigElement() { return document.createElement("smarter-grundriss-card-editor"); }
@@ -1017,7 +1314,7 @@ class SmarterGrundrissCard extends HTMLElement {
     const liveRooms = new Map([...model.rooms.values()].map(r => [r.id, this._roomLive(r)]));
     const shown = this._filter ? [...model.rooms.values()].filter(r => !r.hidden && this._matches(r, liveRooms.get(r.id))).map(r => r.id) : [];
     const alarms = this._alarmList(model, liveRooms);
-    const sig = JSON.stringify([this._tab, this._filter, shown, this._edit, this._layoutRev, this._rawConfig, model.floors.map(f => [f.id, f.rooms.map(r => [r.id, r.markers.length, r.image])]),
+    const sig = JSON.stringify([this._tab, this._filter, shown, this._edit, this._layoutRev, this._rawConfig, model.floors.map(f => [f.id, f.name, f.level, f.rooms.map(r => [r.id, r.name, r.markers.length, r.image])]),
       alarms.map(a => a.key), this._integration, this._version, resolveLang(this._config, this._hass), this._tab === "settings" ? this._hass.user?.is_admin : 0]);
     if (sig !== this._signature) {
       this._signature = sig;
@@ -1114,7 +1411,9 @@ class SmarterGrundrissCard extends HTMLElement {
     else body.append(this._renderFloor(model.floors.find(f => `floor:${f.id}` === this._tab), liveRooms));
     card.append(body);
 
+    const focusKey = root.activeElement?.dataset?.fk;
     root.replaceChildren(h("style", {}, STYLE), card);
+    if (focusKey) root.querySelector(`[data-fk="${CSS.escape(focusKey)}"]`)?.focus();
     this._fbApply();
   }
 
@@ -1164,8 +1463,9 @@ class SmarterGrundrissCard extends HTMLElement {
   _renderOverview(model, liveRooms) {
     const wrap = h("div");
     wrap.append(h("div", { class: "kopfzeile" }, h("h3", {}, this._t("overview")), this._marke("uebersicht")));
-    if (!model.rooms.size) { wrap.append(h("div", { class: "hinweis" }, this._t("no_areas"))); return wrap; }
-    if (!model.realFloors) wrap.append(h("div", { class: "hinweis" }, this._t("no_floors")));
+    const anlegen = () => this._canEdit() ? h("div", { class: "knopfreihe" }, h("button", { class: "btn primary", onclick: () => { this._acc.rooms = true; this._setTab("settings"); } }, icon("mdi:home-plus-outline"), this._t("v_title"))) : null;
+    if (!model.rooms.size) { wrap.append(h("div", { class: "hinweis" }, this._t("no_areas")), anlegen()); return wrap; }
+    if (!model.realFloors) wrap.append(h("div", { class: "hinweis" }, this._t("no_floors")), anlegen());
     // Oberstes Geschoss oben, wie ein Haus
     const floors = [...this._visibleFloors(model)].sort((a, b) => (b.level ?? -99) - (a.level ?? -99));
     for (const f of floors) {
@@ -1453,6 +1753,10 @@ class SmarterGrundrissCard extends HTMLElement {
       !model.realFloors ? h("div", { class: "hinweis" }, this._t("no_floors")) : null)));
 
     if (this._canEdit()) {
+      const area = h("div", {}, h("div", { class: "knopfreihe", style: { marginTop: "0", marginBottom: "8px" } }, this._marke("etagen_raeume")), this._vw.render());
+      wrap.append(this._acco("rooms", "mdi:home-edit-outline", this._t("v_title"), `${model.realFloors} · ${model.rooms.size}`, area));
+    }
+    if (this._canEdit()) {
       wrap.append(this._acco("edit", "mdi:cursor-move", this._t("edit"), "", h("div", {},
         h("div", { class: "hinweis" }, this._t("edit_hint")),
         this._integration === false ? h("div", { class: "hinweis", style: { color: "var(--sg-color-warning)" } }, this._t("edit_local")) : null,
@@ -1658,7 +1962,51 @@ const COLOR_LABELS = {
 };
 
 class SmarterGrundrissCardEditor extends HTMLElement {
-  constructor() { super(); this._config = {}; this._colorsOpen = false; }
+  constructor() {
+    super();
+    this._config = {};
+    this._colorsOpen = false;
+    this._roomsOpen = true;
+    this._layout = { rooms: {} };
+    this._vw = new GrundrissVerwaltung({
+      hass: () => this._hass, lang: () => resolveLang(this._config, this._hass), layout: () => this._layout,
+      saveRoom: (a, r) => this._saveRoom(a, r), toast: (t, e) => this._toast(t, e), refresh: () => this._renderRooms(),
+    });
+  }
+
+  async _saveRoom(areaId, room) {
+    const clean = room && Object.keys(room).length ? room : null;
+    try {
+      if (this._version === false) {
+        const rooms = { ...(this._layout.rooms || {}) };
+        if (clean) rooms[areaId] = clean; else delete rooms[areaId];
+        this._layout = { rooms };
+        localStorage.setItem(LOCAL_LAYOUT_KEY, JSON.stringify(this._layout));
+      } else {
+        await this._hass.callWS({ type: `${DOMAIN}/set_room`, area: areaId, room: clean });
+      }
+      return true;
+    } catch (e) {
+      this._toast(translate(resolveLang(this._config, this._hass), "save_failed", { e: e?.message || e }), true);
+      return false;
+    }
+  }
+
+  _toast(text, err) {
+    if (!this.shadowRoot) return;
+    this.shadowRoot.querySelector(".toast")?.remove();
+    const t = h("div", { class: `toast ${err ? "err" : ""}`, role: "status" }, text);
+    this.shadowRoot.append(t);
+    setTimeout(() => t.remove(), 5000);
+  }
+
+  _renderRooms() {
+    if (!this._rooms || !this._hass) return;
+    const focusKey = this.shadowRoot.activeElement?.dataset?.fk;
+    this._rooms.open = this._roomsOpen;
+    this._rooms.replaceChildren(h("summary", {}, translate(resolveLang(this._config, this._hass), "v_title")), this._vw.render());
+    if (focusKey) this.shadowRoot.querySelector(`[data-fk="${CSS.escape(focusKey)}"]`)?.focus();
+  }
 
   setConfig(config) { this._config = { ...(config || {}) }; this._render(); }
 
@@ -1666,11 +2014,18 @@ class SmarterGrundrissCardEditor extends HTMLElement {
     const first = !this._hass;
     this._hass = hass;
     if (first) {
-      hass.connection?.subscribeMessage?.(msg => { this._version = msg.version; this._render(); }, { type: `${DOMAIN}/subscribe` })
-        .then?.(unsub => { this._unsub = unsub; }).catch?.(() => { this._version = false; this._render(); });
+      hass.connection?.subscribeMessage?.(msg => { this._version = msg.version; this._layout = msg.layout || { rooms: {} }; this._render(); }, { type: `${DOMAIN}/subscribe` })
+        .then?.(unsub => { this._unsub = unsub; }).catch?.(() => {
+          this._version = false;
+          try { this._layout = JSON.parse(localStorage.getItem(LOCAL_LAYOUT_KEY) || "") || { rooms: {} }; } catch (e) { this._layout = { rooms: {} }; }
+          this._render();
+        });
     }
-    if (this._form) this._form.hass = hass;
-    else this._render();
+    if (this._form) {
+      this._form.hass = hass;
+      // Etagen und Räume neu zeichnen, wenn Home Assistant die Register ändert
+      if (hass.floors !== this._lastFloors || hass.areas !== this._lastAreas) { this._lastFloors = hass.floors; this._lastAreas = hass.areas; this._form.schema = this._schema(); this._renderRooms(); }
+    } else this._render();
   }
 
   disconnectedCallback() { if (this._unsub) { this._unsub(); this._unsub = null; } }
@@ -1748,6 +2103,8 @@ class SmarterGrundrissCardEditor extends HTMLElement {
         }
         this._changed(out);
       });
+      this._rooms = h("details", { class: "farben raeume" });
+      this._rooms.addEventListener("toggle", () => { this._roomsOpen = this._rooms.open; });
       this._colors = h("details", { class: "farben" });
       this._colors.addEventListener("toggle", () => { this._colorsOpen = this._colors.open; });
       root.replaceChildren(h("style", {}, `
@@ -1760,8 +2117,11 @@ class SmarterGrundrissCardEditor extends HTMLElement {
         .farbe span{flex:1;font-size:14px}
         .farbe input[type=text]{width:150px;font:inherit;padding:4px 6px;border:1px solid var(--divider-color);border-radius:6px;background:var(--card-background-color);color:var(--primary-text-color)}
         .farbe input[type=color]{width:36px;height:28px;border:0;background:none;padding:0}
-        button{font:inherit;margin:8px 0 12px;padding:6px 12px;border-radius:6px;border:1px solid var(--divider-color);background:none;color:var(--primary-text-color);cursor:pointer}`),
-      this._info, this._form, this._colors);
+        .raeume{padding-bottom:12px}
+        .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 16px;border-radius:8px;z-index:20}
+        .toast.err{background:var(--error-color,#db4437)}
+        .farben>button{font:inherit;margin:8px 0 12px;padding:6px 12px;border-radius:6px;border:1px solid var(--divider-color);background:none;color:var(--primary-text-color);cursor:pointer}`),
+      this._info, this._rooms, this._form, this._colors);
     }
     this._info.className = `info ${warn ? "warn" : ""}`;
     this._info.replaceChildren(...[h("b", {}, verText), state ? h("small", {}, state) : null].filter(Boolean));
@@ -1782,6 +2142,7 @@ class SmarterGrundrissCardEditor extends HTMLElement {
       pick.addEventListener("change", () => set(pick.value));
       return h("div", { class: "farbe" }, h("span", {}, COLOR_LABELS[k]), pick, text);
     }), h("button", { onclick: () => { const out = { ...this._config }; Object.keys(out).filter(k => k.startsWith("color_")).forEach(k => delete out[k]); this._changed(out); this._render(); } }, "Alle Farben zurücksetzen"));
+    this._renderRooms();
     if (focusKey) this.shadowRoot.querySelector(`[data-fk="${focusKey}"]`)?.focus();
   }
 }

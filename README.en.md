@@ -18,10 +18,11 @@
 
 Smarter Grundriss shows your home as a living floor plan on the dashboard. Every floor from Home Assistant becomes a tab, every area a room tile with an isometric room picture. Lights glow in their colour, rooms without light go dark, open windows turn orange, smoke and water detectors make the room pulse red, and the current weather drifts over terraces and balconies. Nothing to draw: floors, areas and devices come straight from Home Assistant.
 
-> **First version, everything experimental.** 0.1.0 was tested with invented test data in a browser and in the Home Assistant test environment, not yet on a real installation. Feedback helps: hover or tap “Experimental” in the card, then ✓ or ✕.
+> **Everything experimental.** 0.2.0 was tested with invented test data in a browser and in the Home Assistant test environment, not yet on a real installation. Feedback helps: hover or tap “Experimental” in the card, then ✓ or ✕.
 
 ## Features
 
+- **Create floors and rooms in the card** (Settings → “Floors and rooms”, also in the visual card editor): add, rename, move and delete floors and rooms, pick the room picture from a gallery or upload your own. These are Home Assistant's own floors and areas.
 - **Floors as tabs**, sorted by level; areas without a floor under “Other rooms”. Each tab can be hidden in the card editor.
 - **Overview** of all floors with room pictures, lights on, open windows, average temperature and alerts.
 - **Room pictures**: living room, bedroom, kitchen, office, utility room, roof terrace and an empty room, chosen by the room name. An area picture from Home Assistant or your own picture (`/local/…`) takes precedence.
@@ -35,7 +36,7 @@ Smarter Grundriss shows your home as a living floor plan on the dashboard. Every
 
 ## Pictures
 
-Pictures show 0.1.0 with invented test data.
+Pictures show 0.2.0 with invented test data.
 
 | Overview | Ground floor with alert |
 |---|---|
@@ -61,13 +62,14 @@ Everything stays in your Home Assistant except the version check at `api.github.
 
 ## Known limitations
 
-Not yet tested on a real installation. No 3D and no floor plan drawing: rooms are pictures in tiles. Only six built-in room pictures plus an empty room. No picture upload in the card yet. Dutch texts are not reviewed by native speakers.
+Not yet tested on a real installation. No 3D and no floor plan drawing: rooms are pictures in tiles. Only six built-in room pictures plus an empty room. Devices are still assigned to rooms in Home Assistant itself. Dutch texts are not reviewed by native speakers.
 
 ## Version history
 
 | Version | Changes |
 |---|---|
-| **0.1.0** | First version, everything experimental. |
+| **0.2.0** | Create, rename, move and delete floors and rooms in the card and the card editor; room picture from a gallery or upload. Experimental. |
+| **0.1.0** | First version (not released). |
 
 ## License
 

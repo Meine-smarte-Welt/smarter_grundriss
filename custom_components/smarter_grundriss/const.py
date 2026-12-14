@@ -1,11 +1,11 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): a91feb8e0c772b1e77c6b750787330fd9a61384a085d58882a63ad85a36080dd
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 51ed41db3b0be4626940367d9f097ec98e8c5b4a57fc863010b8c0f7205a5be3
 """Konstanten fuer Smarter Grundriss."""
 
 from __future__ import annotations
 
 DOMAIN = "smarter_grundriss"
 NAME = "Smarter Grundriss"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 GITHUB_REPO = "Meine-smarte-Welt/smarter_grundriss"
 RELEASES_URL = f"https://github.com/{GITHUB_REPO}/releases"
 
@@ -41,6 +41,7 @@ EXPERIMENTAL_FEATURES = (
     "raumbilder",
     "licht_live",
     "symbole_tippen",
+    "etagen_raeume",
     "positionen_bearbeiten",
     "raum_popup",
     "raum_darstellung",
